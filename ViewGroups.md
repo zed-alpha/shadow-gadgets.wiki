@@ -4,9 +4,9 @@
 
 <br />
 
-The interface and XML attributes listed below are common to both categories of `ViewGroup`s, [Regular](./Regular_ViewGroups.md) and [Recycling](./Recycling_ViewGroups.md).
+The interface and XML attributes listed below are common to both categories of `ViewGroup`s, [Regular](./Regular_ViewGroups) and [Recycling](./Recycling_ViewGroups).
 
-In the interface, the `isUsingShadowsFallback` property indicates whether this `ViewGroup` is using the fallback drawing method, as described in [the ShadowFallbackStrategy section](https://github.com/zed-alpha/shadow-gadgets/blob/master/README.md#shadowfallbackstrategy). If `true`, this could be because the primary drawing method is unavailable, or [the `forceShadowsFallbackMethod` flag](./Clipped_Shadows.md#forceshadowsfallbackmethod) has been set on this `ViewGroup`.
+In the interface, the `isUsingShadowsFallback` property indicates whether this `ViewGroup` is using the fallback drawing method, as described in [the ShadowFallbackStrategy section](https://github.com/zed-alpha/shadow-gadgets/blob/master/README.md#shadowfallbackstrategy). If `true`, this could be because the primary drawing method is unavailable, or [the `forceShadowsFallbackMethod` flag](./Clipped_Shadows#forceshadowsfallbackmethod) has been set on this `ViewGroup`.
 
 The other three properties are conveniences for setting common values on all children, and are rather self-explanatory. Since they and their corresponding attributes are really only meant to allow setups from layout XML, all three can only be set or modified until the `ViewGroup` is first attached to a `Window`. After that, the corresponding properties should be set on the individual `View`s themselves instead.
 
@@ -40,7 +40,7 @@ sealed interface ClippedShadowsViewGroup
 
 #### isUsingShadowsFallback
 
-Indicates whether this `ViewGroup`'s shadow controller is using the fallback drawing method, due to the primary one being unavailable, and/or [the `forceShadowsFallbackMethod` flag](./Clipped_Shadows.md#forceshadowsfallbackmethod) being set on the `ViewGroup`.
+Indicates whether this `ViewGroup`'s shadow controller is using the fallback drawing method, due to the primary one being unavailable, and/or [the `forceShadowsFallbackMethod` flag](./Clipped_Shadows#forceshadowsfallbackmethod) being set on the `ViewGroup`.
 
 ```kotlin
 val isUsingShadowsFallback: Boolean
@@ -119,7 +119,7 @@ Values: `none`, `changePlane`, `disableShadow`
 
 #### `app:forceShadowsFallbackMethod`
 
-Convenience for setting [the `forceShadowsFallbackMethod` flag](./Clipped_Shadows.md#forceshadowsfallbackmethod) on this `ViewGroup`.
+Convenience for setting [the `forceShadowsFallbackMethod` flag](./Clipped_Shadows#forceshadowsfallbackmethod) on this `ViewGroup`.
 
 Format: `boolean`
 
