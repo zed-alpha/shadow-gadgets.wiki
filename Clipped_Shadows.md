@@ -1,5 +1,3 @@
-# Clipped Shadows
-
 **Package:** `com.zedalpha.shadowgadgets`
 
 The library's main functionality is exposed through a handful of `View` extension properties, and a couple of corresponding enum classes. An additional extension on `ViewGroup` is also offered to aid with developer testing, and a helper object property indicates if the primary drawing method is currently available to the shadow controllers.

@@ -1,5 +1,3 @@
-# Layout Inflation Helpers
-
 **Package:** `com.zedalpha.shadowgadgets.inflation`
 
 For more than a handful of `View`s, setting the overlay property individually in code is tedious and bulky, so the library also offers a few ways to set it automatically by inserting a helper into the layout inflation pipeline. Since a standard setup these days often involves a Material Components theme on an `AppCompatActivity`, we'll use that one to illustrate the main points. The differences in usage for regular AppCompat themes, and for non-library `Activity` classes, follow the description of Tag Matchers, which are common to all three arrangements.

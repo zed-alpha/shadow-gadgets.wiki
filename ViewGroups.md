@@ -1,5 +1,3 @@
-# ViewGroups
-
 **Package:** `com.zedalpha.shadowgadgets.viewgroup`
 
 <br />

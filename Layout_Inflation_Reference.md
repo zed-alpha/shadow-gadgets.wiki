@@ -1,5 +1,3 @@
-# Layout Inflation Reference
-
 **Package:** `com.zedalpha.shadowgadgets.inflation`
 
 <br />

@@ -1,5 +1,3 @@
-# ShadowDrawable
-
 **Package:** `com.zedalpha.shadowgadgets.viewgroup`
 
 <br />
