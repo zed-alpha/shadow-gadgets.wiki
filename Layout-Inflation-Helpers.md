@@ -1,6 +1,12 @@
+**NB:** The `inflation` package hasn't been updated for quite a while, apart from the addition of inline docs. I don't imagine that anyone's using it, but I'm happy to bring it up to date, if so. Just [create an issue](https://github.com/zed-alpha/shadow-gadgets/issues/new) for the outdated feature.
+
+The following content is from an old revision of the README, but it was current when development on this feature stopped, so it should still be accurate.
+
+---
+
 **Package:** `com.zedalpha.shadowgadgets.inflation`
 
-For more than a handful of `View`s, setting the overlay property individually in code is tedious and bulky, so the library also offers a few ways to set it automatically by inserting a helper into the layout inflation pipeline. Since a standard setup these days often involves a Material Components theme on an `AppCompatActivity`, we'll use that one to illustrate the main points. The differences in usage for regular AppCompat themes, and for non-library `Activity` classes, follow the description of Tag Matchers, which are common to all three arrangements.
+The library also offers a few ways to enable the clip fix automatically by inserting a helper into the layout inflation pipeline. Since a standard setup these days often involves a Material Components theme on an `AppCompatActivity`, we'll use that one to illustrate the main points. The differences in usage for regular AppCompat themes, and for non-library `Activity` classes, follow the description of Tag Matchers, which are common to all three arrangements.
 
 <br />
 
