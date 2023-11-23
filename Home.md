@@ -25,12 +25,12 @@ imagine that anyone else has much use for it. It's still perfectly functional,
 and has had minor maintenance updates in the meantime to ensure that it is.
 
 
-  [README]:../blob/master/README
+  [README]:../blob/master/README.md
 
-  [Limitations]:../blob/master/README#limitations-and-recourses
+  [Limitations]:../blob/master/README.md#limitations-and-recourses
 
-  [Overlapping]:../blob/master/README#overlapping-sibling-views
+  [Overlapping]:../blob/master/README.md#overlapping-sibling-views
 
-  [Irregular]:../blob/master/README#irregular-shapes-on-android-r
+  [Irregular]:../blob/master/README.md#irregular-shapes-on-android-r
 
-  [Parent]:../blob/master/README#parent-matrix-on-android-n-p
+  [Parent]:../blob/master/README.md#parent-matrix-on-android-n-p
