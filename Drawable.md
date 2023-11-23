@@ -1,0 +1,79 @@
+**Package:** `com.zedalpha.shadowgadgets.view.drawable`
+
+As with the other `Clipped` components, `ClippedShadowDrawable` is now
+deprecated, replaced with `ShadowDrawable` located in the `drawable` subpackage.
+Like the other tools, the drawable has been updated and renamed to support color
+compat, which is realized here with a simple `var colorCompat: Int` property.
+Its default value is black – specifically, `#FF000000` – and if any other value
+is set, the color compat mechanism takes over to tint the shadow manually,
+ignoring the `ambientColor` and `spotColor` values.
+
+The drawable now includes a constructor parameter to choose between clipped or
+unclipped versions, for the same reason that an unclipped `View` option is
+offered: to skip the potentially expensive clip operation if that area is going
+to be drawn over anyway.
+
+`ShadowDrawable` is essentially a very thin wrapper around the core classes used
+to draw these shadows in the other tools. It's provided mainly as a convenience
+for those who would like to be able to draw these manually without having to
+mess with the `core` module directly. It requires a
+hardware-accelerated `Canvas` to work, as do all of the tools, and there are a
+few ways in which it does not act like a regular `Drawable`.
+
+## Invalidation
+
+The most important caveat here is that the user is responsible for invalidating
+the drawable anytime a relevant property changes. That is, if its rotation is
+changed, for example, the current draw needs to be invalidated. If the
+drawable's callback is set appropriately - e.g., like it would be when acting
+as a `View`'s background – then a call to `invalidateSelf()` is likely all
+that is necessary. Otherwise, the current `View` will need to be invalidated,
+or whatever is the analogous action for the context will need to be invoked.
+
+Depending on the current internal configuration, the drawable could simply not
+redraw at all until it's next invalidated, or it could possibly end up with a
+worse artifact than the clip is meant to fix, if the draw goes out of sync while
+that's in use.
+
+## Bounds
+
+The drawable's bounds do not affect the size or shape of the shadow draw. Those
+are set initially from the `Outline`, and then modified with the relevant
+functions and properties; i.e., `setPosition()`, `translationX`, `scaleY`, etc.
+The bounds do set the extent of the compositing layer however, if one is in
+use, and must be set so that the shadow lies completely within them.
+
+A compositing layer is necessary any time the `colorCompat` value is set to any
+color that's not black and not transparent. Also, due to platform variations, a
+layer is necessary for even default black shadows on API levels 24 through 28,
+so the bounds warning applies for all colors on those versions.
+
+For `colorCompat` to function, the constructor used must be the one that takes
+a `View` object, and it must be one that is attached to the on-screen
+hierarchy; usually, the one in which this is drawn. If one is not provided, no
+tint will be applied, and the shadow will simply draw in the default black.
+
+`Drawable`'s required `setColorFilter()` override is a no-op.
+
+## Disposal
+
+It is rather important to `dispose()` of these drawables when appropriate –
+e.g., in a `Fragment`'s `onDestroyView()`. This is technically not necessary if
+the drawable was created with the `@RequiresApi(29)` constructor that doesn't
+take a `View`, but it is still safe to call `dispose()` on those instances. Use
+after disposal is not an automatic `Exception` but it's not advised, and there
+is no guaranteed behavior.
+
+## Examples
+
+The demo app has [a Drawable page][DrawableTopic] that demonstrates the defect
+possible if the drawable is not invalidated properly after being modified.
+
+The [second color compat page][CompatDrawableTopic] in the demo app shows an
+example drawable that's been customized to automatically center, along with
+some controls to fiddle with the color and rotation and such.
+
+
+  [DrawableTopic]:../blob/master/demo/src/main/java/com/zedalpha/shadowgadgets/demo/topic/DrawableTopic.kt
+
+  [CompatDrawableTopic]:../blob/master/demo/src/main/java/com/zedalpha/shadowgadgets/demo/topic/compat/CompatDrawableTopic.kt

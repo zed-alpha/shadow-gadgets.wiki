@@ -1,0 +1,112 @@
+**Package:** `com.zedalpha.shadowgadgets.compose`
+
+The `compose` package comprises just two `Modifier` functions (and one
+overload) to replace the inbuilt [`shadow`][shadow].
+
+## Modifier.clippedShadow
+
+`clippedShadow` behaves just like `shadow`, and the base function has the
+exact same signature:
+
+```kotlin
+fun Modifier.clippedShadow(
+    elevation: Dp,
+    shape: Shape = RectangleShape,
+    clip: Boolean = elevation > 0.dp,
+    ambientColor: Color = DefaultShadowColor,
+    spotColor: Color = DefaultShadowColor
+)
+```
+
+Please note that the `clip` parameter has nothing to do with the clipped shadow
+itself. That parameter means the same thing as it does for `shadow`: "When
+active, the content drawing clips to the shape."
+
+If this is being used to replace the shadow on an existing `@Composable`, it's
+important to ensure that the intrinsic shadow is disabled, if it has one, by
+zeroing its elevation. For example:
+
+```kotlin
+Card(
+    backgroundColor = Color.Transparent,
+    elevation = 0.dp,
+    shape = RoundedCornerShape(15.dp),
+    modifier = Modifier
+        .size(100.dp)
+        .clippedShadow(
+            elevation = 10.dp,
+            shape = RoundedCornerShape(15.dp)
+        )
+) {}
+```
+
+Color compat has been added to `clippedShadow` with an overload:
+
+```kotlin
+fun Modifier.clippedShadow(
+  elevation: Dp,
+  shape: Shape = RectangleShape,
+  clip: Boolean = elevation > 0.dp,
+  ambientColor: Color = DefaultShadowColor,
+  spotColor: Color = DefaultShadowColor,
+  colorCompat: Color? = DefaultShadowColor,
+  forceColorCompat: Boolean = false
+)
+```
+
+`forceColorCompat` acts like the corresponding `View` property to force the
+compat mechanism to be used on API levels >= 28, for testing and comparisons and
+whatnot.
+
+The `colorCompat` parameter defaults to black, but is also nullable to allow a
+special behavior that's described in the next section.
+
+## Modifier.shadowCompat
+
+This one is for use when only the color compat functionality is needed, without
+the clip, in order to save some overhead:
+
+```kotlin
+fun Modifier.shadowCompat(
+  elevation: Dp,
+  shape: Shape = RectangleShape,
+  clip: Boolean = elevation > 0.dp,
+  ambientColor: Color = DefaultShadowColor,
+  spotColor: Color = DefaultShadowColor,
+  colorCompat: Color? = null,
+  forceColorCompat: Boolean = false
+)
+```
+
+It has the same parameter list as the `clippedShadow` overload, but
+here `colorCompat`'s default value is null, which causes it to be automatically
+calculated as a blend of the supplied `ambientColor` and `spotColor`, in the
+same manner as described for `ShadowColorsBlender` on the [Color Compat wiki
+page][ShadowColorsBlender]. A separate helper object is not necessary here,
+though, since the ambient and spot are always supplied and simply ignored on
+older versions, where we can use them to figure our stand-in color. This
+behavior can be disabled by passing any non-null value for `colorCompat`.
+
+## Examples
+
+The demo app has a few examples on [the Compose page][ComposeTopic] that show
+how to replace the shadows on existing `Composable`s that animate their
+elevations without having to rewrite them or fiddle with their internals.
+
+The [first color compat page][ComposeIntroPanel] in the demo app is set up to
+demonstrate these unclipped, tinted shadows with automatic color blending
+alongside the analogous View version. The [last page][CompatStressTestTopic] has
+a color compat stress test setup for Compose that's visually identical to the
+one for Views, apart from some minor irrelevant color variations, so they can
+be compared side by side.
+
+
+  [shadow]:https://developer.android.com/reference/kotlin/androidx/compose/ui/Modifier#(androidx.compose.ui.Modifier).shadow(androidx.compose.ui.unit.Dp,androidx.compose.ui.graphics.Shape,kotlin.Boolean,androidx.compose.ui.graphics.Color,androidx.compose.ui.graphics.Color)
+
+  [ComposeTopic]:../blob/master/demo/src/main/java/com/zedalpha/shadowgadgets/demo/topic/ComposeTopic.kt#L193
+
+  [ShadowColorsBlender]:Color-compat.md#blending-colors
+
+  [ComposeIntroPanel]:../blob/master/demo/src/main/java/com/zedalpha/shadowgadgets/demo/topic/compat/ComposeIntroPanel.kt#L29
+
+  [CompatStressTestTopic]:../blob/master/demo/src/main/java/com/zedalpha/shadowgadgets/demo/topic/compat/CompatStressTestTopic.kt#L36
