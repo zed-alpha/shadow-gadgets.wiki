@@ -7,30 +7,30 @@ For reference, the [Limitations and recourses][Limitations] sections map to the
 wiki pages as follows:
 
 + [Overlapping sibling Views][Overlapping] <->
-[ShadowPlane](ShadowPlane.md)
+[ShadowPlane](ShadowPlane)
 
 + [Irregular shapes on Android R+][Irregular] <->
-[ViewPathProvider](ViewPathProvider.md)
+[ViewPathProvider](ViewPathProvider)
 
 + [Parent matrix on Android N-P][Parent] <->
-[View.forceShadowLayer](View.forceShadowLayer.md)
+[View.forceShadowLayer](View.forceShadowLayer)
 
 ---
 
 The layout inflation helpers' descriptions and examples have been removed to
-[this separate page](Layout-inflation-helpers.md).
+[this separate page](Layout-inflation-helpers).
 
 Development on that particular feature stopped quite a while ago, since I don't
 imagine that anyone else has much use for it. It's still perfectly functional,
 and has had minor maintenance updates in the meantime to ensure that it is.
 
 
-  [README]:../blob/master/README.md
+  [README]:../blob/master/README
 
-  [Limitations]:../blob/master/README.md#limitations-and-recourses
+  [Limitations]:../blob/master/README#limitations-and-recourses
 
-  [Overlapping]:../blob/master/README.md#overlapping-sibling-views
+  [Overlapping]:../blob/master/README#overlapping-sibling-views
 
-  [Irregular]:../blob/master/README.md#irregular-shapes-on-android-r
+  [Irregular]:../blob/master/README#irregular-shapes-on-android-r
 
-  [Parent]:../blob/master/README.md#parent-matrix-on-android-n-p
+  [Parent]:../blob/master/README#parent-matrix-on-android-n-p

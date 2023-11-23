@@ -171,6 +171,6 @@ The demo app's [Apply page][ApplyTopic] has an example of both Recycling and
 Regular groups.
 
 
-  [InlineClips]:ShadowPlane.md#non-library-parents
+  [InlineClips]:ShadowPlane#non-library-parents
 
   [ApplyTopic]:../blob/master/demo/src/main/java/com/zedalpha/shadowgadgets/demo/topic/ApplyTopic.kt

@@ -105,7 +105,7 @@ be compared side by side.
 
   [ComposeTopic]:../blob/master/demo/src/main/java/com/zedalpha/shadowgadgets/demo/topic/ComposeTopic.kt#L193
 
-  [ShadowColorsBlender]:Color-compat.md#blending-colors
+  [ShadowColorsBlender]:Color-compat#blending-colors
 
   [ComposeIntroPanel]:../blob/master/demo/src/main/java/com/zedalpha/shadowgadgets/demo/topic/compat/ComposeIntroPanel.kt#L29
 

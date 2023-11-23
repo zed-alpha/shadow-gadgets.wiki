@@ -158,8 +158,8 @@ The demo app has [a page][PlaneTopic] that shows all three planes in use in
 both an interactive and a static setup.
 
 
-  [PerformanceOverhead]:Color-compat.md#performance-and-overhead
+  [PerformanceOverhead]:Color-compat#performance-and-overhead
 
-  [ViewGroupsBehavior]:ViewGroups.md#behavior
+  [ViewGroupsBehavior]:ViewGroups#behavior
 
   [PlaneTopic]:../blob/master/demo/src/main/java/com/zedalpha/shadowgadgets/demo/topic/PlaneTopic.kt
