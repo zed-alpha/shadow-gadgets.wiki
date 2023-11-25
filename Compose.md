@@ -1,12 +1,12 @@
-**Package:** `com.zedalpha.shadowgadgets.compose`
+**Package:** [`com.zedalpha.shadowgadgets.compose`][compose]
 
 The `compose` package comprises just two `Modifier` functions (and one
 overload) to replace the inbuilt [`shadow`][shadow].
 
 ## Modifier.clippedShadow
 
-`clippedShadow` behaves just like `shadow`, and the base function has the
-exact same signature:
+[`clippedShadow`][clippedShadow] behaves just like `shadow`, and the base
+function has the exact same signature:
 
 ```kotlin
 fun Modifier.clippedShadow(
@@ -63,8 +63,8 @@ special behavior that's described in the next section.
 
 ## Modifier.shadowCompat
 
-This one is for use when only the color compat functionality is needed, without
-the clip, in order to save some overhead:
+The [`shadowCompat`][shadowCompat] modifier is useful when only the color compat
+functionality is needed, without the clip, in order to save some overhead:
 
 ```kotlin
 fun Modifier.shadowCompat(
@@ -78,8 +78,8 @@ fun Modifier.shadowCompat(
 )
 ```
 
-It has the same parameter list as the `clippedShadow` overload, but
-here `colorCompat`'s default value is null, which causes it to be automatically
+It has the same parameter list as the `clippedShadow` overload, but here
+`colorCompat`'s default value is null, which causes it to be automatically
 calculated as a blend of the supplied `ambientColor` and `spotColor`, in the
 same manner as described for `ShadowColorsBlender` on the [Color Compat wiki
 page][ShadowColorsBlender]. A separate helper object is not necessary here,
@@ -101,7 +101,13 @@ one for Views, apart from some minor irrelevant color variations, so they can
 be compared side by side.
 
 
+  [compose]:https://zed-alpha.github.io/shadow-gadgets/compose/com.zedalpha.shadowgadgets.compose/index.html
+
   [shadow]:https://developer.android.com/reference/kotlin/androidx/compose/ui/Modifier#(androidx.compose.ui.Modifier).shadow(androidx.compose.ui.unit.Dp,androidx.compose.ui.graphics.Shape,kotlin.Boolean,androidx.compose.ui.graphics.Color,androidx.compose.ui.graphics.Color)
+
+  [clippedShadow]:https://zed-alpha.github.io/shadow-gadgets/compose/com.zedalpha.shadowgadgets.compose/clipped-shadow.html
+
+  [shadowCompat]:https://zed-alpha.github.io/shadow-gadgets/compose/com.zedalpha.shadowgadgets.compose/shadow-compat.html
 
   [ComposeTopic]:../blob/master/demo/src/main/java/com/zedalpha/shadowgadgets/demo/topic/ComposeTopic.kt#L193
 

@@ -1,4 +1,4 @@
-**Package:** `com.zedalpha.shadowgadgets.view.viewgroup`
+**Package:** [`com.zedalpha.shadowgadgets.view.viewgroup`][viewgroup]
 
 There are two general categories of `ViewGroup`s: Recycling and Regular. Their
 primary function is to act as helpers that can automatically set shadow
@@ -14,7 +14,8 @@ plane, all of the groups are able to take over their child shadows' draws,
 allowing them to be inlined without the clip setting restrictions that exist for
 non-library parents.
 
-The current groups all implement the `ShadowsViewGroup` interface:
+The current groups all implement the [`ShadowsViewGroup`][ShadowsViewGroup]
+interface:
 
 ```kotlin
 sealed interface ShadowsViewGroup {
@@ -32,11 +33,12 @@ all of the group's children. The last one is a flag to disable the group's
 takeover of `Inline` shadow draws, as it causes the native child draw routine to
 be altered a bit, and is best avoided in certain situations.
 
-`ShadowsViewGroup` is a replacement for the previous `ClippedShadowsViewGroup`,
-which is now deprecated. In order to deprecate all of the old groups without
-breaking things, `ShadowsViewGroup` currently extends `ClippedShadowsViewGroup`,
-and all of the concrete implementations are likewise arranged;
-e.g., `ShadowsFrameLayout` extends `ClippedShadowsFrameLayout`.
+`ShadowsViewGroup` is a replacement for the previous
+[`ClippedShadowsViewGroup`][ClippedShadowsViewGroup], which is now deprecated.
+In order to deprecate all of the old groups without breaking things,
+`ShadowsViewGroup` currently extends `ClippedShadowsViewGroup`, and all of the
+concrete implementations are likewise arranged; e.g., `ShadowsFrameLayout`
+extends `ClippedShadowsFrameLayout`.
 
 The library currently includes the deprecated predecessors for all of Recycling
 and Regular groups mentioned in the following sections. They all have the same
@@ -72,10 +74,9 @@ optimized for shadows on all of their children:
 + `ShadowsGridView`
 + `ShadowsStackView`
 
-These are all located in the `com.zedalpha.shadowgadgets.view.viewgroup`
-package. Each implements the `ShadowsViewGroup` interface but otherwise behaves
-exactly like its base `ViewGroup`, and is a drop-in replacement in both code
-and XML. For example:
+Each implements the `ShadowsViewGroup` interface but otherwise behaves exactly
+like its base `ViewGroup`, and is a drop-in replacement in both code and XML.
+For example:
 
 ```xml
 <com.zedalpha.shadowgadgets.view.viewgroup.ShadowsRecyclerView
@@ -94,7 +95,7 @@ corresponding property in code. If the children need library properties set
 individually, that can be done in the `Adapter`.
 
 Additionally, Recycling groups do not take over `Inline` shadow draws for
-their children by default – i.e., `ignoreInlineChildShadows == true`. A group
+their children by default – i.e., `ignoreInlineChildShadows = true`. A group
 taking over draws involves modifying the normal child routine a bit, and we'd
 like to avoid that for groups that need to redraw rapidly while scrolling. Their
 most common uses usually don't involve setups which would necessitate using that
@@ -107,7 +108,7 @@ or with the corresponding property in code.
 
 The Regular groups have all of the same library properties as the Recycling
 ones. However, they _do_ take over `Inline` child shadow draws by default –
-i.e., `ignoreInlineChildShadows == false` – so that the `clipChildren` and
+i.e., `ignoreInlineChildShadows = false` – so that the `clipChildren` and
 `clipToOutline` settings discussed on [the `ShadowPlane` page][InlineClips]
 are not required. It seems preferable to have everything working out of the box
 with this type, since individual shadows going missing unexpectedly can be hard
@@ -161,15 +162,20 @@ The following comprise the full list of Regular `ShadowsViewGroup`s:
 + `ShadowsRadioGroup`
 + `ShadowsRelativeLayout`
 
-As with the Recycling groups, they all implement `ShadowsViewGroup` and are
-located in `com.zedalpha.shadowgadgets.view.viewgroup`. Each is a drop-in
-replacement for the base `ViewGroup` in both code and XML.
+As with the Recycling groups, they all implement `ShadowsViewGroup`, and each is
+a drop-in replacement for its base `ViewGroup` in both code and XML.
 
 ## Examples
 
 The demo app's [Apply page][ApplyTopic] has an example of both Recycling and
 Regular groups.
 
+
+  [viewgroup]:https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view.viewgroup/index.html
+
+  [ShadowsViewGroup]:https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view.viewgroup/-shadows-view-group/index.html
+
+  [ClippedShadowsViewGroup]:https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view.viewgroup/-clipped-shadows-view-group/index.html
 
   [InlineClips]:ShadowPlane#non-library-parents
 

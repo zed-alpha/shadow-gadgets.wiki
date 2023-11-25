@@ -1,7 +1,8 @@
-**Package:** `com.zedalpha.shadowgadgets.view.drawable`
+**Package:** [`com.zedalpha.shadowgadgets.view.drawable`][drawable]
 
-As with the other `Clipped` components, `ClippedShadowDrawable` is now
-deprecated, replaced with `ShadowDrawable` located in the `drawable` subpackage.
+As with the other `Clipped` components,
+[`ClippedShadowDrawable`][ClippedShadowDrawable] is now deprecated, replaced
+with [`ShadowDrawable`][ShadowDrawable] located in the `drawable` subpackage.
 Like the other tools, the drawable has been updated and renamed to support color
 compat, which is realized here with a simple `var colorCompat: Int` property.
 Its default value is black – specifically, `#FF000000` – and if any other value
@@ -13,12 +14,18 @@ unclipped versions, for the same reason that an unclipped `View` option is
 offered: to skip the potentially expensive clip operation if that area is going
 to be drawn over anyway.
 
+Like with `View`s, on API levels 30 and above, if a clipped shadow is not shaped
+as a circle, plain rectangle, or a regular round rectangle, the shape `Path`
+must be provided manually. That's done here through the drawable's
+[`setClipPathProvider()`][setClipPathProvider] function, which is analogous to
+setting a [`ViewPathProvider`][ViewPathProvider] on a target `View`.
+
 `ShadowDrawable` is essentially a very thin wrapper around the core classes used
 to draw these shadows in the other tools. It's provided mainly as a convenience
 for those who would like to be able to draw these manually without having to
-mess with the `core` module directly. It requires a
-hardware-accelerated `Canvas` to work, as do all of the tools, and there are a
-few ways in which it does not act like a regular `Drawable`.
+mess with the `core` module directly. It requires a hardware-accelerated
+`Canvas` to work, as do all of the tools, and there are a few ways in which it
+does not act like a regular `Drawable`.
 
 ## Invalidation
 
@@ -73,6 +80,16 @@ The [second color compat page][CompatDrawableTopic] in the demo app shows an
 example drawable that's been customized to automatically center, along with
 some controls to fiddle with the color and rotation and such.
 
+
+  [drawable]:https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view.drawable/index.html
+
+  [ClippedShadowDrawable]:https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-clipped-shadow-drawable/index.html
+
+  [ShadowDrawable]:https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view.drawable/-shadow-drawable/index.html
+
+  [setClipPathProvider]:https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view.drawable/-shadow-drawable/set-clip-path-provider.html
+
+  [ViewPathProvider]:https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-view-path-provider/index.html
 
   [DrawableTopic]:../blob/master/demo/src/main/java/com/zedalpha/shadowgadgets/demo/topic/DrawableTopic.kt
 

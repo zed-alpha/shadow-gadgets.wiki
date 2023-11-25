@@ -1,4 +1,4 @@
-**Package:** `com.zedalpha.shadowgadgets.view`
+**Package:** [`com.zedalpha.shadowgadgets.view`][view]
 
 Unfortunately, there are minor differences with some of the lower-level
 graphics stuff only on API levels 24 through 28 (Nougat, Oreo, and Pie). In
@@ -24,7 +24,8 @@ exactly what causes it.
 
 One way to mitigate it is to force the shadow draw to go through a layer, almost
 like it's being composited for color compat, but without the tint filter. The
-current method to do that is with another `View` extension property:
+current method to do that is with another extension property,
+[`forceShadowLayer`][forceShadowLayer].
 
 ```kotlin
 var View.forceShadowLayer: Boolean
@@ -39,5 +40,9 @@ Since I'm uncertain of the root cause, I can't point out any specifics to avoid
 or ensure; all I can suggest is to test thoroughly if any clipped shadows are
 to be used inside animated parents on those versions.
 
+
+  [view]:https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/index.html
+
+  [forceShadowLayer]:https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/force-shadow-layer.html
 
   [IntroTopic]:../blob/master/demo/src/main/java/com/zedalpha/shadowgadgets/demo/topic/IntroTopic.kt#L50

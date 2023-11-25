@@ -1,4 +1,4 @@
-**NB:** The `inflation` package hasn't been updated for quite a while, apart from the addition of inline docs. I don't imagine that anyone's using it, but I'm happy to bring it up to date, if so. Just [create an issue](https://github.com/zed-alpha/shadow-gadgets/issues/new) for the outdated feature.
+**NB:** The `inflation` package hasn't been updated for quite a while, apart from the addition of inline docs. I don't imagine that anyone's using it, but I'm happy to bring it up to date, if so. Just [create an issue][issue] for the outdated feature.
 
 The consumer ProGuard rules that kept the necessary helper classes have been removed. If you're using either of the AppCompat or the MaterialComponents helpers, you'll need to manually add the appropriate rule below to your proguard-rules.pro file.
 
@@ -7,7 +7,6 @@ The consumer ProGuard rules that kept the necessary helper classes have been rem
 -keep class com.zedalpha.shadowgadgets.view.inflation.MaterialComponentsShadowHelper
 ```
 
-
 The following content is from an old revision of the README, but it was current when development on this feature stopped, so it should still be accurate.
 
 ---
@@ -15,7 +14,7 @@ The following content is from an old revision of the README, but it was current 
 <br />
 
 
-**Package:** `com.zedalpha.shadowgadgets.view.inflation`
+**Package:** [`com.zedalpha.shadowgadgets.view.inflation`][inflation]
 
 The library also offers a few ways to enable the clip fix automatically by inserting a helper into the layout inflation pipeline. Since a standard setup these days often involves a Material Components theme on an `AppCompatActivity`, we'll use that one to illustrate the main points. The differences in usage for regular AppCompat themes, and for non-library `Activity` classes, follow the description of Tag Matchers, which are common to all three arrangements.
 
@@ -252,3 +251,8 @@ In code, using this with a platform `Activity` class is quite similar to the lib
     ```
 
     If you need to alter that behavior, or to integrate this with an existing `Application` subclass, you can use `ShadowHelperApplication` as just an example.
+
+
+  [issue]:https://github.com/zed-alpha/shadow-gadgets/issues/new
+
+  [inflation]:https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view.inflation/index.html

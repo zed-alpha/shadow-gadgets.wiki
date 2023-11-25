@@ -1,18 +1,23 @@
-**Package:** `com.zedalpha.shadowgadgets.view`
+**Package:** [`com.zedalpha.shadowgadgets.view`][view]
 
 The library now offers a mechanism by which to add color to shadows on versions
 prior to API level 28 (Pie), when the native ambient and spot colors were added
-to the SDK. The new `View.outlineShadowColorCompat` extension property can be
-used to set a color with which to tint shadows on versions before Pie, and its
-companion property `View.forceOutlineShadowColorCompat` is available to force
-this method to be used on newer versions as well, for the purposes of
-consistency, comparison, testing, etc.
+to the SDK. The new [`View.outlineShadowColorCompat`][outlineShadowColorCompat]
+extension property can be used to set a color with which to tint shadows on
+versions before Pie.
 
 ```kotlin
 @get:ColorInt
 @setparam:ColorInt
 var View.outlineShadowColorCompat: Int
+```
 
+Its companion property
+[`View.forceOutlineShadowColorCompat`][forceOutlineShadowColorCompat]
+is available to force this method to be used on newer versions as well, for the
+purposes of consistency, comparison, testing, etc.
+
+```kotlin
 var View.forceOutlineShadowColorCompat: Boolean
 ```
 
@@ -30,8 +35,9 @@ require a sized compositing layer.
 At the SDK level, it's only possible to tint the composited ambient and spot
 shadows as a whole rather than individually, hence the single color to replace
 the two native ones in later versions. As a convenience, the library includes a
-helper class that can be used to blend the ambient and spot colors for later
-versions into a single color for our compat functionality.
+helper class – [`ShadowColorsBlender`][ShadowColorsBlender] that can be used to
+blend the ambient and spot colors for later versions into a single color for
+the compat functionality.
 
 Do note that this is completely optional; you can use whatever valid color you
 like with `outlineShadowColorCompat`.
@@ -41,20 +47,19 @@ class ShadowColorsBlender(context: Context)
 ```
 
 This helper class uses the `Context`'s theme alphas for ambient and spot shadows
-to proportionally blend those colors into a single value to be used
-with `outlineShadowColorCompat`. The `Context` passed must have the relevant
-theme for the current `Window`, but that's only a concern if you've
-changed `android:ambientShadowAlpha` or `android:spotShadowAlpha` for a
-given `Activity` or `Dialog`.
+to proportionally blend those colors into a single value to be used with
+`outlineShadowColorCompat`. The `Context` passed must have the relevant theme
+for the current `Window`, but that's only a concern if you've changed the
+value of `android:ambientShadowAlpha` or `android:spotShadowAlpha` for a given
+`Activity` or `Dialog`.
 
 The class has two functions:
 
 + `fun blend(@ColorInt ambientColor: Int, @ColorInt spotColor: Int): Int` –
   Returns a `@ColorInt` calculated by blending the passed colors in proportion
-  to
-  their respective theme alphas. Unfortunately, this has to be called and set on
-  the target `View` manually, since the native color properties and attributes
-  didn't exist at all on older versions.
+  to their respective theme alphas. Unfortunately, this has to be called and set
+  on the target `View` manually, since the native color properties and
+  attributes didn't exist at all on older versions.
 
   Please note that the blending calculation gives decent results only if the
   `ambientColor` and `spotColor` themselves are opaque. I haven't yet wrapped
@@ -63,9 +68,8 @@ The class has two functions:
 
 + `fun onConfigurationChanged()` – To be called from the corresponding method in
   your UI component; i.e., the `Activity`, `Fragment`, etc. This is only
-  necessary
-  if you're already overriding the corresponding UI method, and you've set
-  different alpha values for different themes.
+  necessary if you're already overriding the corresponding UI method, and you've
+  set different alpha values for different themes.
 
 ## Independent use
 
@@ -122,6 +126,14 @@ Developer options – e.g., [Profile GPU/HWUI rendering][Profile] – can give y
 an idea of how much more expensive color compat shadows are compared to ones
 that are only clipped.
 
+
+  [view]:https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/index.html
+
+  [outlineShadowColorCompat]:https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/outline-shadow-color-compat.html
+
+  [forceOutlineShadowColorCompat]:https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/force-outline-shadow-color-compat.html
+
+  [ShadowColorsBlender]:https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-shadow-colors-blender/index.html
 
   [ViewIntroPanel]:../blob/master/demo/src/main/java/com/zedalpha/shadowgadgets/demo/topic/compat/ViewIntroPanel.kt
 
