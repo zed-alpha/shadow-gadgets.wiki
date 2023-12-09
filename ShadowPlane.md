@@ -1,4 +1,4 @@
-**Package:** [`com.zedalpha.shadowgadgets.view`][view]
+**Package:** `com.zedalpha.shadowgadgets.view`
 
 The library's main limitation is inherent to its technique, which was chosen
 because it allows the fix to be externally applied to any `View` without having
@@ -151,8 +151,6 @@ it acts like a non-library parent and requires the `clipChildren` and
 The demo app has [a page][PlaneTopic] that shows all three planes in use in
 both an interactive and a static setup.
 
-
-  [view]:https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/index.html
 
   [ShadowPlane]:https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-shadow-plane/index.html
 

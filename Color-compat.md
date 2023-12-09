@@ -1,4 +1,4 @@
-**Package:** [`com.zedalpha.shadowgadgets.view`][view]
+**Package:** `com.zedalpha.shadowgadgets.view`
 
 The library now offers a mechanism by which to add color to shadows on versions
 prior to API level 28 (Pie), when the native ambient and spot colors were added
@@ -126,8 +126,6 @@ Developer options – e.g., [Profile GPU/HWUI rendering][Profile] – can give y
 an idea of how much more expensive color compat shadows are compared to ones
 that are only clipped.
 
-
-  [view]:https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/index.html
 
   [outlineShadowColorCompat]:https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/outline-shadow-color-compat.html
 

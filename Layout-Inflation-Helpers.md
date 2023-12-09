@@ -14,7 +14,7 @@ The following content is from an old revision of the README, but it was current 
 <br />
 
 
-**Package:** [`com.zedalpha.shadowgadgets.view.inflation`][inflation]
+**Package:** `com.zedalpha.shadowgadgets.view.inflation`
 
 The library also offers a few ways to enable the clip fix automatically by inserting a helper into the layout inflation pipeline. Since a standard setup these days often involves a Material Components theme on an `AppCompatActivity`, we'll use that one to illustrate the main points. The differences in usage for regular AppCompat themes, and for non-library `Activity` classes, follow the description of Tag Matchers, which are common to all three arrangements.
 

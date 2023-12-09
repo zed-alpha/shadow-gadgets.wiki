@@ -13,6 +13,8 @@ pages as follows:
 
 + Parent matrix on Android N-P -> [View.forceShadowLayer](View.forceShadowLayer)
 
+The code docs are available separately [through github.io][Documentation].
+
 ---
 
 ### Layout inflation helpers
@@ -26,3 +28,5 @@ though, and has had minor maintenance updates in the meantime to ensure so.
 
 
   [Limitations]:../blob/master/README.md#limitations-and-recourses
+
+  [Documentation]:https://zed-alpha.github.io/shadow-gadgets

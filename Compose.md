@@ -1,4 +1,4 @@
-**Package:** [`com.zedalpha.shadowgadgets.compose`][compose]
+**Package:** `com.zedalpha.shadowgadgets.compose`
 
 The `compose` package comprises just two `Modifier` functions (and one
 overload) to replace the inbuilt [`shadow`][shadow].
@@ -100,8 +100,6 @@ a color compat stress test setup for Compose that's visually identical to the
 one for Views, apart from some minor irrelevant color variations, so they can
 be compared side by side.
 
-
-  [compose]:https://zed-alpha.github.io/shadow-gadgets/compose/com.zedalpha.shadowgadgets.compose/index.html
 
   [shadow]:https://developer.android.com/reference/kotlin/androidx/compose/ui/Modifier#(androidx.compose.ui.Modifier).shadow(androidx.compose.ui.unit.Dp,androidx.compose.ui.graphics.Shape,kotlin.Boolean,androidx.compose.ui.graphics.Color,androidx.compose.ui.graphics.Color)
 

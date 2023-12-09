@@ -1,4 +1,4 @@
-**Package:** [`com.zedalpha.shadowgadgets.view`][view]
+**Package:** `com.zedalpha.shadowgadgets.view`
 
 The clip feature's other main limitation comes on Android R and above, when
 calculating the clip `Path` for `View`s with irregular shapes; i.e., `View`s
@@ -23,7 +23,7 @@ its `Outline` like a puzzle piece based on its size, and then uses that shape
 
 ```kotlin
 @RequiresApi(30)
-class PuzzlePieceView constructor(
+class PuzzlePieceView @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null
 ) : View(context, attrs) {
@@ -33,15 +33,15 @@ class PuzzlePieceView constructor(
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
 
     init {
+        pathProvider = ViewPathProvider { _, path ->
+            path.set(viewPath)
+        }
         outlineProvider = object : ViewOutlineProvider() {
             override fun getOutline(view: View, outline: Outline) {
                 val sideLength = minOf(view.width, view.height).toFloat()
                 viewPath.setToPuzzlePiece(sideLength)
                 outline.setPath(viewPath)
             }
-        }
-        pathProvider = ViewPathProvider { _, path ->
-            path.set(viewPath)
         }
         clipOutlineShadow = true
 
@@ -94,8 +94,6 @@ if they're not being used otherwise.
 The demo app's [Irregular page][IrregularTopic] has a demonstration of its use,
 as well as a more straightforward example of using `ViewPathProvider`.
 
-
-  [view]:https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/index.html
 
   [ViewPathProvider]:https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-view-path-provider/index.html
 

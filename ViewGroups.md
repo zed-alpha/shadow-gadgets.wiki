@@ -1,4 +1,4 @@
-**Package:** [`com.zedalpha.shadowgadgets.view.viewgroup`][viewgroup]
+**Package:** `com.zedalpha.shadowgadgets.view.viewgroup`
 
 There are two general categories of `ViewGroup`s: Recycling and Regular. Their
 primary function is to act as helpers that can automatically set shadow
@@ -6,13 +6,10 @@ properties on their children from attributes in layout XML. They can also be
 created programmatically, but the automatic setting behavior only works during
 initialization, as explained below in [Behavior](#behavior).
 
-The Recycling groups also implement special behavior to maintain their
-children's shadows across the repeated detach/reattach cycles that happen while
-scrolling, preventing the shadows from constantly disposing of themselves only
-to be immediately recreated. Additionally, with the introduction of the `Inline`
-plane, all of the groups are able to take over their child shadows' draws,
-allowing them to be inlined without the clip setting restrictions that exist for
-non-library parents.
+These groups also have a special behavior with shadows in the
+[`Inline`][Inline] plane, to handle those rare cases where a library shadow
+must be interleaved between the target's siblings, but the required layout
+settings cannot be accommodated.
 
 The current groups all implement the [`ShadowsViewGroup`][ShadowsViewGroup]
 interface:
@@ -31,7 +28,10 @@ Each property has a corresponding XML attribute with the exact same name and
 possible values. The first four are conveniences for setting a single value on
 all of the group's children. The last one is a flag to disable the group's
 takeover of `Inline` shadow draws, as it causes the native child draw routine to
-be altered a bit, and is best avoided in certain situations.
+be altered a bit, and is best avoided in certain situations. (If you have to
+deal with `ignoreInlineChildShadows`, I apologize. Between the counterintuitive
+design and "backwards" values, it's extremely confusing. It might be replaced at
+somepoint.)
 
 `ShadowsViewGroup` is a replacement for the previous
 [`ClippedShadowsViewGroup`][ClippedShadowsViewGroup], which is now deprecated.
@@ -61,12 +61,7 @@ children after they themselves have attached, but I think point is clear.)
 
 ## Recycling ViewGroups
 
-By default, the library's shadow objects dispose of themselves whenever the
-target `View` is detached from the hierarchy. Since Recycling `ViewGroup`s
-continually detach and reattach their children during scroll events, this would
-cause some rather inefficient handling with the default behavior. To that end,
-the library offers these customized Recycling `ViewGroup` subclasses that are
-optimized for shadows on all of their children:
+There are currently five Recycling groups:
 
 + `ShadowsRecyclerView`
 + `ShadowsListView`
@@ -94,7 +89,7 @@ clip, the default behavior should be disabled by setting
 corresponding property in code. If the children need library properties set
 individually, that can be done in the `Adapter`.
 
-Additionally, Recycling groups do not take over `Inline` shadow draws for
+Additionally, Recycling groups do _not_ take over `Inline` shadow draws for
 their children by default – i.e., `ignoreInlineChildShadows = true`. A group
 taking over draws involves modifying the normal child routine a bit, and we'd
 like to avoid that for groups that need to redraw rapidly while scrolling. Their
@@ -171,7 +166,7 @@ The demo app's [Apply page][ApplyTopic] has an example of both Recycling and
 Regular groups.
 
 
-  [viewgroup]:https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view.viewgroup/index.html
+  [Inline]:https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-shadow-plane/-inline/index.html
 
   [ShadowsViewGroup]:https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view.viewgroup/-shadows-view-group/index.html
 

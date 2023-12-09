@@ -1,4 +1,4 @@
-**Package:** [`com.zedalpha.shadowgadgets.view`][view]
+**Package:** `com.zedalpha.shadowgadgets.view`
 
 Unfortunately, there are minor differences with some of the lower-level
 graphics stuff only on API levels 24 through 28 (Nougat, Oreo, and Pie). In
@@ -40,8 +40,6 @@ Since I'm uncertain of the root cause, I can't point out any specifics to avoid
 or ensure; all I can suggest is to test thoroughly if any clipped shadows are
 to be used inside animated parents on those versions.
 
-
-  [view]:https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/index.html
 
   [forceShadowLayer]:https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/force-shadow-layer.html
 

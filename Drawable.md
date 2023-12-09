@@ -1,4 +1,4 @@
-**Package:** [`com.zedalpha.shadowgadgets.view.drawable`][drawable]
+**Package:** `com.zedalpha.shadowgadgets.view.drawable`
 
 As with the other `Clipped` components,
 [`ClippedShadowDrawable`][ClippedShadowDrawable] is now deprecated, replaced
@@ -80,8 +80,6 @@ The [second color compat page][CompatDrawableTopic] in the demo app shows an
 example drawable that's been customized to automatically center, along with
 some controls to fiddle with the color and rotation and such.
 
-
-  [drawable]:https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view.drawable/index.html
 
   [ClippedShadowDrawable]:https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-clipped-shadow-drawable/index.html
 
