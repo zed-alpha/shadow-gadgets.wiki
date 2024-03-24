@@ -2,7 +2,7 @@
 
 The clip feature's other main limitation comes on Android R and above, when
 calculating the clip `Path` for `View`s with irregular shapes; i.e., `View`s
-that aren't rectangles, regular round rectangles, or circles. Reflection is
+that aren't rectangles, regular rounded rectangles, or circles. Reflection is
 required to get at the `Path` that describes those irregular shapes, and the
 increasing restrictions on non-SDK interfaces have finally made that field
 inaccessible. For these cases, the library has a

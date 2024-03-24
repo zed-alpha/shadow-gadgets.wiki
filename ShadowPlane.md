@@ -6,7 +6,7 @@ to modify it or its existing setup. That method is basically to disable the
 target's built-in shadow, then to draw a clipped copy in its parent's overlay.
 Since the shadow is essentially pulled out of the normal draw routine, it's
 possible to end up with a different kind of artifact than that which this is
-meant to be fixing.
+meant to fix.
 
 <p align="center">
 <img
@@ -112,9 +112,8 @@ being clipped by anything else. Specifically:
   internally; e.g., `CardView` and its variants.
 
 If either of those is `true` when the shadow is created, its draw is disabled,
-since it would be mostly or completely invisible, which is the main reason that
-`Inline` is not the default. There is a rather explicit debug warning log,
-though, if one of these shadows is used in such a setup.
+since it would be mostly or completely invisible. There is a rather explicit
+debug warning log, though, if one of these shadows is used in such a setup.
 
 Due to variations in the underlying graphics stuff between Android versions,
 `Inline` shadows in non-library parents on API levels 24 through 28 (Nougat,

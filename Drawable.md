@@ -15,7 +15,7 @@ offered: to skip the potentially expensive clip operation if that area is going
 to be drawn over anyway.
 
 Like with `View`s, on API levels 30 and above, if a clipped shadow is not shaped
-as a circle, plain rectangle, or a regular round rectangle, the shape `Path`
+as a circle, plain rectangle, or a regular rounded rectangle, the shape `Path`
 must be provided manually. That's done here through the drawable's
 [`setClipPathProvider()`][setClipPathProvider] function, which is analogous to
 setting a [`ViewPathProvider`][ViewPathProvider] on a target `View`.
