@@ -19,6 +19,7 @@
   + [Behavior](ViewGroups#behavior)
   + [Recycling ViewGroups](ViewGroups#recycling-viewgroups)
   + [Regular ViewGroups](ViewGroups#regular-viewgroups)
+  + [Lint integration](ViewGroups#lint-integration)
   + [Examples](ViewGroups#examples)
 + [Drawable](Drawable)
   + [Invalidation](Drawable#invalidation)

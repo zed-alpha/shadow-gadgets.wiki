@@ -107,10 +107,10 @@ be compared side by side.
 
   [shadowCompat]:https://zed-alpha.github.io/shadow-gadgets/compose/com.zedalpha.shadowgadgets.compose/shadow-compat.html
 
-  [ComposeTopic]:../blob/master/demo/src/main/java/com/zedalpha/shadowgadgets/demo/topic/ComposeTopic.kt#L193
+  [ComposeTopic]:../blob/master/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/ComposeTopic.kt#L193
 
   [ShadowColorsBlender]:Color-compat#blending-colors
 
-  [ComposeIntroPanel]:../blob/master/demo/src/main/java/com/zedalpha/shadowgadgets/demo/topic/compat/ComposeIntroPanel.kt#L29
+  [ComposeIntroPanel]:../blob/master/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/compat/ComposeIntroPanel.kt#L29
 
-  [CompatStressTestTopic]:../blob/master/demo/src/main/java/com/zedalpha/shadowgadgets/demo/topic/compat/CompatStressTestTopic.kt#L36
+  [CompatStressTestTopic]:../blob/master/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/compat/CompatStressTestTopic.kt#L36

@@ -169,4 +169,4 @@ both an interactive and a static setup.
 
   [ViewGroupsBehavior]:ViewGroups#behavior
 
-  [PlaneTopic]:../blob/master/demo/src/main/java/com/zedalpha/shadowgadgets/demo/topic/PlaneTopic.kt
+  [PlaneTopic]:../blob/master/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/PlaneTopic.kt

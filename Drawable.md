@@ -89,6 +89,6 @@ some controls to fiddle with the color and rotation and such.
 
   [ViewPathProvider]:https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-view-path-provider/index.html
 
-  [DrawableTopic]:../blob/master/demo/src/main/java/com/zedalpha/shadowgadgets/demo/topic/DrawableTopic.kt
+  [DrawableTopic]:../blob/master/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/DrawableTopic.kt
 
-  [CompatDrawableTopic]:../blob/master/demo/src/main/java/com/zedalpha/shadowgadgets/demo/topic/compat/CompatDrawableTopic.kt
+  [CompatDrawableTopic]:../blob/master/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/compat/CompatDrawableTopic.kt

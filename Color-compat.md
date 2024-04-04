@@ -133,8 +133,8 @@ that are only clipped.
 
   [ShadowColorsBlender]:https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-shadow-colors-blender/index.html
 
-  [ViewIntroPanel]:../blob/master/demo/src/main/java/com/zedalpha/shadowgadgets/demo/topic/compat/ViewIntroPanel.kt
+  [ViewIntroPanel]:../blob/master/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/compat/ViewIntroPanel.kt
 
-  [CompatStressTestTopic]:../blob/master/demo/src/main/java/com/zedalpha/shadowgadgets/demo/topic/compat/CompatStressTestTopic.kt
+  [CompatStressTestTopic]:../blob/master/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/compat/CompatStressTestTopic.kt
 
   [Profile]:https://developer.android.com/topic/performance/rendering/inspect-gpu-rendering#enable_rendering_profiler

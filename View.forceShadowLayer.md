@@ -43,4 +43,4 @@ to be used inside animated parents on those versions.
 
   [forceShadowLayer]:https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/force-shadow-layer.html
 
-  [IntroTopic]:../blob/master/demo/src/main/java/com/zedalpha/shadowgadgets/demo/topic/IntroTopic.kt#L50
+  [IntroTopic]:../blob/master/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/IntroTopic.kt#L50

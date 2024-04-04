@@ -171,7 +171,7 @@ identifiers instead, and that also set slightly different issue IDs with a
 common suffix, in order to avoid interfering with the native registry. The
 `lint` block shown below has the complete list of the appended IDs.
 
-I'm fairly certain that I've covered all of the standard checks, except for
+I'm fairly certain that I've covered all of the standard checks except for
 `RecyclerView`'s `InvalidSetHasFixedSize` check, which is separate from the
 built-in ones in the IDE, and is packaged with `RecyclerView` itself. It's
 available from [the library's source][RecyclerDetector], and certainly the
@@ -249,4 +249,4 @@ Regular groups.
 
   [LintXml]:https://googlesamples.github.io/android-custom-lint-rules/usage/lintxml.md.html
 
-  [ApplyTopic]:../blob/master/demo/src/main/java/com/zedalpha/shadowgadgets/demo/topic/ApplyTopic.kt
+  [ApplyTopic]:../blob/master/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/ApplyTopic.kt
