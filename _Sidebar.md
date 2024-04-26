@@ -1,6 +1,8 @@
-# [Home](Home)
+### [Home](Home)
 
-## Views
+---
+
+### Views
 + [**ShadowPlane**](ShadowPlane)
   + [**Enum class**](ShadowPlane#shadowplane)
   + [**Foreground plane**](ShadowPlane#foreground-plane)
@@ -29,7 +31,7 @@
   + [**Disposal**](Drawable#disposal)
   + [**Examples**](Drawable#examples)
 
-## Compose
+### Compose
 + [**Intro**](Compose)
 + [**Modifier.clippedShadow**](Compose#modifierclippedshadow)
 + [**Modifier.shadowCompat**](Compose#modifiershadowcompat)
