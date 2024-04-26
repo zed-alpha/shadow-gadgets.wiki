@@ -1,12 +1,11 @@
 **Package:** `com.zedalpha.shadowgadgets.view`
 
-The library's main limitation is inherent to its technique, which was chosen
-because it allows the fix to be externally applied to any `View` without having
-to modify it or its existing setup. That method is basically to disable the
-target's built-in shadow, then to draw a clipped copy in its parent's overlay.
+The library accomplishes its effects by disabling the target's inherent shadow
+and drawing a modified copy in the parent `ViewGroup`'s overlay, by default.
+This particular method was chosen because it allows these effects to be applied
+externally to any `View` without having to modify it or its existing setup.
 Since the shadow is essentially pulled out of the normal draw routine, it's
-possible to end up with a different kind of artifact than that which this is
-meant to fix.
+possible to end up with a another kind of artifact.
 
 <p align="center">
 <img
@@ -24,30 +23,30 @@ hence this auxiliary property and its corresponding enum class.
 
 ## ShadowPlane
 
-The [`ShadowPlane`][ShadowPlane] determines where exactly the shadow draw is
-inserted into the hierarchy's routine.
+The [`ShadowPlane`][ShadowPlane] determines where the target's library shadow is
+inserted into the `View` hierarchy's draw routine.
 
 ```kotlin
 enum class ShadowPlane { Foreground, Background, Inline }
 ```
 
-This value is set on a target with another extension property,
-[`View.shadowPlane`][shadowPlaneProperty], which can be modified at any time.
+It is applied with the [`View.shadowPlane`][shadowPlaneProperty] property, and
+can be changed at any time.
 
 ### Foreground plane
 
 [`Foreground`][Foreground] draws in the overlay of the target's parent
 `ViewGroup`, after all of its children. It is the default, partly because it was
 the original solution, but mainly because it's straightforward to understand and
-employ, and it has the fewest restrictions to use out of the box.
+employ, and it has the fewest requirements and restrictions out of the box.
 
 Aside from the library's main clip function, shadows in this plane will be
 clipped by the hierarchy's overall draw routine in the same way that its
 target `View` is clipped. That is, if the target is clipped to its parent's
 bounds because the parent's parent (the grandparent) has `clipChildren` set
-to `true`, then the shadow will be clipped there as well. If the grandparent has
-that set to `false`, the shadow will show out of bounds along with the target.
-In other words, it looks correct.
+to `true`, then the library's shadow will be clipped there as well. If the
+grandparent has that set to `false`, the shadow will show out of bounds along
+with the target. In other words, it looks correct.
 
 ### Background plane
 
@@ -104,7 +103,7 @@ work inside non-library parent `ViewGroup`s only if the target `View` is not
 being clipped by anything else. Specifically:
 
 + The parent `ViewGroup` must have `clipChildren` set to `false`. The default
-  value is `true`, so this has to be set manually in pretty much any
+  value is `true`, so this has to be set manually on pretty much any
   `ViewGroup`.
 
 + The target `View` itself must have `clipToOutline` set to `false`, which is
@@ -125,16 +124,12 @@ and overhead][PerformanceOverhead] section for color compat.
 #### Library parents
 
 If an `Inline` shadow is on a target that is a child of one of the library's
-[`ShadowsViewGroup`][ShadowsViewGroup]s (and, for now, the
-[`ClippedShadowsViewGroup`][ClippedShadowsViewGroup]s), the `clipChildren` and
+[`ShadowsViewGroup`][ShadowsViewGroup]s, the `clipChildren` and
 `clipToOutline` settings are not necessary, as the draw can be handed off to the
-parent where it's inserted before those child clip operations happen.
-
-However, to be able to insert these draws between children, `ShadowsViewGroup`s
+parent where it's handled in a manner that avoids those clip operations. However, to be able to insert these draws between children, `ShadowsViewGroup`s
 have to manually reorder the child draws, which adds a tiny bit of overhead and
 prevents some of the low-level optimizations that hardware-acceleration brought
-in the first place. This special behavior simply offers another possible fix
-option for particular setups and requirements.
+in the first place.
 
 By default, the Regular `ShadowsViewGroup`s will automatically take over any
 child `Inline` shadow draw; the Recycling groups do not. The
@@ -143,7 +138,7 @@ available to change those defaults, but only before the group first attaches to
 the hierarchy, as explained in the ViewGroups [Behavior][ViewGroupsBehavior]
 section. If a `ShadowsViewGroup` has `ignoreInlineChildShadows` set to `true`,
 it acts like a non-library parent and requires the `clipChildren` and
-`clipToOutline` settings mentioned.
+`clipToOutline` settings explained above.
 
 ## Examples
 

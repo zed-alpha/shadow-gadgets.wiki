@@ -1,14 +1,14 @@
 **Package:** `com.zedalpha.shadowgadgets.view`
 
-The clip feature's other main limitation comes on Android R and above, when
-calculating the clip `Path` for `View`s with irregular shapes; i.e., `View`s
-that aren't rectangles, regular rounded rectangles, or circles. Reflection is
-required to get at the `Path` that describes those irregular shapes, and the
-increasing restrictions on non-SDK interfaces have finally made that field
-inaccessible. For these cases, the library has a
-[`ViewPathProvider`][ViewPathProvider] interface that works very similarly to
-the framework's [`ViewOutlineProvider`][ViewOutlineProvider] class, allowing
-the user to set the necessary `Path`.
+The clip feature suffers from another limitation on Android R and above, on
+`View`s with irregular shapes; i.e., those that aren't rectangles, regular
+rounded rectangles, or circles. Reflection is required to get at the `Path`
+that describes those shapes, and the increasing restrictions on non-SDK
+interfaces have finally made that field inaccessible. To accommodate such cases,
+the library contains a [`ViewPathProvider`][ViewPathProvider] interface that
+works very similarly to the framework's
+[`ViewOutlineProvider`][ViewOutlineProvider] class, allowing the user to set the
+necessary `Path`.
 
 ```kotlin
 fun interface ViewPathProvider {
@@ -16,7 +16,7 @@ fun interface ViewPathProvider {
 }
 ```
 
-Again, this is set on a target with another extension property,
+This is set on a target with another extension property,
 [`View.pathProvider`][pathProvider]. As an example, this custom `View` shapes
 its `Outline` like a puzzle piece based on its size, and then uses that shape
 `Path` in the library's interface to set the input parameter:
@@ -57,10 +57,10 @@ class PuzzlePieceView @JvmOverloads constructor(
 }
 ```
 
-The `setToPuzzlePiece()` function is available in the `demo` module, if a full
-working example would be helpful ([link][PuzzlePiece]). Give it a non-zero
-width and height, and increase the theme alphas a bit, and it'll produce
-something like:
+The `setToPuzzlePiece()` function is available
+[in the `demo` module][PuzzlePiece], if a full working example would be helpful.
+Give it a non-zero width and height, and increase the theme alphas a bit, and
+it'll produce something like:
 
 <p align="center">
 <img
@@ -85,9 +85,9 @@ modern library components get their overall shape and appearance.
 shapedButton.pathProvider = MaterialComponentsViewPathProvider
 ```
 
-This is a separate object that needs to be set manually so that
-`MaterialShapeDrawable` and related classes can be stripped at compile time,
-if they're not being used otherwise.
+This is a separate object that needs to be set manually in order to allow
+`MaterialShapeDrawable` and related resources to be stripped from the build if
+they're not used.
 
 ## Examples
 
@@ -105,6 +105,6 @@ as well as a more straightforward example of using `ViewPathProvider`.
 
   [MaterialShapeDrawable]:https://developer.android.com/reference/com/google/android/material/shape/MaterialShapeDrawable
 
-  [PuzzlePiece]:../blob/master/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/DrawableTopic.kt#L101
+  [PuzzlePiece]:../blob/master/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/DrawableTopic.kt#L100
 
   [IrregularTopic]:../blob/master/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/IrregularTopic.kt

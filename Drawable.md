@@ -35,7 +35,7 @@ changed, for example, the current draw needs to be invalidated. If the
 drawable's callback is set appropriately - e.g., like it would be when acting
 as a `View`'s background – then a call to `invalidateSelf()` is likely all
 that is necessary. Otherwise, the current `View` will need to be invalidated,
-or whatever is the analogous action for the context will need to be invoked.
+or whatever is the analogous action for the given context.
 
 Depending on the current internal configuration, the drawable could simply not
 redraw at all until it's next invalidated, or it could possibly end up with a
@@ -55,10 +55,10 @@ color that's not black and not transparent. Also, due to platform variations, a
 layer is necessary for even default black shadows on API levels 24 through 28,
 so the bounds warning applies for all colors on those versions.
 
-For `colorCompat` to function, the constructor used must be the one that takes
-a `View` object, and it must be one that is attached to the on-screen
-hierarchy; usually, the one in which this is drawn. If one is not provided, no
-tint will be applied, and the shadow will simply draw in the default black.
+For `colorCompat` to function, it is necessary to use the constructor that takes
+a `View`, and it must be one that is attached to the on-screen hierarchy;
+usually, just the one in which the drawable is used. If one is not provided, no
+tint will be applied, and the shadow will draw in the default black.
 
 `Drawable`'s required `setColorFilter()` override is a no-op.
 

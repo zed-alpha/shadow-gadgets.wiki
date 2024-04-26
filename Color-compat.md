@@ -76,8 +76,8 @@ The class has two functions:
 Color compat can be used on its own, in which case the intrinsic shadow is
 replaced with an unclipped instance that's more performant, but still displays
 the original artifact. Consequently, unclipped color compat shadows are
-restricted to the `Background` and `Inline` planes, where their draws will be
-covered by the targets'. Any such shadow that is set in the `Foreground` plane
+restricted to the `Background` and `Inline` planes, to ensure that they draw
+behind their targets. Any such shadow that is set in the `Foreground` plane
 is automatically moved to the `Background` internally, since we definitely don't
 want it drawing in the `Foreground`, and the `Inline` plane has different
 behavior and requirements than the main two.
@@ -92,32 +92,30 @@ It should be noted that any kind of layer compositing is always more expensive
 than a straight draw, and the mechanism used here is no different. A plain black
 clipped shadow brings no more overhead than adding, say, one more regular
 `CardView` to your layout. Tinting these shadows, however, requires additional
-compositing layers, and therefore approximately doubles the cost for a single
-color compat shadow.
+compositing layers, and therefore approximately doubles the cost per shadow.
 
 In an effort to bring that down somewhat, color layers are consolidated and
 shared where possible; namely, in the `Foreground` and `Background` planes. In
 each of those planes, the shadows are drawn together all at once, rather than
-interleaved between siblings, as with the `Inline` type. This allows the shadows
-in one of those planes to be sorted and grouped in such a way that all those
-tinted with the same color are drawn in single layer. This isn't possible
-with `Inline` ones, due to how the underlying native state behaves, so each and
-every inlined color compat shadow requires its own separate layer.
+interleaved between siblings. This allows the shadows in those planes to be
+sorted and grouped in such a way that all those tinted with the same color are
+drawn in single layer (per plane). This isn't possible in the `Inline` plane, so
+each and every inlined color compat shadow requires its own separate layer.
 
 Admittedly, this feature was developed mainly just to see if it could be done,
-but the `View` version turned out to be as solid as the core clip routine, so I
+but it turned out to be as stable and robust as the core clip routine, so I
 think it's not unreasonable to offer it here and let the user decide if the
-overhead is acceptable for their setup. Great pains were taken to ensure that
-this optional feature does not interfere with or degrade the core fix in any
-way, and there should be no discernible decline in the behavior or performance
-of the plain clipped shadows.
+overhead is acceptable. Great pains were taken to ensure that this optional
+feature does not interfere with or degrade the core fix in any way, and there
+should be no discernible decline in the behavior or performance of the plain
+clipped shadows.
 
 ## Examples
 
 The demo app has three new pages at the end for the color compat functionality,
-the first of which has [a setup][ViewIntroPanel] showing a `View`'s native
-shadow with adjustable ambient and spot colors, compared to one that's tinted
-with a blend of the two as its color compat.
+the first of which has setups showing native shadow colors alongside a color
+compat example, for both [Views][ViewIntroPanel] and
+[Compose][ComposeIntroPanel].
 
 The [last page][CompatStressTestTopic] in the demo app is a stress test for
 color compat that has a couple of setups that are, I would imagine, about as
@@ -134,6 +132,8 @@ that are only clipped.
   [ShadowColorsBlender]:https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-shadow-colors-blender/index.html
 
   [ViewIntroPanel]:../blob/master/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/compat/ViewIntroPanel.kt
+
+  [ComposeIntroPanel]:../blob/master/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/compat/ComposeIntroPanel.kt
 
   [CompatStressTestTopic]:../blob/master/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/compat/CompatStressTestTopic.kt
 

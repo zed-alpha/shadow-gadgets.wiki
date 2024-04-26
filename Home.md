@@ -1,7 +1,7 @@
 ## Shadow Gadgets wiki
 
-Detailed descriptions and examples to expand on the information provided in the
-project's README.
+Detailed descriptions and links to examples to expand on the information
+provided in the project's README.
 
 The custom sidebar to the right is in the same order as the README sections,
 with the [Limitations and recourses][Limitations] sections mapping to the wiki

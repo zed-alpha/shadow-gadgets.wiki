@@ -82,23 +82,21 @@ It has the same parameter list as the `clippedShadow` overload, but here
 `colorCompat`'s default value is null, which causes it to be automatically
 calculated as a blend of the supplied `ambientColor` and `spotColor`, in the
 same manner as described for `ShadowColorsBlender` on the [Color Compat wiki
-page][ShadowColorsBlender]. A separate helper object is not necessary here,
-though, since the ambient and spot are always supplied and simply ignored on
-older versions, where we can use them to figure our stand-in color. This
-behavior can be disabled by passing any non-null value for `colorCompat`.
+page][ShadowColorsBlender]. This behavior can be disabled by passing any
+non-null value for `colorCompat`.
 
 ## Examples
 
 The demo app has a few examples on [the Compose page][ComposeTopic] that show
 how to replace the shadows on existing `Composable`s that animate their
-elevations without having to rewrite them or fiddle with their internals.
+elevation, without having to rewrite them or fiddle with their internals.
 
 The [first color compat page][ComposeIntroPanel] in the demo app is set up to
 demonstrate these unclipped, tinted shadows with automatic color blending
-alongside the analogous View version. The [last page][CompatStressTestTopic] has
-a color compat stress test setup for Compose that's visually identical to the
-one for Views, apart from some minor irrelevant color variations, so they can
-be compared side by side.
+alongside the analogous View version. The [last page][CompatStressTestTopic]
+has a color compat stress test setup for Compose that's visually identical to
+the one for Views, apart from some minor irrelevant color variations, so they
+can be compared side by side.
 
 
   [shadow]:https://developer.android.com/reference/kotlin/androidx/compose/ui/Modifier#(androidx.compose.ui.Modifier).shadow(androidx.compose.ui.unit.Dp,androidx.compose.ui.graphics.Shape,kotlin.Boolean,androidx.compose.ui.graphics.Color,androidx.compose.ui.graphics.Color)
@@ -107,10 +105,10 @@ be compared side by side.
 
   [shadowCompat]:https://zed-alpha.github.io/shadow-gadgets/compose/com.zedalpha.shadowgadgets.compose/shadow-compat.html
 
-  [ComposeTopic]:../blob/master/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/ComposeTopic.kt#L193
+  [ComposeTopic]:../blob/master/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/ComposeTopic.kt#L201
 
   [ShadowColorsBlender]:Color-compat#blending-colors
 
-  [ComposeIntroPanel]:../blob/master/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/compat/ComposeIntroPanel.kt#L29
+  [ComposeIntroPanel]:../blob/master/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/compat/ComposeIntroPanel.kt
 
-  [CompatStressTestTopic]:../blob/master/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/compat/CompatStressTestTopic.kt#L36
+  [CompatStressTestTopic]:../blob/master/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/compat/CompatStressTestTopic.kt

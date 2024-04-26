@@ -5,9 +5,10 @@ graphics stuff only on API levels 24 through 28 (Nougat, Oreo, and Pie). In
 certain situations, if a target's parent has a transformation applied to it, the
 target's shadow's clip area could go out of sync. That is, if the parent is
 being scaled for an animation, say, the target, as its child, is scaled too, and
-sometimes the clip region won't line up anymore. This goes for transformations
-applied to any other ancestor of the target, as well – e.g., the parent's
-parent – since those would affect the parent's matrix.
+this can sometimes cause the clip region to misalign with the target.
+
+This goes for transformations applied to any other ancestor of the target, as
+well – e.g., the parent's parent – since those would affect the parent's matrix.
 
 <p align="center">
 <img
@@ -43,4 +44,4 @@ to be used inside animated parents on those versions.
 
   [forceShadowLayer]:https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/force-shadow-layer.html
 
-  [IntroTopic]:../blob/master/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/IntroTopic.kt#L50
+  [IntroTopic]:../blob/master/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/IntroTopic.kt#L49
