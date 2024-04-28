@@ -27,6 +27,6 @@ imagine that anyone else has much use for it. It's still perfectly functional,
 though, and has had minor maintenance updates in the meantime to ensure so.
 
 
-  [Limitations]:../blob/master/README.md#limitations-and-recourses
+  [Limitations]:../blob/main/README.md#limitations-and-recourses
 
   [Documentation]:https://zed-alpha.github.io/shadow-gadgets

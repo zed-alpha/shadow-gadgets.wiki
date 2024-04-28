@@ -9,7 +9,7 @@ possible to end up with a another kind of artifact.
 
 <p align="center">
 <img
-src="https://github.com/zed-alpha/shadow-gadgets/blob/master/images/plane_foreground_broken.png"
+src="https://github.com/zed-alpha/shadow-gadgets/blob/main/images/plane_foreground_broken.png"
 alt="Plain gray and translucent blue siblings demonstrate the possible defect."
 width="25%" />
 </p>
@@ -72,7 +72,7 @@ elevation, that sibling will end up drawing over the library shadow.
 
 <p align="center">
 <img
-src="https://github.com/zed-alpha/shadow-gadgets/blob/master/images/plane_background_broken.png"
+src="https://github.com/zed-alpha/shadow-gadgets/blob/main/images/plane_background_broken.png"
 alt="A target's Background shadow disappears behind its sibling with a lower elevation."
 width="25%" />
 </p>
@@ -86,7 +86,7 @@ not the default option.
 
 <p align="center">
 <img
-src="https://github.com/zed-alpha/shadow-gadgets/blob/master/images/plane_inline.png"
+src="https://github.com/zed-alpha/shadow-gadgets/blob/main/images/plane_inline.png"
 alt="A target with an Inline shadow drawing correctly between two siblings."
 width="25%" />
 </p>
@@ -164,4 +164,4 @@ both an interactive and a static setup.
 
   [ViewGroupsBehavior]:ViewGroups#behavior
 
-  [PlaneTopic]:../blob/master/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/PlaneTopic.kt
+  [PlaneTopic]:../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/PlaneTopic.kt

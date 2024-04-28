@@ -250,4 +250,4 @@ Regular groups.
 
   [LintXml]:https://googlesamples.github.io/android-custom-lint-rules/usage/lintxml.md.html
 
-  [ApplyTopic]:../blob/master/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/ApplyTopic.kt
+  [ApplyTopic]:../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/ApplyTopic.kt

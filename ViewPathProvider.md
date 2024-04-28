@@ -64,7 +64,7 @@ it'll produce something like:
 
 <p align="center">
 <img
-src="https://github.com/zed-alpha/shadow-gadgets/blob/master/images/view_path_provider.png"
+src="https://github.com/zed-alpha/shadow-gadgets/blob/main/images/view_path_provider.png"
 alt="A translucent blue View shaped like a puzzle piece, with a blue clipped shadow."
 width="25%" />
 </p>
@@ -105,6 +105,6 @@ as well as a more straightforward example of using `ViewPathProvider`.
 
   [MaterialShapeDrawable]:https://developer.android.com/reference/com/google/android/material/shape/MaterialShapeDrawable
 
-  [PuzzlePiece]:../blob/master/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/DrawableTopic.kt#L94
+  [PuzzlePiece]:../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/DrawableTopic.kt#L94
 
-  [IrregularTopic]:../blob/master/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/IrregularTopic.kt
+  [IrregularTopic]:../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/IrregularTopic.kt

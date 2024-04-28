@@ -12,7 +12,7 @@ well – e.g., the parent's parent – since those would affect the parent's mat
 
 <p align="center">
 <img
-src="https://github.com/zed-alpha/shadow-gadgets/blob/master/images/parent_matrix_defect.png"
+src="https://github.com/zed-alpha/shadow-gadgets/blob/main/images/parent_matrix_defect.png"
 alt="A misaligned clip region is shown in a parent scaled by an animation."
 width="25%" />
 </p>
@@ -44,4 +44,4 @@ to be used inside animated parents on those versions.
 
   [forceShadowLayer]:https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/force-shadow-layer.html
 
-  [IntroTopic]:../blob/master/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/IntroTopic.kt#L44
+  [IntroTopic]:../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/IntroTopic.kt#L44
