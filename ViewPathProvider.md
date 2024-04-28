@@ -105,6 +105,6 @@ as well as a more straightforward example of using `ViewPathProvider`.
 
   [MaterialShapeDrawable]:https://developer.android.com/reference/com/google/android/material/shape/MaterialShapeDrawable
 
-  [PuzzlePiece]:../blob/master/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/DrawableTopic.kt#L100
+  [PuzzlePiece]:../blob/master/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/DrawableTopic.kt#L94
 
   [IrregularTopic]:../blob/master/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/IrregularTopic.kt
