@@ -87,28 +87,41 @@ non-null value for `colorCompat`.
 
 ## Examples
 
-The demo app has a few examples on [the Compose page][ComposeTopic] that show
-how to replace the shadows on existing `Composable`s that animate their
-elevation, without having to rewrite them or fiddle with their internals.
+The Compose page of the demo app has examples of `clippedShadow`'s basic usage,
+as well as demonstrations of how to replace the shadows on existing Composables
+with animated elevations – e.g., `FloatingActionButton` – without having to
+rewrite them or fiddle with their internals.
 
-The [first color compat page][ComposeIntroPanel] in the demo app is set up to
-demonstrate these unclipped, tinted shadows with automatic color blending
-alongside the analogous View version. The [last page][CompatStressTestTopic]
-has a color compat stress test setup for Compose that's visually identical to
-the one for Views, apart from some minor irrelevant color variations, so they
-can be compared side by side.
++ [`ComposeTopic.kt`][ComposeTopic] , [`fragment_compose.xml`][fragment_compose]
+
+The first color compat page is set up to demonstrate `shadowCompat`, with
+automatic color blending too, alongside the analogous View version.
+
++ [`ComposeIntroPanel.kt`][ComposeIntroPanel] ,
+  [`fragment_compose.xml`][fragment_compose] (same as above)
+
+The last color compat page has a stress test setup for Compose right next to one
+for Views that is identical, apart from some minor irrelevant color variations,
+so they can be compared side by side.
+
++ [`CompatStressTestTopic.kt`][CompatStressTestTopic] ,
+  [`fragment_compat_stress_test.xml`][fragment_compat_stress_test]
 
 
-  [shadow]:https://developer.android.com/reference/kotlin/androidx/compose/ui/Modifier#(androidx.compose.ui.Modifier).shadow(androidx.compose.ui.unit.Dp,androidx.compose.ui.graphics.Shape,kotlin.Boolean,androidx.compose.ui.graphics.Color,androidx.compose.ui.graphics.Color)
+  [shadow]: https://developer.android.com/reference/kotlin/androidx/compose/ui/Modifier#(androidx.compose.ui.Modifier).shadow(androidx.compose.ui.unit.Dp,androidx.compose.ui.graphics.Shape,kotlin.Boolean,androidx.compose.ui.graphics.Color,androidx.compose.ui.graphics.Color)
 
-  [clippedShadow]:https://zed-alpha.github.io/shadow-gadgets/compose/com.zedalpha.shadowgadgets.compose/clipped-shadow.html
+  [clippedShadow]: https://zed-alpha.github.io/shadow-gadgets/compose/com.zedalpha.shadowgadgets.compose/clipped-shadow.html
 
-  [shadowCompat]:https://zed-alpha.github.io/shadow-gadgets/compose/com.zedalpha.shadowgadgets.compose/shadow-compat.html
+  [shadowCompat]: https://zed-alpha.github.io/shadow-gadgets/compose/com.zedalpha.shadowgadgets.compose/shadow-compat.html
 
-  [ComposeTopic]:../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/ComposeTopic.kt#L197
+  [ShadowColorsBlender]: Color-compat#blending-colors
 
-  [ShadowColorsBlender]:Color-compat#blending-colors
+  [ComposeTopic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/ComposeTopic.kt
 
-  [ComposeIntroPanel]:../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/compat/ComposeIntroPanel.kt
+  [fragment_compose]: ../blob/main/demo/src/main/res/layout/fragment_compose.xml
 
-  [CompatStressTestTopic]:../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/compat/CompatStressTestTopic.kt
+  [ComposeIntroPanel]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/compat/ComposeIntroPanel.kt
+  
+  [CompatStressTestTopic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/compat/CompatStressTestTopic.kt
+
+  [fragment_compat_stress_test]: ../blob/main/demo/src/main/res/layout/fragment_compat_stress_test.xml

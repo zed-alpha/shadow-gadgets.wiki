@@ -33,15 +33,15 @@ class PuzzlePieceView @JvmOverloads constructor(
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
 
     init {
-        pathProvider = ViewPathProvider { _, path ->
-            path.set(viewPath)
-        }
         outlineProvider = object : ViewOutlineProvider() {
             override fun getOutline(view: View, outline: Outline) {
                 val sideLength = minOf(view.width, view.height).toFloat()
                 viewPath.setToPuzzlePiece(sideLength)
                 outline.setPath(viewPath)
             }
+        }
+        pathProvider = ViewPathProvider { _, path ->
+            path.set(viewPath)
         }
         clipOutlineShadow = true
 
@@ -91,20 +91,25 @@ they're not used.
 
 ## Examples
 
-The demo app's [Irregular page][IrregularTopic] has a demonstration of its use,
+The demo app's  has a demonstration of its use,
 as well as a more straightforward example of using `ViewPathProvider`.
 
++ [`IrregularTopic.kt`][IrregularTopic] ,
+  [`fragment_irregular.xml`][fragment_irregular]
 
-  [ViewPathProvider]:https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-view-path-provider/index.html
 
-  [ViewOutlineProvider]:https://developer.android.com/reference/android/view/ViewOutlineProvider
+  [ViewPathProvider]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-view-path-provider/index.html
 
-  [pathProvider]:https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/path-provider.html
+  [ViewOutlineProvider]: https://developer.android.com/reference/android/view/ViewOutlineProvider
 
-  [MaterialComponentsViewPathProvider]:https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-material-components-view-path-provider.html
+  [pathProvider]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/path-provider.html
 
-  [MaterialShapeDrawable]:https://developer.android.com/reference/com/google/android/material/shape/MaterialShapeDrawable
+  [MaterialComponentsViewPathProvider]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-material-components-view-path-provider.html
 
-  [PuzzlePiece]:../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/DrawableTopic.kt#L94
+  [MaterialShapeDrawable]: https://developer.android.com/reference/com/google/android/material/shape/MaterialShapeDrawable
 
-  [IrregularTopic]:../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/IrregularTopic.kt
+  [PuzzlePiece]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/DrawableTopic.kt#L94
+
+  [IrregularTopic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/IrregularTopic.kt
+
+  [fragment_irregular]: ../blob/main/demo/src/main/res/layout/fragment_irregular.xml

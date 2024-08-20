@@ -5,7 +5,7 @@ and drawing a modified copy in the parent `ViewGroup`'s overlay, by default.
 This particular method was chosen because it allows these effects to be applied
 externally to any `View` without having to modify it or its existing setup.
 Since the shadow is essentially pulled out of the normal draw routine, it's
-possible to end up with a another kind of artifact.
+possible to end up with another kind of artifact.
 
 <p align="center">
 <img
@@ -21,17 +21,14 @@ simply wrap a target or sibling in another `ViewGroup`, like a plain old
 `FrameLayout`. There are certainly cases where siblings must overlap, however,
 hence this auxiliary property and its corresponding enum class.
 
-## ShadowPlane
-
-The [`ShadowPlane`][ShadowPlane] determines where the target's library shadow is
-inserted into the `View` hierarchy's draw routine.
-
 ```kotlin
 enum class ShadowPlane { Foreground, Background, Inline }
 ```
 
-It is applied with the [`View.shadowPlane`][shadowPlaneProperty] property, and
-can be changed at any time.
+A target's [`ShadowPlane`][ShadowPlane] determines where its library shadow is
+inserted into the `View` hierarchy's draw routine. It is applied with the
+[`View.shadowPlane`][shadowPlaneProperty] property, and can be changed at any
+time.
 
 ### Foreground plane
 
@@ -142,26 +139,30 @@ it acts like a non-library parent and requires the `clipChildren` and
 
 ## Examples
 
-The demo app has [a page][PlaneTopic] that shows all three planes in use in
-both an interactive and a static setup.
+The demo app has a page that shows all three planes in use in both a static and
+an interactive setup.
+
++ [`PlaneTopic.kt`][PlaneTopic] , [`fragment_plane.xml`][fragment_plane]
 
 
-  [ShadowPlane]:https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-shadow-plane/index.html
+  [ShadowPlane]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-shadow-plane/index.html
 
-  [shadowPlaneProperty]:https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/shadow-plane.html
+  [shadowPlaneProperty]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/shadow-plane.html
 
-  [Foreground]:https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-shadow-plane/-foreground/index.html
+  [Foreground]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-shadow-plane/-foreground/index.html
 
-  [Background]:https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-shadow-plane/-background/index.html
+  [Background]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-shadow-plane/-background/index.html
 
-  [Inline]:https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-shadow-plane/-inline/index.html
+  [Inline]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-shadow-plane/-inline/index.html
 
-  [PerformanceOverhead]:Color-compat#performance-and-overhead
+  [PerformanceOverhead]: Color-compat#performance-and-overhead
 
-  [ShadowsViewGroup]:https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view.viewgroup/-shadows-view-group/index.html
+  [ShadowsViewGroup]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view.viewgroup/-shadows-view-group/index.html
 
-  [ClippedShadowsViewGroup]:https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view.viewgroup/-clipped-shadows-view-group/index.html
+  [ClippedShadowsViewGroup]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view.viewgroup/-clipped-shadows-view-group/index.html
 
-  [ViewGroupsBehavior]:ViewGroups#behavior
+  [ViewGroupsBehavior]: ViewGroups#behavior
 
-  [PlaneTopic]:../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/PlaneTopic.kt
+  [PlaneTopic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/PlaneTopic.kt
+
+  [fragment_plane]: ../blob/main/demo/src/main/res/layout/fragment_plane.xml

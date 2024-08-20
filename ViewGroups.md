@@ -57,7 +57,7 @@ e.g., during XML layout inflation, or in code from `onCreate()`. The same is
 true for the child XML attributes that Regular groups handle, discussed below.
 Children added to a `ShadowsViewGroup` after the group has first attached to a
 `Window` will not have any shadow properties set automatically, and the values
-of the group's properties can no longer be changed. (This isn't completely
+of the group's properties can no longer be changed. (This isn't strictly
 accurate for Recycling groups, since they need to generate and add their
 children after they themselves have attached, but I think you get my point.)
 
@@ -96,6 +96,7 @@ default; i.e., `ignoreInlineChildShadows = true`. A group taking over draws
 involves modifying the normal child routine a bit, and it's best avoided in
 groups that need to redraw rapidly while scrolling. These groups' most common
 uses usually don't involve setups that would require using that plane anyway.
+
 If a Recycling group does need to handle those `Inline` draws – e.g., in a
 `ShadowsStackView` full of overlapping `CardView`s – it can be enabled by
 setting `app:ignoreInlineChildShadows="false"` on the group in XML, or with the
@@ -230,24 +231,27 @@ need the suffix, which I hope is not terribly confusing.
 
 ## Examples
 
-The demo app's [Apply page][ApplyTopic] has an example of both Recycling and
-Regular groups.
+The demo app's Apply page has an example of both Recycling and Regular groups.
+
++ [`ApplyTopic.kt`][ApplyTopic] , [`fragment_apply.xml`][fragment_apply]
 
 
-  [Inline]:https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-shadow-plane/-inline/index.html
+  [Inline]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-shadow-plane/-inline/index.html
 
-  [ShadowsViewGroup]:https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view.viewgroup/-shadows-view-group/index.html
+  [ShadowsViewGroup]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view.viewgroup/-shadows-view-group/index.html
 
-  [ClippedShadowsViewGroup]:https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view.viewgroup/-clipped-shadows-view-group/index.html
+  [ClippedShadowsViewGroup]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view.viewgroup/-clipped-shadows-view-group/index.html
 
-  [InlineClips]:ShadowPlane#non-library-parents
+  [InlineClips]: ShadowPlane#non-library-parents
 
-  [RecyclerDetector]:https://cs.android.com/androidx/platform/frameworks/support/+/androidx-main:recyclerview/recyclerview-lint/src/main/java/androidx/recyclerview/lint/InvalidSetHasFixedSizeDetector.kt
+  [RecyclerDetector]: https://cs.android.com/androidx/platform/frameworks/support/+/androidx-main:recyclerview/recyclerview-lint/src/main/java/androidx/recyclerview/lint/InvalidSetHasFixedSizeDetector.kt
 
-  [AnimatorDetector]:https://cs.android.com/android-studio/platform/tools/base/+/mirror-goog-studio-main:lint/libs/lint-checks/src/main/java/com/android/tools/lint/checks/ObjectAnimatorDetector.kt
+  [AnimatorDetector]: https://cs.android.com/android-studio/platform/tools/base/+/mirror-goog-studio-main:lint/libs/lint-checks/src/main/java/com/android/tools/lint/checks/ObjectAnimatorDetector.kt
 
-  [WrongIdDetector]:https://cs.android.com/android-studio/platform/tools/base/+/mirror-goog-studio-main:lint/libs/lint-checks/src/main/java/com/android/tools/lint/checks/WrongIdDetector.java
+  [WrongIdDetector]: https://cs.android.com/android-studio/platform/tools/base/+/mirror-goog-studio-main:lint/libs/lint-checks/src/main/java/com/android/tools/lint/checks/WrongIdDetector.java
 
-  [LintXml]:https://googlesamples.github.io/android-custom-lint-rules/usage/lintxml.md.html
+  [LintXml]: https://googlesamples.github.io/android-custom-lint-rules/usage/lintxml.md.html
 
-  [ApplyTopic]:../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/ApplyTopic.kt
+  [ApplyTopic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/ApplyTopic.kt
+
+  [fragment_apply]: ../blob/main/demo/src/main/res/layout/fragment_apply.xml

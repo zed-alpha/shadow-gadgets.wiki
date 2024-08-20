@@ -253,6 +253,6 @@ In code, using this with a platform `Activity` class is quite similar to the lib
     If you need to alter that behavior, or to integrate this with an existing `Application` subclass, you can use `ShadowHelperApplication` as just an example.
 
 
-  [issue]:https://github.com/zed-alpha/shadow-gadgets/issues/new
+  [issue]: https://github.com/zed-alpha/shadow-gadgets/issues/new
 
-  [inflation]:https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view.inflation/index.html
+  [inflation]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view.inflation/index.html

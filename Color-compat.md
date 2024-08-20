@@ -114,27 +114,57 @@ clipped shadows.
 
 The demo app has three new pages at the end for the color compat functionality,
 the first of which has setups showing native shadow colors alongside a color
-compat example, for both [Views][ViewIntroPanel] and
-[Compose][ComposeIntroPanel].
+compat example, for both Views and Compose.
 
-The [last page][CompatStressTestTopic] in the demo app is a stress test for
-color compat that has a couple of setups that are, I would imagine, about as
-worst-case as it should get in your average app. The various relevant tools in
-Developer options – e.g., [Profile GPU/HWUI rendering][Profile] – can give you
-an idea of how much more expensive color compat shadows are compared to ones
-that are only clipped.
++ [`CompatIntroTopic.kt`][CompatIntroTopic] ,
+  [`fragment_compat_intro.xml`][fragment_compat_intro]
+  + [`ViewIntroPanel.kt`][ViewIntroPanel] ,
+    [`internal_view_panel.xml`][internal_view_panel]
+  + [`ComposeIntroPanel.kt`][ComposeIntroPanel] ,
+    [`fragment_compose.xml`][fragment_compose]
+
+The second page demonstrates [`ShadowDrawable`][Drawable]'s color compat
+functionality, which is exposed through a simple `@ColorInt` property.
+
++ [`CompatDrawableTopic.kt`][CompatDrawableTopic] ,
+  [`fragment_compat_drawable.xml`][fragment_compat_drawable]
+
+The last page is a stress test for color compat that has a couple of setups that
+are, I would imagine, about as worst-case as it should get in your average app.
+The various relevant tools in Developer options – e.g.,
+[Profile GPU/HWUI rendering][Profile] – can give you an idea of how much more
+expensive color compat shadows are compared to ones that are only clipped.
+
++ [`CompatStressTestTopic.kt`][CompatStressTestTopic] ,
+  [`fragment_compat_stress_test.xml`][fragment_compat_stress_test]
 
 
-  [outlineShadowColorCompat]:https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/outline-shadow-color-compat.html
+  [outlineShadowColorCompat]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/outline-shadow-color-compat.html
 
-  [forceOutlineShadowColorCompat]:https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/force-outline-shadow-color-compat.html
+  [forceOutlineShadowColorCompat]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/force-outline-shadow-color-compat.html
 
-  [ShadowColorsBlender]:https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-shadow-colors-blender/index.html
+  [ShadowColorsBlender]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-shadow-colors-blender/index.html
 
-  [ViewIntroPanel]:../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/compat/ViewIntroPanel.kt
+  [CompatIntroTopic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/compat/CompatIntroTopic.kt
 
-  [ComposeIntroPanel]:../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/compat/ComposeIntroPanel.kt
+  [fragment_compat_intro]: ../blob/main/demo/src/main/res/layout/fragment_compat_intro.xml
+  
+  [ViewIntroPanel]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/compat/ViewIntroPanel.kt
 
-  [CompatStressTestTopic]:../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/compat/CompatStressTestTopic.kt
+  [internal_view_panel]: ../blob/main/demo/src/main/res/layout/internal_view_panel.xml
 
-  [Profile]:https://developer.android.com/topic/performance/rendering/inspect-gpu-rendering#enable_rendering_profiler
+  [ComposeIntroPanel]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/compat/ComposeIntroPanel.kt
+
+  [fragment_compose]: ../blob/main/demo/src/main/res/layout/fragment_compose.xml
+
+  [Drawable]: Drawable
+  
+  [CompatDrawableTopic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/compat/CompatDrawableTopic.kt
+
+  [fragment_compat_drawable]: ../blob/main/demo/src/main/res/layout/fragment_compat_drawable.xml
+
+  [Profile]: https://developer.android.com/topic/performance/rendering/inspect-gpu-rendering#enable_rendering_profiler
+
+  [CompatStressTestTopic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/compat/CompatStressTestTopic.kt
+
+  [fragment_compat_stress_test]: ../blob/main/demo/src/main/res/layout/fragment_compat_stress_test.xml

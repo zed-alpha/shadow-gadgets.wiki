@@ -42,6 +42,6 @@ or ensure; all I can suggest is to test thoroughly if any clipped shadows are
 to be used inside animated parents on those versions.
 
 
-  [forceShadowLayer]:https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/force-shadow-layer.html
+  [forceShadowLayer]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/force-shadow-layer.html
 
-  [IntroTopic]:../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/IntroTopic.kt#L44
+  [IntroTopic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/IntroTopic.kt#L44

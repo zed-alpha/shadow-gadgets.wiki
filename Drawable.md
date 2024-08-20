@@ -73,22 +73,32 @@ is no guaranteed behavior.
 
 ## Examples
 
-The demo app has [a Drawable page][DrawableTopic] that demonstrates the defect
-possible if the drawable is not invalidated properly after being modified.
+The demo app has a Drawable page that demonstrates the defect possible if the
+drawable is not invalidated properly after being modified.
 
-The [second color compat page][CompatDrawableTopic] in the demo app shows an
-example drawable that's been customized to automatically center, along with
-some controls to fiddle with the color and rotation and such.
++ [`DrawableTopic.kt`][DrawableTopic] ,
+  [`fragment_drawable.xml`][fragment_drawable]
+
+The second color compat page in the demo app shows an example drawable that's
+been customized to automatically center, along with some controls to fiddle with
+the color and rotation and such.
+
++ [`CompatDrawableTopic.kt`][CompatDrawableTopic] ,
+  [`fragment_compat_drawable.xml`][fragment_compat_drawable]
 
 
-  [ClippedShadowDrawable]:https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-clipped-shadow-drawable/index.html
+  [ClippedShadowDrawable]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-clipped-shadow-drawable/index.html
 
-  [ShadowDrawable]:https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view.drawable/-shadow-drawable/index.html
+  [ShadowDrawable]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view.drawable/-shadow-drawable/index.html
 
-  [setClipPathProvider]:https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view.drawable/-shadow-drawable/set-clip-path-provider.html
+  [setClipPathProvider]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view.drawable/-shadow-drawable/set-clip-path-provider.html
 
-  [ViewPathProvider]:https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-view-path-provider/index.html
+  [ViewPathProvider]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-view-path-provider/index.html
 
-  [DrawableTopic]:../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/DrawableTopic.kt
+  [DrawableTopic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/DrawableTopic.kt
 
-  [CompatDrawableTopic]:../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/compat/CompatDrawableTopic.kt
+  [fragment_drawable]: ../blob/main/demo/src/main/res/layout/fragment_drawable.xml
+
+  [CompatDrawableTopic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/compat/CompatDrawableTopic.kt
+
+  [fragment_compat_drawable]: ../blob/main/demo/src/main/res/layout/fragment_compat_drawable.xml
