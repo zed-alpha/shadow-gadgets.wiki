@@ -1,3 +1,5 @@
+## Shadow Gadgets Wiki
+
 Detailed descriptions and examples to expand on the information presented in the
 project's README.
 
@@ -16,8 +18,6 @@ The code docs are available separately [through github.io][Documentation].
 <br />
 
 ---
-
-<br />
 
 ### Layout inflation helpers
 

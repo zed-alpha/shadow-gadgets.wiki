@@ -1,12 +1,11 @@
 **Package:** `com.zedalpha.shadowgadgets.view.inflation`
 
 [The latest published release][release] of the library still uses the old
-version of `inflation` that started out with a single purpose when everything
-was new and unelaborate, but ended up with several additions that were poorly
-planned and sometimes redundant. [The previous revision of this page][revision]
-is more appropriate to that version, but I can't guarantee that it's 100%
-accurate. (NB: The links in the custom sidebar break when viewing old
-revisions.)
+version of `inflation` that started out with a single purpose, but ended up with
+several additions that were poorly planned and sometimes redundant. [The
+previous revision of this page][revision] is more appropriate to that version,
+but I can't guarantee that it's 100% accurate. (NB: The links in the custom
+sidebar break when viewing old revisions.)
 
 The new version of `inflation` has changed pretty drastically, as the library
 has evolved quite a bit, and there is significant breakage without any
@@ -21,6 +20,8 @@ deprecation stage. My apologies, if that's an inconvenience for anyone.
 This wiki page is current to the code but is linked only from the Home page for
 now. A page has also been (re)added to the `demo` app, but [its entry in
 `MainActivity`][topic] has been commented out, so it's disabled by default.
+
+<br />
 
 ## Description
 
@@ -235,7 +236,7 @@ this case.
 
   [release]: ../releases/tag/2.2.1
 
-  [revision]: /807a091f689bf839cfe1c1a96a32012458af9c8c
+  [revision]: ./807a091f689bf839cfe1c1a96a32012458af9c8c
 
   [topic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/MainActivity.kt#L88
 
