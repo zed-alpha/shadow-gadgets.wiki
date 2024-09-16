@@ -38,12 +38,12 @@ the original solution, but mainly because it's straightforward to understand and
 employ, and it has the fewest requirements and restrictions out of the box.
 
 Aside from the library's main clip function, shadows in this plane will be
-clipped by the hierarchy's overall draw routine in the same way that its
-target `View` is clipped. That is, if the target is clipped to its parent's
-bounds because the parent's parent (the grandparent) has `clipChildren` set
-to `true`, then the library's shadow will be clipped there as well. If the
-grandparent has that set to `false`, the shadow will show out of bounds along
-with the target. In other words, it looks correct.
+clipped by the hierarchy's overall draw routine in the same way that its target
+`View` is clipped. That is, if the target is clipped to its parent's bounds
+because the parent's parent (the grandparent) has `clipChildren` set to `true`,
+then the library's shadow will be clipped there as well. If the grandparent has
+that set to `false`, the shadow will show out of bounds along with the target.
+In other words, it looks correct.
 
 ### Background plane
 
@@ -99,11 +99,11 @@ Since it's drawn along with the target `View` itself, an `Inline` shadow will
 work inside non-library parent `ViewGroup`s only if the target `View` is not
 being clipped by anything else. Specifically:
 
-+ The parent `ViewGroup` must have `clipChildren` set to `false`. The default
+- The parent `ViewGroup` must have `clipChildren` set to `false`. The default
   value is `true`, so this has to be set manually on pretty much any
   `ViewGroup`.
 
-+ The target `View` itself must have `clipToOutline` set to `false`, which is
+- The target `View` itself must have `clipToOutline` set to `false`, which is
   the default value for the `View` class, but certain subclasses enable it
   internally; e.g., `CardView` and its variants.
 
@@ -121,12 +121,13 @@ and overhead][PerformanceOverhead] section for color compat.
 #### Library parents
 
 If an `Inline` shadow is on a target that is a child of one of the library's
-[`ShadowsViewGroup`][ShadowsViewGroup]s, the `clipChildren` and
-`clipToOutline` settings are not necessary, as the draw can be handed off to the
-parent where it's handled in a manner that avoids those clip operations. However, to be able to insert these draws between children, `ShadowsViewGroup`s
-have to manually reorder the child draws, which adds a tiny bit of overhead and
-prevents some of the low-level optimizations that hardware-acceleration brought
-in the first place.
+[`ShadowsViewGroup`][ShadowsViewGroup]s, the `clipChildren` and `clipToOutline`
+settings are not necessary, as the draw can be handed off to the parent where
+it's handled in a manner that avoids those clip operations. However, to be able
+to insert these draws between children, `ShadowsViewGroup`s have to manually
+reorder the child draws, which adds a tiny bit of overhead and prevents some of
+the low-level optimizations that hardware-acceleration brought in the first
+place.
 
 By default, the Regular `ShadowsViewGroup`s will automatically take over any
 child `Inline` shadow draw; the Recycling groups do not. The
@@ -142,7 +143,7 @@ it acts like a non-library parent and requires the `clipChildren` and
 The demo app has a page that shows all three planes in use in both a static and
 an interactive setup.
 
-+ [`PlaneTopic.kt`][PlaneTopic] , [`fragment_plane.xml`][fragment_plane]
+- [`PlaneTopic.kt`][PlaneTopic] , [`fragment_plane.xml`][fragment_plane]
 
 
   [ShadowPlane]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-shadow-plane/index.html
@@ -158,8 +159,6 @@ an interactive setup.
   [PerformanceOverhead]: Color-compat#performance-and-overhead
 
   [ShadowsViewGroup]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view.viewgroup/-shadows-view-group/index.html
-
-  [ClippedShadowsViewGroup]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view.viewgroup/-clipped-shadows-view-group/index.html
 
   [ViewGroupsBehavior]: ViewGroups#behavior
 

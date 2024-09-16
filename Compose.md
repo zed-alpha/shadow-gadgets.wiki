@@ -1,7 +1,7 @@
 **Package:** `com.zedalpha.shadowgadgets.compose`
 
-The `compose` package comprises just two `Modifier` functions (and one
-overload) to replace the inbuilt [`shadow`][shadow].
+The `compose` package comprises just two `Modifier` functions (and one overload)
+to replace the inbuilt [`shadow`][shadow].
 
 ## Modifier.clippedShadow
 
@@ -44,13 +44,13 @@ Color compat has been added to `clippedShadow` with an overload:
 
 ```kotlin
 fun Modifier.clippedShadow(
-  elevation: Dp,
-  shape: Shape = RectangleShape,
-  clip: Boolean = elevation > 0.dp,
-  ambientColor: Color = DefaultShadowColor,
-  spotColor: Color = DefaultShadowColor,
-  colorCompat: Color? = DefaultShadowColor,
-  forceColorCompat: Boolean = false
+    elevation: Dp,
+    shape: Shape = RectangleShape,
+    clip: Boolean = elevation > 0.dp,
+    ambientColor: Color = DefaultShadowColor,
+    spotColor: Color = DefaultShadowColor,
+    colorCompat: Color = DefaultShadowColor,
+    forceColorCompat: Boolean = false
 )
 ```
 
@@ -58,8 +58,9 @@ fun Modifier.clippedShadow(
 compat mechanism to be used on API levels >= 28, for testing and comparisons and
 whatnot.
 
-The `colorCompat` parameter defaults to black, but is also nullable to allow a
-special behavior that's described in the next section.
+The `colorCompat` parameter defaults to black, which disables the tinting, as
+it's the default shadow color. If `Color.Unspecified` is passed, the actual
+value will be figured as described below for `shadowCompat`.
 
 ## Modifier.shadowCompat
 
@@ -68,22 +69,22 @@ functionality is needed, without the clip, in order to save some overhead:
 
 ```kotlin
 fun Modifier.shadowCompat(
-  elevation: Dp,
-  shape: Shape = RectangleShape,
-  clip: Boolean = elevation > 0.dp,
-  ambientColor: Color = DefaultShadowColor,
-  spotColor: Color = DefaultShadowColor,
-  colorCompat: Color? = null,
-  forceColorCompat: Boolean = false
+    elevation: Dp,
+    shape: Shape = RectangleShape,
+    clip: Boolean = elevation > 0.dp,
+    ambientColor: Color = DefaultShadowColor,
+    spotColor: Color = DefaultShadowColor,
+    colorCompat: Color = Color.Unspecified,
+    forceColorCompat: Boolean = false
 )
 ```
 
 It has the same parameter list as the `clippedShadow` overload, but here
-`colorCompat`'s default value is null, which causes it to be automatically
-calculated as a blend of the supplied `ambientColor` and `spotColor`, in the
-same manner as described for `ShadowColorsBlender` on the [Color Compat wiki
-page][ShadowColorsBlender]. This behavior can be disabled by passing any
-non-null value for `colorCompat`.
+`colorCompat`'s default value is `Color.Unspecified`, which causes it to be
+automatically calculated as a blend of the supplied `ambientColor` and
+`spotColor`, in the same manner as described for `ShadowColorsBlender` on the
+[Color Compat wiki page][ShadowColorsBlender]. This behavior can be disabled by
+passing any other value for `colorCompat`.
 
 ## Examples
 
@@ -92,19 +93,20 @@ as well as demonstrations of how to replace the shadows on existing Composables
 with animated elevations – e.g., `FloatingActionButton` – without having to
 rewrite them or fiddle with their internals.
 
-+ [`ComposeTopic.kt`][ComposeTopic] , [`fragment_compose.xml`][fragment_compose]
+- [`ComposeTopic.kt`][ComposeTopic] ,
+  [`compose_view.xml`][compose_view]
 
 The first color compat page is set up to demonstrate `shadowCompat`, with
 automatic color blending too, alongside the analogous View version.
 
-+ [`ComposeIntroPanel.kt`][ComposeIntroPanel] ,
-  [`fragment_compose.xml`][fragment_compose] (same as above)
+- [`ComposeIntroPanel.kt`][ComposeIntroPanel] ,
+  [`compose_view.xml`][compose_view]
 
 The last color compat page has a stress test setup for Compose right next to one
 for Views that is identical, apart from some minor irrelevant color variations,
 so they can be compared side by side.
 
-+ [`CompatStressTestTopic.kt`][CompatStressTestTopic] ,
+- [`CompatStressTestTopic.kt`][CompatStressTestTopic] ,
   [`fragment_compat_stress_test.xml`][fragment_compat_stress_test]
 
 
@@ -118,10 +120,10 @@ so they can be compared side by side.
 
   [ComposeTopic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/ComposeTopic.kt
 
-  [fragment_compose]: ../blob/main/demo/src/main/res/layout/fragment_compose.xml
+  [compose_view]: ../blob/main/demo/src/main/res/layout/compose_view.xml
 
   [ComposeIntroPanel]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/compat/ComposeIntroPanel.kt
-  
+
   [CompatStressTestTopic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/compat/CompatStressTestTopic.kt
 
   [fragment_compat_stress_test]: ../blob/main/demo/src/main/res/layout/fragment_compat_stress_test.xml

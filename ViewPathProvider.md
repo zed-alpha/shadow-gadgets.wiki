@@ -2,13 +2,12 @@
 
 The clip feature suffers from another limitation on Android R and above, on
 `View`s with irregular shapes; i.e., those that aren't rectangles, regular
-rounded rectangles, or circles. Reflection is required to get at the `Path`
-that describes those shapes, and the increasing restrictions on non-SDK
-interfaces have finally made that field inaccessible. To accommodate such cases,
-the library contains a [`ViewPathProvider`][ViewPathProvider] interface that
-works very similarly to the framework's
-[`ViewOutlineProvider`][ViewOutlineProvider] class, allowing the user to set the
-necessary `Path`.
+rounded rectangles, or circles. Reflection is required to get at the `Path` that
+describes those shapes, and the increasing restrictions on non-SDK interfaces
+have finally made that field inaccessible. To accommodate such cases, the
+library contains a [`ViewPathProvider`][ViewPathProvider] interface that works
+very similarly to the framework's [`ViewOutlineProvider`][ViewOutlineProvider]
+class, allowing the user to set the necessary `Path`.
 
 ```kotlin
 fun interface ViewPathProvider {
@@ -17,9 +16,13 @@ fun interface ViewPathProvider {
 ```
 
 This is set on a target with another extension property,
-[`View.pathProvider`][pathProvider]. As an example, this custom `View` shapes
-its `Outline` like a puzzle piece based on its size, and then uses that shape
-`Path` in the library's interface to set the input parameter:
+[`View.pathProvider`][pathProvider]. It's a good idea to set this _before_
+setting the `outlineProvider`, since the latter will cause the `Outline` to be
+invalidated, and it will end up trying to call the `pathProvider` immediately.
+
+As an example, this custom `View` shapes its `Outline` like a puzzle piece based
+on its size, and then uses that shape `Path` in the library's interface to set
+the input parameter:
 
 ```kotlin
 @RequiresApi(30)
@@ -33,15 +36,15 @@ class PuzzlePieceView @JvmOverloads constructor(
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
 
     init {
+        pathProvider = ViewPathProvider { _, path ->
+            path.set(viewPath)
+        }
         outlineProvider = object : ViewOutlineProvider() {
             override fun getOutline(view: View, outline: Outline) {
                 val sideLength = minOf(view.width, view.height).toFloat()
                 viewPath.setToPuzzlePiece(sideLength)
                 outline.setPath(viewPath)
             }
-        }
-        pathProvider = ViewPathProvider { _, path ->
-            path.set(viewPath)
         }
         clipOutlineShadow = true
 
@@ -57,10 +60,10 @@ class PuzzlePieceView @JvmOverloads constructor(
 }
 ```
 
-The `setToPuzzlePiece()` function is available
-[in the `demo` module][PuzzlePiece], if a full working example would be helpful.
-Give it a non-zero width and height, and increase the theme alphas a bit, and
-it'll produce something like:
+The `setToPuzzlePiece()` function is available [in the `demo`
+module][PuzzlePiece], if a full working example would be helpful. Give it a
+non-zero width and height, and increase the theme alphas a bit, and it'll
+produce something like:
 
 <p align="center">
 <img
@@ -91,10 +94,10 @@ they're not used.
 
 ## Examples
 
-The demo app's  has a demonstration of its use,
-as well as a more straightforward example of using `ViewPathProvider`.
+The demo app's Irregular page has a demonstration of its use, as well as a more
+straightforward example of using `ViewPathProvider`.
 
-+ [`IrregularTopic.kt`][IrregularTopic] ,
+- [`IrregularTopic.kt`][IrregularTopic] ,
   [`fragment_irregular.xml`][fragment_irregular]
 
 

@@ -13,8 +13,8 @@ var View.outlineShadowColorCompat: Int
 ```
 
 Its companion property
-[`View.forceOutlineShadowColorCompat`][forceOutlineShadowColorCompat]
-is available to force this method to be used on newer versions as well, for the
+[`View.forceOutlineShadowColorCompat`][forceOutlineShadowColorCompat] is
+available to force this method to be used on newer versions as well, for the
 purposes of consistency, comparison, testing, etc.
 
 ```kotlin
@@ -36,8 +36,8 @@ At the SDK level, it's only possible to tint the composited ambient and spot
 shadows as a whole rather than individually, hence the single color to replace
 the two native ones in later versions. As a convenience, the library includes a
 helper class – [`ShadowColorsBlender`][ShadowColorsBlender] that can be used to
-blend the ambient and spot colors for later versions into a single color for
-the compat functionality.
+blend the ambient and spot colors for later versions into a single color for the
+compat functionality.
 
 Do note that this is completely optional; you can use whatever valid color you
 like with `outlineShadowColorCompat`.
@@ -49,24 +49,24 @@ class ShadowColorsBlender(context: Context)
 This helper class uses the `Context`'s theme alphas for ambient and spot shadows
 to proportionally blend those colors into a single value to be used with
 `outlineShadowColorCompat`. The `Context` passed must have the relevant theme
-for the current `Window`, but that's only a concern if you've changed the
-value of `android:ambientShadowAlpha` or `android:spotShadowAlpha` for a given
+for the current `Window`, but that's only a concern if you've changed the value
+of `android:ambientShadowAlpha` or `android:spotShadowAlpha` for a given
 `Activity` or `Dialog`.
 
 The class has two functions:
 
-+ `fun blend(@ColorInt ambientColor: Int, @ColorInt spotColor: Int): Int` –
+- `fun blend(@ColorInt ambientColor: Int, @ColorInt spotColor: Int): Int` –
   Returns a `@ColorInt` calculated by blending the passed colors in proportion
   to their respective theme alphas. Unfortunately, this has to be called and set
   on the target `View` manually, since the native color properties and
   attributes didn't exist at all on older versions.
 
   Please note that the blending calculation gives decent results only if the
-  `ambientColor` and `spotColor` themselves are opaque. I haven't yet wrapped
-  my head around how to satisfactorily blend two "non-opaque" light sources
-  with additional multiplying alphas.
+  `ambientColor` and `spotColor` themselves are opaque. I haven't yet wrapped my
+  head around how to satisfactorily blend two "non-opaque" light sources with
+  additional multiplying alphas.
 
-+ `fun onConfigurationChanged()` – To be called from the corresponding method in
+- `fun onConfigurationChanged()` – To be called from the corresponding method in
   your UI component; i.e., the `Activity`, `Fragment`, etc. This is only
   necessary if you're already overriding the corresponding UI method, and you've
   set different alpha values for different themes.
@@ -77,8 +77,8 @@ Color compat can be used on its own, in which case the intrinsic shadow is
 replaced with an unclipped instance that's more performant, but still displays
 the original artifact. Consequently, unclipped color compat shadows are
 restricted to the `Background` and `Inline` planes, to ensure that they draw
-behind their targets. Any such shadow that is set in the `Foreground` plane
-is automatically moved to the `Background` internally, since we definitely don't
+behind their targets. Any such shadow that is set in the `Foreground` plane is
+automatically moved to the `Background` internally, since we definitely don't
 want it drawing in the `Foreground`, and the `Inline` plane has different
 behavior and requirements than the main two.
 
@@ -116,26 +116,26 @@ The demo app has three new pages at the end for the color compat functionality,
 the first of which has setups showing native shadow colors alongside a color
 compat example, for both Views and Compose.
 
-+ [`CompatIntroTopic.kt`][CompatIntroTopic] ,
+- [`CompatIntroTopic.kt`][CompatIntroTopic] ,
   [`fragment_compat_intro.xml`][fragment_compat_intro]
-  + [`ViewIntroPanel.kt`][ViewIntroPanel] ,
-    [`internal_view_panel.xml`][internal_view_panel]
-  + [`ComposeIntroPanel.kt`][ComposeIntroPanel] ,
-    [`fragment_compose.xml`][fragment_compose]
+  - [`ViewIntroPanel.kt`][ViewIntroPanel] , 
+    [`view_panel.xml`][view_panel]
+  - [`ComposeIntroPanel.kt`][ComposeIntroPanel] ,
+    [`compose_view.xml`][compose_view]
 
 The second page demonstrates [`ShadowDrawable`][Drawable]'s color compat
 functionality, which is exposed through a simple `@ColorInt` property.
 
-+ [`CompatDrawableTopic.kt`][CompatDrawableTopic] ,
+- [`CompatDrawableTopic.kt`][CompatDrawableTopic] ,
   [`fragment_compat_drawable.xml`][fragment_compat_drawable]
 
 The last page is a stress test for color compat that has a couple of setups that
 are, I would imagine, about as worst-case as it should get in your average app.
-The various relevant tools in Developer options – e.g.,
-[Profile GPU/HWUI rendering][Profile] – can give you an idea of how much more
-expensive color compat shadows are compared to ones that are only clipped.
+The various relevant tools in Developer options – e.g., [Profile GPU/HWUI
+rendering][Profile] – can give you an idea of how much more expensive color
+compat shadows are compared to ones that are only clipped.
 
-+ [`CompatStressTestTopic.kt`][CompatStressTestTopic] ,
+- [`CompatStressTestTopic.kt`][CompatStressTestTopic] ,
   [`fragment_compat_stress_test.xml`][fragment_compat_stress_test]
 
 
@@ -151,11 +151,11 @@ expensive color compat shadows are compared to ones that are only clipped.
   
   [ViewIntroPanel]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/compat/ViewIntroPanel.kt
 
-  [internal_view_panel]: ../blob/main/demo/src/main/res/layout/internal_view_panel.xml
+  [view_panel]: ../blob/main/demo/src/main/res/layout/view_panel.xml
 
   [ComposeIntroPanel]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/compat/ComposeIntroPanel.kt
 
-  [fragment_compose]: ../blob/main/demo/src/main/res/layout/fragment_compose.xml
+  [compose_view]: ../blob/main/demo/src/main/res/layout/compose_view.xml
 
   [Drawable]: Drawable
   
