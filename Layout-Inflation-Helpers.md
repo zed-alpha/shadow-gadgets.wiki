@@ -236,7 +236,7 @@ this case.
 
   [release]: ../releases/tag/2.2.1
 
-  [revision]: ./807a091f689bf839cfe1c1a96a32012458af9c8c
+  [revision]: https://github.com/zed-alpha/shadow-gadgets/wiki/Layout-Inflation-Helpers/807a091f689bf839cfe1c1a96a32012458af9c8c
 
   [topic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/MainActivity.kt#L88
 
