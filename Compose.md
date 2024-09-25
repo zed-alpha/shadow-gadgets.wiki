@@ -83,7 +83,7 @@ It has the same parameter list as the `clippedShadow` overload, but here
 `colorCompat`'s default value is `Color.Unspecified`, which causes it to be
 automatically calculated as a blend of the supplied `ambientColor` and
 `spotColor`, in the same manner as described for `ShadowColorsBlender` on the
-[Color Compat wiki page][ShadowColorsBlender]. This behavior can be disabled by
+[Color compat wiki page][ShadowColorsBlender]. This behavior can be disabled by
 passing any other value for `colorCompat`.
 
 ## Examples

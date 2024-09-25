@@ -74,7 +74,7 @@ drawable is not invalidated properly after being modified.
 - [`DrawableTopic.kt`][DrawableTopic] ,
   [`fragment_drawable.xml`][fragment_drawable]
 
-The second color compat page shows that mechanism in an custom `ShadowDrawable`
+The second color compat page shows that mechanism in a custom `ShadowDrawable`
 that automatically centers its content, along with some controls to fiddle with
 the color and rotation and such.
 

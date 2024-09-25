@@ -1,8 +1,8 @@
 **Package:** `com.zedalpha.shadowgadgets.view`
 
 The library accomplishes its effects by disabling the target's inherent shadow
-and drawing a modified copy in the parent `ViewGroup`'s overlay, by default.
-This particular method was chosen because it allows these effects to be applied
+and drawing a modified copy in the parent `ViewGroup`'s overlay by default. This
+particular method was chosen because it allows these effects to be applied
 externally to any `View` without having to modify it or its existing setup.
 Since the shadow is essentially pulled out of the normal draw routine, it's
 possible to end up with another kind of artifact.
@@ -49,10 +49,10 @@ In other words, it looks correct.
 
 The [`Background`][Background] plane draws behind the parent's content,
 immediately after its background drawable. All shadows in this plane are always
-clipped to the parent's bounds – even if the target itself is not – because they
+clipped to the parent's bounds, even if the target itself is not, because they
 are projected onto the parent's background region, right before its child draw
-routine. In other words, a target that sticks out beyond its parent's bounds
-will be missing its shadow in the out-of-bounds region.
+routine. A target that sticks out beyond its parent's bounds will be missing its
+shadow in the out-of-bounds region.
 
 To be able to draw these shadows here, the parent `ViewGroup` itself must have a
 non-null background. If it does not have one at the time that such a shadow is

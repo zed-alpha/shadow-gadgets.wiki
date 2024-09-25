@@ -163,7 +163,7 @@ I'm fairly certain that I've covered all of the standard checks except for
 ones in the IDE, and is packaged with `RecyclerView` itself. It's available from
 [the library's source][RecyclerDetector], and certainly the easiest solution
 would be to copy it into the project and alter the few relevant lines. However,
-that would require changing my library's license, and I don't want to do that,
+that would require me to fiddle with license requirements, and I'd rather not,
 for now, anyway. Indeed, all of the copies of the built-in checks are included
 here only because I was able to wrap them programmatically, without having to
 duplicate any of the source code.
