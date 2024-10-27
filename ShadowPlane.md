@@ -99,17 +99,21 @@ Since it's drawn along with the target `View` itself, an `Inline` shadow will
 work inside non-library parent `ViewGroup`s only if the target `View` is not
 being clipped by anything else. Specifically:
 
-- The parent `ViewGroup` must have `clipChildren` set to `false`. The default
-  value is `true`, so this has to be set manually on pretty much any
-  `ViewGroup`.
-
 - The target `View` itself must have `clipToOutline` set to `false`, which is
   the default value for the `View` class, but certain subclasses enable it
   internally; e.g., `CardView` and its variants.
 
+- The parent `ViewGroup` must have `clipChildren` set to `false`. The default
+  value is `true`, so this has to be set manually on pretty much any
+  `ViewGroup`.
+
 If either of those is `true` when the shadow is created, its draw is disabled,
 since it would be mostly or completely invisible. There is a rather explicit
 debug warning log, though, if one of these shadows is used in such a setup.
+
+If you still need either or both of those specific clip effects –
+`clipToOutline` or `clipChildren` – you'll have to handle it manually; e.g., by
+extending the target `View` class and/or its parent `ViewGroup`.
 
 Due to variations in the underlying graphics stuff between Android versions,
 `Inline` shadows in non-library parents on API levels 24 through 28 (Nougat,

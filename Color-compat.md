@@ -68,19 +68,22 @@ The class has two functions:
 
 - `fun onConfigurationChanged()` – To be called from the corresponding method in
   your UI component; i.e., the `Activity`, `Fragment`, etc. This is only
-  necessary if you're already overriding the corresponding UI method, and you've
-  set different alpha values for different themes.
+  necessary if you've set different alpha values for different themes, and
+  you're handling configuration changes manually.
 
 ## Independent use
 
 Color compat can be used on its own, in which case the intrinsic shadow is
 replaced with an unclipped instance that's more performant, but still displays
 the original artifact. Consequently, unclipped color compat shadows are
-restricted to the `Background` and `Inline` planes, to ensure that they draw
-behind their targets. Any such shadow that is set in the `Foreground` plane is
-automatically moved to the `Background` internally, since we definitely don't
-want it drawing in the `Foreground`, and the `Inline` plane has different
-behavior and requirements than the main two.
+restricted to the `Background` plane, to ensure that they draw behind their
+targets. If such a shadow is added to either other plane, it will still disable
+the intrinsic one, but it will not draw itself, and there will be an explicit
+debug log.
+
+`View`s that are the root of a hierarchy cannot use color compat without the
+clip feature enabled as well, since there is no `Background` plane available
+there.
 
 Also, to clarify, `ViewPathProvider` is only relevant to the `clipOutlineShadow`
 functionality. If you need only color compat, you don't have to worry about that
@@ -118,7 +121,7 @@ compat example, for both Views and Compose.
 
 - [`CompatIntroTopic.kt`][CompatIntroTopic] ,
   [`fragment_compat_intro.xml`][fragment_compat_intro]
-  - [`ViewIntroPanel.kt`][ViewIntroPanel] , 
+  - [`ViewIntroPanel.kt`][ViewIntroPanel] ,
     [`view_panel.xml`][view_panel]
   - [`ComposeIntroPanel.kt`][ComposeIntroPanel] ,
     [`compose_view.xml`][compose_view]

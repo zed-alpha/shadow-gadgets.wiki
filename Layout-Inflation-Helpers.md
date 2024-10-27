@@ -1,11 +1,10 @@
 **Package:** `com.zedalpha.shadowgadgets.view.inflation`
 
-[The latest published release][release] of the library still uses the old
-version of `inflation` that started out with a single purpose, but ended up with
-several additions that were poorly planned and sometimes redundant. [The
-previous revision of this page][revision] is more appropriate to that version,
-but I can't guarantee that it's 100% accurate. (NB: The links in the custom
-sidebar break when viewing old revisions.)
+As mentioned on the Home page, these will likely be removed from the library
+altogether at some point relatively soon. I've been doing minor maintenance to
+keep them mostly working, just in case someone's using them. During the latest
+update, though, I realized that the whole package had become inconsistent and
+confusing, so it's been pared down significantly for its final days.
 
 The new version of `inflation` has changed pretty drastically, as the library
 has evolved quite a bit, and there is significant breakage without any
@@ -17,8 +16,7 @@ deprecation stage. My apologies, if that's an inconvenience for anyone.
   the layout tags in the XML.
 - Everything is off by default.
 
-This wiki page is current to the code but is linked only from the Home page for
-now. A page has also been (re)added to the `demo` app, but [its entry in
+A page for this topic has been (re)added to the `demo` app, but [its entry in
 `MainActivity`][topic] has been commented out, so it's disabled by default.
 
 <br />
@@ -234,10 +232,4 @@ this case.
   example.
 
 
-  [release]: ../releases/tag/2.2.1
-
-  [revision]: https://github.com/zed-alpha/shadow-gadgets/wiki/Layout-Inflation-Helpers/807a091f689bf839cfe1c1a96a32012458af9c8c
-
   [topic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/MainActivity.kt#L88
-
-  [docs]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view.inflation/index.html

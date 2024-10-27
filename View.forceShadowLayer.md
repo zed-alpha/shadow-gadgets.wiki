@@ -3,9 +3,9 @@
 Unfortunately, there are minor differences with some of the lower-level graphics
 stuff only on API levels 24 through 28 (Nougat, Oreo, and Pie). In certain
 situations, if a target's parent has a transformation applied to it, the
-target's shadow's clip area could go out of sync. That is, if the parent is
-being scaled for an animation, say, the target, as its child, is scaled too, and
-this can sometimes cause the clip region to misalign with the target.
+target's shadow's clip area could go out of sync. That is, if the parent is, for
+example, being scaled by an animation, the target as its child is scaled too,
+and this can sometimes cause the clip region to misalign.
 
 This goes for transformations applied to any other ancestor of the target, as
 well – e.g., the parent's parent – since those would affect the parent's matrix.
@@ -39,7 +39,7 @@ setup][IntroTopic] to enable that flag for those problematic versions.
 
 Since I'm uncertain of the root cause, I can't point out any specifics to avoid
 or ensure; all I can suggest is to test thoroughly if any clipped shadows are to
-be used inside animated parents on those versions.
+be used inside animated/transformed parents on those versions.
 
 
   [forceShadowLayer]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/force-shadow-layer.html

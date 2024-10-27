@@ -22,7 +22,7 @@ Please note that the `clip` parameter has nothing to do with the clipped shadow
 itself. That parameter means the same thing as it does for `shadow`: "When
 active, the content drawing clips to the shape."
 
-If this is being used to replace the shadow on an existing `@Composable`, it's
+If this is being used to replace the shadow on an existing `Composable`, it's
 important to ensure that the intrinsic shadow is disabled, if it has one, by
 zeroing its elevation. For example:
 

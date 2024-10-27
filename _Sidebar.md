@@ -1,11 +1,17 @@
-### [Home](Home)
+<br />
+
+### [Home](Home) • [Notes](Notes) • [Docs ↗][Docs]
 
 ---
 
 ### Views
 
+- [**Color compat**](Color-compat)
+  - [**Blending colors**](Color-compat#blending-colors)
+  - [**Independent use**](Color-compat#independent-use)
+  - [**Performance and overhead**](Color-compat#performance-and-overhead)
+  - [**Examples**](Color-compat#examples)
 - [**ShadowPlane**](ShadowPlane)
-  - [**Enum class**](ShadowPlane#shadowplane)
   - [**Foreground plane**](ShadowPlane#foreground-plane)
   - [**Background plane**](ShadowPlane#background-plane)
   - [**Inline plane**](ShadowPlane#inline-plane)
@@ -15,11 +21,6 @@
 - [**ViewPathProvider**](ViewPathProvider)
   - [**Examples**](ViewPathProvider#examples)
 - [**View.forceShadowLayer**](View.forceShadowLayer)
-- [**Color compat**](Color-compat)
-  - [**Blending colors**](Color-compat#blending-colors)
-  - [**Independent use**](Color-compat#independent-use)
-  - [**Performance and overhead**](Color-compat#performance-and-overhead)
-  - [**Examples**](Color-compat#examples)
 - [**ViewGroups**](ViewGroups)
   - [**Behavior**](ViewGroups#behavior)
   - [**Recycling ViewGroups**](ViewGroups#recycling-viewgroups)
@@ -40,3 +41,5 @@
 - [**Examples**](Compose#examples)
 
 <br />
+
+  [Docs]: https://zed-alpha.github.io/shadow-gadgets
