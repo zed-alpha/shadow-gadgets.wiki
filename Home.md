@@ -1,12 +1,12 @@
 ## Overview
 
-The majority of the wiki comprises pages with detailed descriptions and
-examples to expand on the information presented in the project's README.
+The majority of the wiki comprises pages with detailed descriptions and examples
+to expand on the information presented in the project's README. The custom
+sidebar to the right is in the same order as the README sections, though there
+is no dedicated page for `View.clipOutlineShadow`, since it's rather
+self-explanatory.
 
-The custom sidebar to the right is in the same order as the README sections.
-There is no separate page for `View.clipOutlineShadow`, however, since it's
-pretty self-explanatory, but there is information relevant to it in
-[the Notes](Notes).
+<br />
 
 For reference, the [Limitations and recourses][Limitations] map to the wiki
 pages as follows:
@@ -31,6 +31,8 @@ The code docs are available separately [through github.io ↗][Docs].
 <br />
 
 ---
+
+<br />
 
 ### Layout inflation helpers (quasi-deprecated)
 

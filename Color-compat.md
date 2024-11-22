@@ -1,5 +1,7 @@
 **Package:** `com.zedalpha.shadowgadgets.view`
 
+<br />
+
 The library now offers a mechanism by which to add color to shadows on versions
 prior to API level 28 (Pie), when the native ambient and spot colors were added
 to the SDK. The new [`View.outlineShadowColorCompat`][outlineShadowColorCompat]
@@ -29,6 +31,8 @@ compat is in use.
 
 Color compat shadows are always clipped to their parents' bounds, since they
 require a sized compositing layer.
+
+<br />
 
 ## Blending colors
 
@@ -71,6 +75,8 @@ The class has two functions:
   necessary if you've set different alpha values for different themes, and
   you're handling configuration changes manually.
 
+<br />
+
 ## Independent use
 
 Color compat can be used on its own, in which case the intrinsic shadow is
@@ -88,6 +94,8 @@ there.
 Also, to clarify, `ViewPathProvider` is only relevant to the `clipOutlineShadow`
 functionality. If you need only color compat, you don't have to worry about that
 at all.
+
+<br />
 
 ## Performance and overhead
 
@@ -113,9 +121,11 @@ feature does not interfere with or degrade the core fix in any way, and there
 should be no discernible decline in the behavior or performance of the plain
 clipped shadows.
 
+<br />
+
 ## Examples
 
-The demo app has three new pages at the end for the color compat functionality,
+The demo app has four pages at the end for the color compat functionality,
 the first of which has setups showing native shadow colors alongside a color
 compat example, for both Views and Compose.
 
@@ -132,7 +142,7 @@ functionality, which is exposed through a simple `@ColorInt` property.
 - [`CompatDrawableTopic.kt`][CompatDrawableTopic] ,
   [`fragment_compat_drawable.xml`][fragment_compat_drawable]
 
-The last page is a stress test for color compat that has a couple of setups that
+The third page is a stress test for color compat that has a couple of setups that
 are, I would imagine, about as worst-case as it should get in your average app.
 The various relevant tools in Developer options – e.g., [Profile GPU/HWUI
 rendering][Profile] – can give you an idea of how much more expensive color
@@ -140,6 +150,8 @@ compat shadows are compared to ones that are only clipped.
 
 - [`CompatStressTestTopic.kt`][CompatStressTestTopic] ,
   [`fragment_compat_stress_test.xml`][fragment_compat_stress_test]
+
+The last page is specific to the Compose version, and is explained on [the Compose wiki page](Compose#shadowlayerpool).
 
 
   [outlineShadowColorCompat]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/outline-shadow-color-compat.html

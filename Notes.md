@@ -1,26 +1,127 @@
 ## Contents
 
+- **General**
+  - [Avoid using clip fix unnecessarily](#avoid-using-clip-fix-unnecessarily)
+  - [Alternative solutions for clip fix](#alternative-solutions-for-clip-fix)
+  - [Usage on root UI elements](#usage-on-root-ui-elements)
+  - [Native color issue on Pie](#native-color-issue-on-pie)
+  - [GitHub Issues](#github-issues)
 - **Views**
-  - [Clip fix alternative](#clip-fix-alternative)
   - [Invalidation caveat](#invalidation-caveat)
   - [ViewOutlineProvider caveat](#viewoutlineprovider-caveat)
   - [ProGuard/R8 issue with RecyclerView](#proguardr8-issue-with-recyclerview)
 - **Compose**
-  - [Clip fix alternative](#clip-fix-alternative-1)
-  - [Color compat caveats](#color-compat-caveats)
-- **General**
-  - [Usage on root Views](#usage-on-root-views)
-  - [Native color issue on Pie](#native-color-issue-on-pie)
-  - [GitHub Issues](#github-issues)
+  - [State of color compat](#state-of-color-compat)
+
+<br />
+
+## General
+
+### Avoid using clip fix unnecessarily
+
+The library's clip fix is not necessary if the target's background and the
+region behind it are each a single simple color. In that case, it is preferable
+to calculate the opaque color that results from compositing the translucent one
+over the other, then set that as the target's background instead.
+
+- Compose already has the [`compositeOver()`][ComposeComposite] function in its
+  `androidx.compose.ui.graphics.Color` class that can do the necessary
+  calculations internally.
+
+- The View framework has no such function out of the box, but [this
+  extension][ViewsComposite] from the androidx test source shows how to do the
+  math for `android.graphics.Color`.
+
+### Alternative solutions for clip fix
+
+If you only need the clip fix for relatively simple setups, you might prefer to
+put something together from the independent solutions demonstrated in the
+following Stack Overflow posts. If those basic examples are sufficient for your
+design, you probably don't want the overhead here.
+
+- The View version is covered in [this answer][SOViewAnswer]. The two techniques
+  shown there are actually the library's core functionalities for both
+  frameworks.
+
+  As is, the given setup works only with static shadows. If you need to handle
+  buttons presses or animations or the like, you'll have to hook up a
+  `ViewTreeObserver.OnPreDrawListener` to manually invalidate when a target is
+  modified.
+
+- The Compose solution is in [this answer][SOComposeAnswer], and it is quite
+  different from the library's implementation, since that is based on the
+  techniques mentioned above.
+
+  Due to the way state is handled as function parameters here, button presses
+  and animations and such are kinda handled automatically. However, as noted in
+  that post, `material3` made elevation calculations a little more difficult, so
+  button presses will take some extra work there.
+
+### Usage on root UI elements
+
+Much of the library's internal workings rely on or otherwise involve a target's
+parent or root ancestor. Since those don't really exist if the target is the
+root of its hierarchy, there are restrictions for use on such elements.
+
+- Both of the library's fixes can be used on `View`s at the root of their
+  respective hierarchies, but only with one specific configuration: using the
+  `Inline` plane with the root's `clipToOutline` set to `false`.
+
+  If you plan to use this with an `Activity` or `Dialog`, be aware that their
+  `Window`s' styles usually set the decor (root) `View`'s
+  `clipToOutline = true`, so you'll likely have to disable that yourself. It can
+  be done either through the `android:windowClipToOutline` theme attribute, or
+  in code through the decor's `clipToOutline` or the `Window`'s
+  `setClipToOutline()`.
+
+  Using color compat here requires that the root set `clipOutlineShadow = true`
+  as well, since color by itself requires the `Background` plane, but that
+  doesn't exist at the top of a hierarchy.
+
+- In Android, any root `Composable` onscreen is the one and only child of its
+  `ComposeView`, which it fills completely.
+
+  The clip fix by itself will work on a root `Composable` as long as the
+  `ComposeView` is not being clipped to its outline or bounds. Specifically, the
+  `ComposeView` itself must have `clipToOutline` set to `false` (the default),
+  and its parent `ViewGroup`, if there is one, must have `clipChildren` set to
+  `false` as well.
+
+  Using color compat here isn't currently possible, since the compositing layers
+  are sized to a target's root `Composable`. This could conceivably be updated
+  to fix that, but I don't think it's worth the effort for this feature that is
+  quickly becoming obsolete as projects update their `minSdk`s to 28 and beyond.
+  The `:view` module's color compat can be applied the `ComposeView` instead, if
+  needed.
+
+### Native color issue on Pie
+
+The native ambient and spot shadow colors are supported on Pie and above,
+technically. They absolutely do work for Q+, but I cannot get the native shadow
+colors to work _at all_ on Pie itself, with or without this library involved.
+All of the relevant methods and attributes were introduced with that version,
+and the documentation indicates that they should work like normal, but none of
+the emulators I've tested on show anything but black shadows. I can't find any
+mention of anyone else having the same issue, though, so I'm completely baffled
+by this.
+
+The demo app's Intro page has a setup that lets you fiddle with the shadow
+color, so that could be used as a quick test, if you're curious. It is set up to
+fall back to the new color compat mechanism for API levels <28, but 28 itself
+uses the native ambient and spot colors.
+
+### GitHub Issues
+
+The [Issues feature][Issues] for this repository is active. Please report bugs
+and any other problems there, for any version of the library.
+
+Download numbers indicate that many projects are still using old versions. If
+that's due to unaddressed bugs or other issues in the newer releases, please let
+me know about them. I'd really appreciate the opportunity to improve things.
+
+<br />
 
 ## Views
-
-### Clip fix alternative
-
-If you need only the clip fix for `View`s in a simple static setup or two, you
-might prefer to put something together from the core techniques demonstrated in
-[this Stack Overflow answer][SOViewAnswer]. If that base solution is sufficient,
-you probably don't want the overhead here.
 
 ### Invalidation caveat
 
@@ -47,7 +148,7 @@ the static platform implementations; i.e., `BACKGROUND`, `BOUNDS`, or
 different than anything else that uses a custom provider – but you might need to
 rework some background drawables or the like.
 
-Additionally, any user implementations of `ViewOutlineProvider` should be set 
+Additionally, any user implementations of `ViewOutlineProvider` should be set
 before enabling library shadows, or at least before the target attaches to its
 `Window`.
 
@@ -70,79 +171,33 @@ issue][NewIssue] for it, and I'll try to figure something out. Otherwise, it
 might be easier to clone the repo and remove [the single relevant
 reference][RecyclerViewRef] in the `ShadowSwitch` file.
 
+<br />
+
 ## Compose
 
-### Clip fix alternative
+### State of color compat
 
-If you need only the clip fix in Compose for relatively simple setups, you might
-prefer to try something like the stacked `Composable` solution demonstrated in
-[this Stack Overflow answer][SOComposeAnswer]. If you're not concerned with
-color compat or the convenience of `Modifier` extensions, you might be able to
-avoid the overhead here with just some custom `Layout`s and wrapper functions.
+The `ExperimentalColorCompat` annotation has been deprecated and removed from
+the Modifiers. Any relevant `@OptIn` annotations can be removed from user code.
 
-### Color compat caveats
+This annotation was meant to be used only until I could implement the same layer
+handling and consolidation as in the View version, but it turns out that I'm not
+seeing any performance benefits from that approach, so I'm stopping work on that
+to focus on routine internal upgrades. I may attempt other improvements at some
+point, but it's not likely since this feature is quickly becoming obsolete, and
+there doesn't seem to be any major issues with the implementation as is.
 
-Compose's color compat is currently accomplished similarly to how it's handled
-for `Inline` shadows on Views, meaning a separate compositing layer is required
-for each shadow instance. Please refer to [the Performance and overhead
-section][PerformanceOverhead] on the Color Compat wiki page.
 
-Color compat here requires `@OptIn` for the time being, as work is still being
-done internally to cut down on overhead. The public API is locked, however, and
-the feature is as stable and robust as the clip.
+  [ComposeComposite]: https://developer.android.com/reference/kotlin/androidx/compose/ui/graphics/Color#(androidx.compose.ui.graphics.Color).compositeOver(androidx.compose.ui.graphics.Color)
 
-## General
-
-### Usage on root Views
-
-The library's features can be used on `View`s at the root of their respective
-hierarchies, but only with one specific configuration: using the `view` package
-and its `Inline` plane, with the root's `clipToOutline` set to `false`.
-
-If you plan to use this with an `Activity` or `Dialog`, be aware that their
-`Window`s' styles usually set the decor (root) `View`'s `clipToOutline = true`,
-so you'll likely have to disable that yourself. It can be done either through
-the `android:windowClipToOutline` theme attribute, or in code through the
-decor's `clipToOutline` or the `Window`'s `setClipToOutline()`.
-
-Using color compat here requires that the root set `clipOutlineShadow = true` as
-well, since color by itself requires the `Background` plane, but that doesn't
-exist at the top of a hierarchy.
-
-### Native color issue on Pie
-
-The native ambient and spot shadow colors are supported on Pie and above,
-technically. They absolutely do work for Q+, but I cannot get the native shadow
-colors to work _at all_ on Pie itself, with or without this library involved.
-All of the relevant methods and attributes were introduced with that version,
-and the documentation indicates that they should work like normal, but none of
-the emulators I've tested on show anything but black shadows. I can't find
-mention of anyone else having the same issue, though, so I'm completely baffled
-by this.
-
-The demo app's Intro page has a setup that lets you fiddle with the shadow
-color, so that could be used as a quick test, if you're curious. It is set up to
-fall back to the new color compat mechanism for API levels <28, but 28 itself
-uses the native ambient and spot colors.
-
-### GitHub Issues
-
-[The Issues feature][Issues] for this repository is active. Please report bugs
-and any other problems there, for any version of the library.
-
-Download numbers indicate that many projects are still using old versions. If
-that's due to unaddressed bugs or other issues in the newer releases, please
-let me know about them. I'd really appreciate the opportunity to improve things.
-
+  [ViewsComposite]: https://github.com/androidx/androidx/blob/fcb9a89959e0bbbdd1ec63ac82e279feb8336daa/graphics/graphics-core/src/androidTest/java/androidx/graphics/surface/SurfaceControlCompatTest.kt#L1783
 
   [SOViewAnswer]: https://stackoverflow.com/a/70076301
 
-  [NewIssue]: https://github.com/zed-alpha/shadow-gadgets/issues/new
-
-  [RecyclerViewRef]: ../blob/main/view/src/main/kotlin/com/zedalpha/shadowgadgets/view/shadow/ShadowSwitch.kt#L124
-
   [SOComposeAnswer]: https://stackoverflow.com/a/71868521
 
-  [PerformanceOverhead]: https://github.com/zed-alpha/shadow-gadgets/wiki/Color-compat#performance-and-overhead
-
   [Issues]: https://github.com/zed-alpha/shadow-gadgets/issues
+
+  [NewIssue]: https://github.com/zed-alpha/shadow-gadgets/issues/new
+
+  [RecyclerViewRef]: ../blob/main/view/src/main/kotlin/com/zedalpha/shadowgadgets/view/shadow/ShadowSwitch.kt#L123

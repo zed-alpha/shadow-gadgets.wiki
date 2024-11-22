@@ -1,5 +1,7 @@
 **Package:** `com.zedalpha.shadowgadgets.view.inflation`
 
+<br />
+
 As mentioned on the Home page, these will likely be removed from the library
 altogether at some point relatively soon. I've been doing minor maintenance to
 keep them mostly working, just in case someone's using them. During the latest
@@ -61,6 +63,8 @@ setting.
 </FrameLayout>
 ```
 
+<br />
+
 ## Configuration
 
 There are helpers for three different configurations, since they have different
@@ -78,6 +82,8 @@ you'll need to manually add the appropriate rule below to your
 -keep class com.zedalpha.shadowgadgets.view.inflation.AppCompatShadowHelper
 -keep class com.zedalpha.shadowgadgets.view.inflation.MaterialComponentsShadowHelper
 ```
+
+<br />
 
 ## Application
 

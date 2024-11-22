@@ -1,8 +1,6 @@
 <br />
 
-### [Home](Home) • [Notes](Notes) • [Docs ↗][Docs]
-
----
+## [Home](Home) • [Notes](Notes) • [Docs ↗][Docs]
 
 ### Views
 
@@ -38,6 +36,7 @@
 - [**Intro**](Compose)
 - [**Modifier.clippedShadow**](Compose#modifierclippedshadow)
 - [**Modifier.shadowCompat**](Compose#modifiershadowcompat)
+- [**ShadowLayerPool**](Compose#shadowlayerpool)
 - [**Examples**](Compose#examples)
 
 <br />

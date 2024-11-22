@@ -1,5 +1,7 @@
 **Package:** `com.zedalpha.shadowgadgets.view.drawable`
 
+<br />
+
 [`ShadowDrawable`][ShadowDrawable] is a thin wrapper around the core classes and
 functions that allows the user to draw the library's shadows manually without
 having to mess with the `core` module directly. Like all of the library's tools,
@@ -22,6 +24,8 @@ must be provided manually. That's done here through the drawable's
 [`setClipPathProvider()`][setClipPathProvider] function, which is analogous to
 setting a [`ViewPathProvider`][ViewPathProvider] on a target `View`.
 
+<br />
+
 ## Invalidation
 
 The user is responsible for invalidating the drawable anytime a relevant
@@ -36,6 +40,8 @@ Depending on the current internal configuration, the drawable could simply not
 redraw at all until it's next invalidated, or it could possibly end up with a
 worse artifact than the clip is meant to fix, if the draw goes out of sync while
 that's in use.
+
+<br />
 
 ## Bounds
 
@@ -57,6 +63,8 @@ tint will be applied, and the shadow will draw in the default black.
 
 `Drawable`'s required `setColorFilter()` override is a no-op.
 
+<br />
+
 ## Disposal
 
 It is rather important to `dispose()` of these drawables when appropriate –
@@ -65,6 +73,8 @@ the drawable was created with the `@RequiresApi(29)` constructor that doesn't
 take a `View`, but it is still safe to call `dispose()` on those instances. Use
 after disposal is not an automatic `Exception` but it's not advised, and there
 is no guaranteed behavior.
+
+<br />
 
 ## Examples
 

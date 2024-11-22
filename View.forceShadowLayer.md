@@ -1,5 +1,7 @@
 **Package:** `com.zedalpha.shadowgadgets.view`
 
+<br />
+
 Unfortunately, there are minor differences with some of the lower-level graphics
 stuff only on API levels 24 through 28 (Nougat, Oreo, and Pie). In certain
 situations, if a target's parent has a transformation applied to it, the

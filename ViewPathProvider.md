@@ -1,5 +1,7 @@
 **Package:** `com.zedalpha.shadowgadgets.view`
 
+<br />
+
 The clip feature suffers from another limitation on Android R and above, on
 `View`s with irregular shapes; i.e., those that aren't rectangles, regular
 rounded rectangles, or circles. Reflection is required to get at the `Path` that
@@ -78,19 +80,26 @@ non-empty `Path` cannot be resolved – with or without a `ViewPathProvider` –
 then a shadow simply won't be drawn.
 
 Also included in the library is the
-[`MaterialComponentsViewPathProvider`][MaterialComponentsViewPathProvider]
+[`MaterialShapeDrawableViewPathProvider`][MaterialShapeDrawableViewPathProvider]
 object, a concrete implementation of this interface that will automatically
 handle figuring the `Path` on `View`s with a
 [`MaterialShapeDrawable`][MaterialShapeDrawable] background, which is how many
 modern library components get their overall shape and appearance.
 
 ```kotlin
-shapedButton.pathProvider = MaterialComponentsViewPathProvider
+shapedButton.pathProvider = MaterialShapeDrawableViewPathProvider()
 ```
 
-This is a separate object that needs to be set manually in order to allow
-`MaterialShapeDrawable` and related resources to be stripped from the build if
-they're not used.
+The class's `Companion` has two helper members:
+
+- `val canGetPath: Boolean`, which simply indicates whether
+  `MaterialShapeDrawableViewPathProvider`'s reflection routine works at runtime.
+
+- `fun findMaterialShapeDrawable(root: Drawable): MaterialShapeDrawable?`, which
+  is a convenience to help the user ensure at design time that the find routine
+  will work with a particular `Drawable`.
+
+<br />
 
 ## Examples
 
@@ -107,7 +116,7 @@ straightforward example of using `ViewPathProvider`.
 
   [pathProvider]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/path-provider.html
 
-  [MaterialComponentsViewPathProvider]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-material-components-view-path-provider.html
+  [MaterialShapeDrawableViewPathProvider]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-material-shape-drawable-view-path-provider/index.html
 
   [MaterialShapeDrawable]: https://developer.android.com/reference/com/google/android/material/shape/MaterialShapeDrawable
 

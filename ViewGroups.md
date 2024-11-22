@@ -1,5 +1,7 @@
 **Package:** `com.zedalpha.shadowgadgets.view.viewgroup`
 
+<br />
+
 There are two general categories of `ViewGroup`s: Recycling and Regular. Their
 primary function is to act as helpers that can automatically set shadow
 properties on their children from attributes in layout XML. They can also be
@@ -35,6 +37,8 @@ best avoided in certain situations. (If you have to deal with
 "backwards" values, it's extremely confusing. It might be replaced at some
 point.)
 
+<br />
+
 ## Behavior
 
 To help prevent confusion about the runtime behavior, all of the group
@@ -46,6 +50,8 @@ Children added to a `ShadowsViewGroup` after the group has first attached to a
 of the group's properties can no longer be changed. (This isn't strictly
 accurate for Recycling groups, since they need to generate and add their
 children after they themselves have attached, but I think you get my point.)
+
+<br />
 
 ## Recycling ViewGroups
 
@@ -86,6 +92,8 @@ If a Recycling group does need to handle those `Inline` draws – e.g., in a
 `ShadowsStackView` full of overlapping `CardView`s – it can be enabled by
 setting `app:ignoreInlineChildShadows="false"` on the group in XML, or with the
 corresponding property in code.
+
+<br />
 
 ## Regular ViewGroups
 
@@ -145,6 +153,8 @@ The following classes comprise the full list of Regular `ShadowsViewGroup`s:
 
 As with the Recycling groups, they all implement `ShadowsViewGroup`, and each is
 a drop-in replacement for its base `ViewGroup` in both code and XML.
+
+<br />
 
 ## Lint integration
 
@@ -213,6 +223,8 @@ The very last one is a wholly custom check which ensures that children inside
 required in order for their shadow attributes to be properly applied by the
 parent. Since this check is completely distinct from the built-ins, it doesn't
 need the suffix, which I hope is not terribly confusing.
+
+<br />
 
 ## Examples
 

@@ -1,5 +1,7 @@
 **Package:** `com.zedalpha.shadowgadgets.view`
 
+<br />
+
 The library accomplishes its effects by disabling the target's inherent shadow
 and drawing a modified copy in the parent `ViewGroup`'s overlay by default. This
 particular method was chosen because it allows these effects to be applied
@@ -30,7 +32,9 @@ inserted into the `View` hierarchy's draw routine. It is applied with the
 [`View.shadowPlane`][shadowPlaneProperty] property, and can be changed at any
 time.
 
-### Foreground plane
+<br />
+
+## Foreground plane
 
 [`Foreground`][Foreground] draws in the overlay of the target's parent
 `ViewGroup`, after all of its children. It is the default, partly because it was
@@ -45,7 +49,9 @@ then the library's shadow will be clipped there as well. If the grandparent has
 that set to `false`, the shadow will show out of bounds along with the target.
 In other words, it looks correct.
 
-### Background plane
+<br />
+
+## Background plane
 
 The [`Background`][Background] plane draws behind the parent's content,
 immediately after its background drawable. All shadows in this plane are always
@@ -74,7 +80,9 @@ alt="A target's Background shadow disappears behind its sibling with a lower ele
 width="25%" />
 </p>
 
-### Inline plane
+<br />
+
+## Inline plane
 
 The last and newest type, [`Inline`][Inline], is drawn right along with the
 target itself. It is most similar in behavior and appearance to the regular
@@ -93,7 +101,7 @@ then the parent and target both require certain clip settings. If you're unable
 to ensure those settings, then a custom library `ViewGroup` would be required in
 order for shadows to function in this plane.
 
-#### Non-library parents
+### Non-library parents
 
 Since it's drawn along with the target `View` itself, an `Inline` shadow will
 work inside non-library parent `ViewGroup`s only if the target `View` is not
@@ -122,7 +130,7 @@ plain black shadows on those versions require a compositing layer in order to
 properly draw here. The ramifications of this are covered in the [Performance
 and overhead][PerformanceOverhead] section for color compat.
 
-#### Library parents
+### Library parents
 
 If an `Inline` shadow is on a target that is a child of one of the library's
 [`ShadowsViewGroup`][ShadowsViewGroup]s, the `clipChildren` and `clipToOutline`
@@ -141,6 +149,8 @@ the hierarchy, as explained in the ViewGroups [Behavior][ViewGroupsBehavior]
 section. If a `ShadowsViewGroup` has `ignoreInlineChildShadows` set to `true`,
 it acts like a non-library parent and requires the `clipChildren` and
 `clipToOutline` settings explained above.
+
+<br />
 
 ## Examples
 
