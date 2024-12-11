@@ -200,4 +200,4 @@ there doesn't seem to be any major issues with the implementation as is.
 
   [NewIssue]: https://github.com/zed-alpha/shadow-gadgets/issues/new
 
-  [RecyclerViewRef]: ../blob/main/view/src/main/kotlin/com/zedalpha/shadowgadgets/view/shadow/ShadowSwitch.kt#L123
+  [RecyclerViewRef]: ../blob/main/view/src/main/kotlin/com/zedalpha/shadowgadgets/view/shadow/ShadowSwitch.kt#L127

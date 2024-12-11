@@ -1,4 +1,4 @@
-**Package:** `com.zedalpha.shadowgadgets.view.inflation`
+**Package:** [`com.zedalpha.shadowgadgets.view.inflation`][package]
 
 <br />
 
@@ -237,5 +237,7 @@ this case.
   `Application` subclass, you can use `ShadowHelperApplication` as just an
   example.
 
+
+  [package]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view.inflation/index.html
 
   [topic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/MainActivity.kt#L88

@@ -1,4 +1,4 @@
-**Package:** `com.zedalpha.shadowgadgets.compose`
+**Package:** [`com.zedalpha.shadowgadgets.compose`][package]
 
 <br />
 
@@ -161,6 +161,8 @@ of the pertinent developer tools when running them; e.g., the [Profile GPU/HWUI
 rendering][Profile] tool on the device.
 
 
+  [package]: https://zed-alpha.github.io/shadow-gadgets/compose/com.zedalpha.shadowgadgets.compose/index.html
+  
   [shadow]: https://developer.android.com/reference/kotlin/androidx/compose/ui/Modifier#(androidx.compose.ui.Modifier).shadow(androidx.compose.ui.unit.Dp,androidx.compose.ui.graphics.Shape,kotlin.Boolean,androidx.compose.ui.graphics.Color,androidx.compose.ui.graphics.Color)
 
   [clippedShadow]: https://zed-alpha.github.io/shadow-gadgets/compose/com.zedalpha.shadowgadgets.compose/clipped-shadow.html

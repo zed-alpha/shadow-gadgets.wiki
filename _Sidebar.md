@@ -1,6 +1,6 @@
 <br />
 
-## [Home](Home) • [Notes](Notes) • [Docs ↗][Docs]
+## [**Home**](Home) • [**Notes**](Notes) • [**Docs** ↗][Docs]
 
 ### Views
 

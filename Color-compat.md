@@ -1,4 +1,4 @@
-**Package:** `com.zedalpha.shadowgadgets.view`
+**Package:** [`com.zedalpha.shadowgadgets.view`][package]
 
 <br />
 
@@ -153,6 +153,8 @@ compat shadows are compared to ones that are only clipped.
 
 The last page is specific to the Compose version, and is explained on [the Compose wiki page](Compose#shadowlayerpool).
 
+
+  [package]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/index.html
 
   [outlineShadowColorCompat]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/outline-shadow-color-compat.html
 

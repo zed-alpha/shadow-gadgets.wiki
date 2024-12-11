@@ -1,4 +1,4 @@
-**Package:** `com.zedalpha.shadowgadgets.view.viewgroup`
+**Package:** [`com.zedalpha.shadowgadgets.view.viewgroup`][package]
 
 <br />
 
@@ -232,6 +232,8 @@ The demo app's Apply page has an example of both Recycling and Regular groups.
 
 - [`ApplyTopic.kt`][ApplyTopic] , [`fragment_apply.xml`][fragment_apply]
 
+
+  [package]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view.viewgroup/index.html
 
   [Inline]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-shadow-plane/-inline/index.html
 

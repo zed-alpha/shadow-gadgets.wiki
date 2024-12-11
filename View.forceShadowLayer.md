@@ -1,4 +1,4 @@
-**Package:** `com.zedalpha.shadowgadgets.view`
+**Package:** [`com.zedalpha.shadowgadgets.view`][package]
 
 <br />
 
@@ -43,6 +43,8 @@ Since I'm uncertain of the root cause, I can't point out any specifics to avoid
 or ensure; all I can suggest is to test thoroughly if any clipped shadows are to
 be used inside animated/transformed parents on those versions.
 
+
+  [package]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/index.html
 
   [forceShadowLayer]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/force-shadow-layer.html
 

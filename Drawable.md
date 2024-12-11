@@ -1,4 +1,4 @@
-**Package:** `com.zedalpha.shadowgadgets.view.drawable`
+**Package:** [`com.zedalpha.shadowgadgets.view.drawable`][package]
 
 <br />
 
@@ -91,6 +91,8 @@ the color and rotation and such.
 - [`CompatDrawableTopic.kt`][CompatDrawableTopic] ,
   [`fragment_compat_drawable.xml`][fragment_compat_drawable]
 
+
+  [package]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view.drawable/index.html
 
   [ShadowDrawable]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view.drawable/-shadow-drawable/index.html
 

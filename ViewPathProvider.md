@@ -1,4 +1,4 @@
-**Package:** `com.zedalpha.shadowgadgets.view`
+**Package:** [`com.zedalpha.shadowgadgets.view`][package]
 
 <br />
 
@@ -110,6 +110,8 @@ straightforward example of using `ViewPathProvider`.
   [`fragment_irregular.xml`][fragment_irregular]
 
 
+  [package]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/index.html
+
   [ViewPathProvider]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-view-path-provider/index.html
 
   [ViewOutlineProvider]: https://developer.android.com/reference/android/view/ViewOutlineProvider
@@ -120,7 +122,7 @@ straightforward example of using `ViewPathProvider`.
 
   [MaterialShapeDrawable]: https://developer.android.com/reference/com/google/android/material/shape/MaterialShapeDrawable
 
-  [PuzzlePiece]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/DrawableTopic.kt#L94
+  [PuzzlePiece]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/DrawableTopic.kt#L97
 
   [IrregularTopic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/IrregularTopic.kt
 

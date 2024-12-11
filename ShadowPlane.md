@@ -1,4 +1,4 @@
-**Package:** `com.zedalpha.shadowgadgets.view`
+**Package:** [`com.zedalpha.shadowgadgets.view`][package]
 
 <br />
 
@@ -159,6 +159,8 @@ an interactive setup.
 
 - [`PlaneTopic.kt`][PlaneTopic] , [`fragment_plane.xml`][fragment_plane]
 
+
+  [package]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/index.html
 
   [ShadowPlane]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-shadow-plane/index.html
 
