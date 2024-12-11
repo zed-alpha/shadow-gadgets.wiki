@@ -125,7 +125,7 @@ clipped shadows.
 
 ## Examples
 
-The demo app has four pages at the end for the color compat functionality,
+The demo app has three pages at the end for the color compat functionality,
 the first of which has setups showing native shadow colors alongside a color
 compat example, for both Views and Compose.
 
@@ -142,7 +142,7 @@ functionality, which is exposed through a simple `@ColorInt` property.
 - [`CompatDrawableTopic.kt`][CompatDrawableTopic] ,
   [`fragment_compat_drawable.xml`][fragment_compat_drawable]
 
-The third page is a stress test for color compat that has a couple of setups that
+The last page is a stress test for color compat that has a couple of setups that
 are, I would imagine, about as worst-case as it should get in your average app.
 The various relevant tools in Developer options – e.g., [Profile GPU/HWUI
 rendering][Profile] – can give you an idea of how much more expensive color
@@ -150,8 +150,6 @@ compat shadows are compared to ones that are only clipped.
 
 - [`CompatStressTestTopic.kt`][CompatStressTestTopic] ,
   [`fragment_compat_stress_test.xml`][fragment_compat_stress_test]
-
-The last page is specific to the Compose version, and is explained on [the Compose wiki page](Compose#shadowlayerpool).
 
 
   [package]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/index.html

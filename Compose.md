@@ -94,40 +94,6 @@ by passing any other value for `colorCompat`.
 
 <br />
 
-## ShadowLayerPool
-
-The `compose` package's counterpart to `view`'s shared layers mechanism for
-reducing overhead is [`ShadowLayerPool`][ShadowLayerPool], which is just a
-`CompositionLocalProvider` that supplies a pool for (graphical) compositing
-layers to child Composables. It's meant for use with containers that create and
-destroy children frequently or rapidly, like `LazyColumn`, but it works like a
-regular Provider, and has no restrictions or requirements for descendants.
-
-```kotlin
-ShadowLayerPool(size = 20) {
-    LazyColumn(…) {
-        …
-    }
-}
-```
-
-Note that `size` is the size of the pool, its maximum count, not necessarily the
-number of layers it holds at any given time. I don't really have any guidelines
-for determining its value, but rapid scrolling seems to pool up to around twice
-as many layers as items that are visible at a time, at least.
-
-The library's layers were originally added in order to effect color compat, but
-it turns out that they're also useful for avoiding a certain draw defect on API
-levels 24..28. The Compose version turns on these layers automatically in those
-cases, so this feature might be useful also for plain black clipped shadows on
-those levels.
-
-Rather than mess with another annotation, `ShadowLayerPool` is marked
-`@ExperimentalColorCompat`, but it's kinda double secret experimental at the
-moment, and may be revamped or removed at some point.
-
-<br />
-
 ## Examples
 
 The Compose page of the demo app has examples of `clippedShadow`'s basic usage,
@@ -150,16 +116,6 @@ variations, so they can be compared side by side.
 - [`CompatStressTestTopic.kt`][CompatStressTestTopic] ,
   [`fragment_compat_stress_test.xml`][fragment_compat_stress_test]
 
-The last page for color compat demonstrates the Compose `ShadowLayerPool` with a
-couple of setups like the one in the stress test.
-
-- [`CompatComposeTopic.kt`][CompatComposeTopic] ,
-  [`compose_view.xml`][compose_view]
-
-Those last two pages are performance-oriented, so you might want to utilize some
-of the pertinent developer tools when running them; e.g., the [Profile GPU/HWUI
-rendering][Profile] tool on the device.
-
 
   [package]: https://zed-alpha.github.io/shadow-gadgets/compose/com.zedalpha.shadowgadgets.compose/index.html
   
@@ -171,8 +127,6 @@ rendering][Profile] tool on the device.
 
   [ShadowColorsBlenderWiki]: Color-compat#blending-colors
 
-  [ShadowLayerPool]: TODO
-
   [ComposeTopic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/ComposeTopic.kt
 
   [compose_view]: ../blob/main/demo/src/main/res/layout/compose_view.xml
@@ -182,7 +136,3 @@ rendering][Profile] tool on the device.
   [CompatStressTestTopic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/compat/CompatStressTestTopic.kt
 
   [fragment_compat_stress_test]: ../blob/main/demo/src/main/res/layout/fragment_compat_stress_test.xml
-
-  [CompatComposeTopic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/compat/CompatComposeTopic.kt
-
-  [Profile]: https://developer.android.com/topic/performance/rendering/inspect-gpu-rendering#enable_rendering_profiler
