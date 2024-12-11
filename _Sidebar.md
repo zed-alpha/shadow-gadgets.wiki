@@ -36,7 +36,6 @@
 - [**Intro**](Compose)
 - [**Modifier.clippedShadow**](Compose#modifierclippedshadow)
 - [**Modifier.shadowCompat**](Compose#modifiershadowcompat)
-- [**ShadowLayerPool**](Compose#shadowlayerpool)
 - [**Examples**](Compose#examples)
 
 <br />
