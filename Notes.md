@@ -40,22 +40,20 @@ following Stack Overflow posts. If those basic examples are sufficient for your
 design, you probably don't want the overhead here.
 
 - The View version is covered in [this answer][SOViewAnswer]. The two techniques
-  shown there are actually the library's core functionalities for both
-  frameworks.
+  shown there are the library's primary and fallback functionalities for this
+  framework.
 
   As is, the given setup works only with static shadows. If you need to handle
   buttons presses or animations or the like, you'll have to hook up a
   `ViewTreeObserver.OnPreDrawListener` to manually invalidate when a target is
   modified.
 
-- The Compose solution is in [this answer][SOComposeAnswer], and it is quite
-  different from the library's implementation, since that is based on the
-  techniques mentioned above.
+- The Compose solution is in [this answer][SOComposeAnswer], and it also is
+  quite similar to the library's implementation for Composables, lacking only
+  the color compat functionality.
 
-  Due to the way state is handled as function parameters here, button presses
-  and animations and such are kinda handled automatically. However, as noted in
-  that post, `material3` made elevation calculations a little more difficult, so
-  button presses will take some extra work there.
+  As a `Modifier` and extension, it is a drop-in replacement for `shadow()`,
+  and button presses and animations and such are handled automatically here.
 
 ### Usage on root UI elements
 
