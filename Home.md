@@ -34,7 +34,7 @@ The code docs are available separately [through github.io ↗][Docs].
 
 <br />
 
-### Layout inflation helpers (quasi-deprecated)
+### Layout inflation helpers (deprecated)
 
 This functionality is an original feature of the library that I don't really
 advertise anymore, since I don't imagine that others would have much use for it.
@@ -47,9 +47,9 @@ apply library attributes on XML tags without having to use one of the library's
 be found on [this separate wiki page](Layout-inflation-helpers).
 
 I've been updating them occasionally to keep them working in some fashion or
-another, but they'll likely be removed eventually. If you are using them and
-would prefer that they remain in the library, just [file an issue][NewIssue] and
-I'll keep 'em around.
+another, but they will likely be removed in the next release. If you're still
+using them and would prefer that they remain in the library, [file an
+issue][NewIssue] to that effect and I'll keep 'em around.
 
 
   [Limitations]: ../blob/main/README.md#limitations-and-recourses
