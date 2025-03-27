@@ -2,6 +2,11 @@
 
 <br />
 
+> [!NOTE]  
+> This functionality is deprecated in the public API as of release 2.3.2. It is
+> now handled internally on the affected Android versions, and the relevant
+> properties have no effect at runtime.
+
 Unfortunately, there are minor differences with some of the lower-level graphics
 stuff only on API levels 24 through 28 (Nougat, Oreo, and Pie). In certain
 situations, if a target's parent has a transformation applied to it, the
@@ -36,8 +41,7 @@ var View.forceShadowLayer: Boolean
 
 Note that this is a passive flag. That is, changing its value while a shadow is
 active will not trigger an update to that shadow instance. This value should be
-set at the very start. For example, I've amended the [Intro page
-setup][IntroTopic] to enable that flag for those problematic versions.
+set at the very start.
 
 Since I'm uncertain of the root cause, I can't point out any specifics to avoid
 or ensure; all I can suggest is to test thoroughly if any clipped shadows are to
@@ -47,5 +51,3 @@ be used inside animated/transformed parents on those versions.
   [package]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/index.html
 
   [forceShadowLayer]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/force-shadow-layer.html
-
-  [IntroTopic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/IntroTopic.kt#L44

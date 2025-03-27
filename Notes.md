@@ -89,8 +89,8 @@ root of its hierarchy, there are restrictions for use on such elements.
   are sized to a target's root `Composable`. This could conceivably be updated
   to fix that, but I don't think it's worth the effort for this feature that is
   quickly becoming obsolete as projects update their `minSdk`s to 28 and beyond.
-  The `:view` module's color compat can be applied the `ComposeView` instead, if
-  needed.
+  The `:view` module's color compat can be applied to the `ComposeView` instead,
+  if needed.
 
 ### Native color issue on Pie
 
@@ -198,4 +198,4 @@ there doesn't seem to be any major issues with the implementation as is.
 
   [NewIssue]: https://github.com/zed-alpha/shadow-gadgets/issues/new
 
-  [RecyclerViewRef]: ../blob/main/view/src/main/kotlin/com/zedalpha/shadowgadgets/view/shadow/ShadowSwitch.kt#L127
+  [RecyclerViewRef]: ../blob/main/view/src/main/kotlin/com/zedalpha/shadowgadgets/view/shadow/ShadowSwitch.kt#L123

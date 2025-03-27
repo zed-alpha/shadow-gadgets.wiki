@@ -48,16 +48,23 @@ that's in use.
 The drawable's bounds do not affect the size or shape of the shadow draw. Those
 are set initially from the `Outline`, and then modified with the relevant
 functions and properties; i.e., `setPosition()`, `translationX`, `scaleY`, etc.
-The bounds do set the extent of the compositing layer however, if one is in use,
-and must be set so that the shadow lies completely within them.
+The bounds do determine the extent of the compositing layer, however, and so
+should set to fully enclose the shadow if a layer is in use.
 
-A compositing layer is necessary any time the `colorCompat` value is set to any
-color that's not black and not transparent. Also, due to platform variations, a
-layer is necessary for even default black shadows on API levels 24 through 28,
-so the bounds warning applies for all colors on those versions.
+A compositing layer is applied any time the `colorCompat` is enabled with any
+color that's not black or transparent. Also, due to platform variations, a layer
+is necessary for all clipped shadows on API levels 24 through 28. These layers
+are created and applied internally, so you only need to be aware of their
+side effects.
 
-For `colorCompat` to function, it is necessary to use the constructor that takes
-a `View`, and it must be one that is attached to the on-screen hierarchy;
+When a layer is active, the shadow will be clipped to the drawable's bounds.
+
+<br />
+
+## Color compat
+
+For `colorCompat` to work here, it is necessary to use the constructor that
+takes a `View`, and it must be one that is attached to the on-screen hierarchy;
 usually, just the one in which the drawable is used. If one is not provided, no
 tint will be applied, and the shadow will draw in the default black.
 
