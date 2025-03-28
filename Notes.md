@@ -50,10 +50,10 @@ design, you probably don't want the overhead here.
 
 - The Compose solution is in [this answer][SOComposeAnswer], and it also is
   quite similar to the library's implementation for Composables, lacking only
-  the color compat functionality.
+  color compat.
 
   As a `Modifier` and extension, it is a drop-in replacement for `shadow()`,
-  and button presses and animations and such are handled automatically here.
+  and button presses and animations and such are intrinsic here.
 
 ### Usage on root UI elements
 

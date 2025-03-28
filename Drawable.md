@@ -7,22 +7,10 @@ functions that allows the user to draw the library's shadows manually without
 having to mess with the `core` module directly. Like all of the library's tools,
 a hardware-accelerated `Canvas` is required for this to be able to draw.
 
-Like the other tools, the drawable supports the color compat feature, which is
-realized here with a simple `var colorCompat: Int` property. Its default value
-is black – specifically, `#FF000000` – and if any other value is set, the color
-compat mechanism takes over to tint the shadow manually, ignoring the
-`ambientColor` and `spotColor` values.
-
 The class's constructor includes a parameter to choose between clipped or
 unclipped versions, for the same reason that an unclipped `View` option is
 available: to allow shadows that require only color compat to skip the expensive
 clip operation.
-
-Like with `View`s, on API levels 30 and above, if a clipped shadow is not shaped
-as a circle, plain rectangle, or a regular rounded rectangle, the shape `Path`
-must be provided manually. That's done here through the drawable's
-[`setClipPathProvider()`][setClipPathProvider] function, which is analogous to
-setting a [`ViewPathProvider`][ViewPathProvider] on a target `View`.
 
 <br />
 
@@ -49,19 +37,35 @@ The drawable's bounds do not affect the size or shape of the shadow draw. Those
 are set initially from the `Outline`, and then modified with the relevant
 functions and properties; i.e., `setPosition()`, `translationX`, `scaleY`, etc.
 The bounds do determine the extent of the compositing layer, however, and so
-should set to fully enclose the shadow if a layer is in use.
+should be set to fully enclose the shadow if a layer is in use.
 
-A compositing layer is applied any time the `colorCompat` is enabled with any
-color that's not black or transparent. Also, due to platform variations, a layer
-is necessary for all clipped shadows on API levels 24 through 28. These layers
-are created and applied internally, so you only need to be aware of their
-side effects.
+A compositing layer is applied any time `colorCompat` is enabled with a color
+that's not black or transparent. Also, due to platform variations, a layer is
+necessary for all clipped shadows on API levels 24 through 28. These layers are
+created and applied internally, so you only need to be aware of their side
+effects.
 
 When a layer is active, the shadow will be clipped to the drawable's bounds.
 
 <br />
 
+## Clip path provider
+
+Like with `View`s, on API levels 30 and above, if a clipped shadow is not shaped
+as a circle, plain rectangle, or a regular rounded rectangle, the shape `Path`
+must be provided manually. That's done here through the drawable's
+[`setClipPathProvider()`][setClipPathProvider] function, which is analogous to
+setting a [`ViewPathProvider`][ViewPathProvider] on a target `View`.
+
+<br />
+
 ## Color compat
+
+Like the other tools, the drawable supports the color compat feature, which is
+realized here with a simple `var colorCompat: Int` property. Its default value
+is black – specifically, `#FF000000` – and if any other value is set, the color
+compat mechanism takes over to tint the shadow manually, ignoring the
+`ambientColor` and `spotColor` values.
 
 For `colorCompat` to work here, it is necessary to use the constructor that
 takes a `View`, and it must be one that is attached to the on-screen hierarchy;
