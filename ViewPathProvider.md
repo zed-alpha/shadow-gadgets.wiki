@@ -21,6 +21,8 @@ This is set on a target with another extension property,
 [`View.pathProvider`][pathProvider]. It's a good idea to set this _before_
 setting the `outlineProvider`, since the latter will cause the `Outline` to be
 invalidated, and it will end up trying to call the `pathProvider` immediately.
+However, if you're doing all of this setup before the target attaches to its
+`Window`, the order doesn't really matter.
 
 As an example, this custom `View` shapes its `Outline` like a puzzle piece based
 on its size, and then uses that shape `Path` in the library's interface to set
@@ -81,7 +83,7 @@ then a shadow simply won't be drawn.
 
 Also included in the library is the
 [`MaterialShapeDrawableViewPathProvider`][MaterialShapeDrawableViewPathProvider]
-object, a concrete implementation of this interface that will automatically
+class, a concrete implementation of this interface that will automatically
 handle figuring the `Path` on `View`s with a
 [`MaterialShapeDrawable`][MaterialShapeDrawable] background, which is how many
 modern library components get their overall shape and appearance.
@@ -110,20 +112,20 @@ straightforward example of using `ViewPathProvider`.
   [`fragment_irregular.xml`][fragment_irregular]
 
 
-  [package]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/index.html
+[package]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/index.html
 
-  [ViewPathProvider]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-view-path-provider/index.html
+[ViewPathProvider]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-view-path-provider/index.html
 
-  [ViewOutlineProvider]: https://developer.android.com/reference/android/view/ViewOutlineProvider
+[ViewOutlineProvider]: https://developer.android.com/reference/android/view/ViewOutlineProvider
 
-  [pathProvider]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/path-provider.html
+[pathProvider]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/path-provider.html
 
-  [MaterialShapeDrawableViewPathProvider]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-material-shape-drawable-view-path-provider/index.html
+[MaterialShapeDrawableViewPathProvider]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-material-shape-drawable-view-path-provider/index.html
 
-  [MaterialShapeDrawable]: https://developer.android.com/reference/com/google/android/material/shape/MaterialShapeDrawable
+[MaterialShapeDrawable]: https://developer.android.com/reference/com/google/android/material/shape/MaterialShapeDrawable
 
-  [PuzzlePiece]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/DrawableTopic.kt#L97
+[PuzzlePiece]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/DrawableTopic.kt#L99
 
-  [IrregularTopic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/IrregularTopic.kt
+[IrregularTopic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/IrregularTopic.kt
 
-  [fragment_irregular]: ../blob/main/demo/src/main/res/layout/fragment_irregular.xml
+[fragment_irregular]: ../blob/main/demo/src/main/res/layout/fragment_irregular.xml

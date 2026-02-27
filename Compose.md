@@ -92,6 +92,9 @@ automatically calculated as a blend of the supplied `ambientColor` and
 [Color compat wiki page][ShadowColorsBlenderWiki]. This behavior can be disabled
 by passing any other value for `colorCompat`.
 
+This modifier falls back to the inbuilt [`shadow`][shadow] whenever possible,
+e.g., if `colorCompat` is disabled, or if the resulting blend would be black.
+
 <br />
 
 ## Examples
@@ -117,22 +120,22 @@ variations, so they can be compared side by side.
   [`fragment_compat_stress_test.xml`][fragment_compat_stress_test]
 
 
-  [package]: https://zed-alpha.github.io/shadow-gadgets/compose/com.zedalpha.shadowgadgets.compose/index.html
-  
-  [shadow]: https://developer.android.com/reference/kotlin/androidx/compose/ui/Modifier#(androidx.compose.ui.Modifier).shadow(androidx.compose.ui.unit.Dp,androidx.compose.ui.graphics.Shape,kotlin.Boolean,androidx.compose.ui.graphics.Color,androidx.compose.ui.graphics.Color)
+[package]: https://zed-alpha.github.io/shadow-gadgets/compose/com.zedalpha.shadowgadgets.compose/index.html
 
-  [clippedShadow]: https://zed-alpha.github.io/shadow-gadgets/compose/com.zedalpha.shadowgadgets.compose/clipped-shadow.html
+[shadow]: https://developer.android.com/reference/kotlin/androidx/compose/ui/Modifier#(androidx.compose.ui.Modifier).shadow(androidx.compose.ui.unit.Dp,androidx.compose.ui.graphics.Shape,kotlin.Boolean,androidx.compose.ui.graphics.Color,androidx.compose.ui.graphics.Color)
 
-  [shadowCompat]: https://zed-alpha.github.io/shadow-gadgets/compose/com.zedalpha.shadowgadgets.compose/shadow-compat.html
+[clippedShadow]: https://zed-alpha.github.io/shadow-gadgets/compose/com.zedalpha.shadowgadgets.compose/clipped-shadow.html
 
-  [ShadowColorsBlenderWiki]: Color-compat#blending-colors
+[shadowCompat]: https://zed-alpha.github.io/shadow-gadgets/compose/com.zedalpha.shadowgadgets.compose/shadow-compat.html
 
-  [ComposeTopic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/ComposeTopic.kt
+[ShadowColorsBlenderWiki]: Color-compat#blending-colors
 
-  [compose_view]: ../blob/main/demo/src/main/res/layout/compose_view.xml
+[ComposeTopic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/ComposeTopic.kt
 
-  [ComposeIntroPanel]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/compat/ComposeIntroPanel.kt
+[compose_view]: ../blob/main/demo/src/main/res/layout/compose_view.xml
 
-  [CompatStressTestTopic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/compat/CompatStressTestTopic.kt
+[ComposeIntroPanel]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/compat/ComposeIntroPanel.kt
 
-  [fragment_compat_stress_test]: ../blob/main/demo/src/main/res/layout/fragment_compat_stress_test.xml
+[CompatStressTestTopic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/compat/CompatStressTestTopic.kt
+
+[fragment_compat_stress_test]: ../blob/main/demo/src/main/res/layout/fragment_compat_stress_test.xml

@@ -41,33 +41,20 @@ time.
 the original solution, but mainly because it's straightforward to understand and
 employ, and it has the fewest requirements and restrictions out of the box.
 
-Aside from the library's main clip function, shadows in this plane will be
-clipped by the hierarchy's overall draw routine in the same way that its target
-`View` is clipped. That is, if the target is clipped to its parent's bounds
-because the parent's parent (the grandparent) has `clipChildren` set to `true`,
-then the library's shadow will be clipped there as well. If the grandparent has
-that set to `false`, the shadow will show out of bounds along with the target.
-In other words, it looks correct.
-
 <br />
 
 ## Background plane
 
 The [`Background`][Background] plane draws behind the parent's content,
-immediately after its background drawable. All shadows in this plane are always
-clipped to the parent's bounds, even if the target itself is not, because they
-are projected onto the parent's background region, right before its child draw
-routine. A target that sticks out beyond its parent's bounds will be missing its
-shadow in the out-of-bounds region.
+immediately after its background drawable.
 
 To be able to draw these shadows here, the parent `ViewGroup` itself must have a
 non-null background. If it does not have one at the time that such a shadow is
 added, a special library `object` is set automatically. For efficiency, this is
 the only time it is checked, so you should not set the parent's background to
 specifically `null` any time it has `Background` shadows active. Any other
-non-null value is perfectly fine, but otherwise, the clipped shadows in this
-plane may end up drawing on the wrong background, possibly disappearing
-completely.
+non-null value is perfectly fine, but otherwise, the shadows in this plane may
+end up disappearing completely.
 
 It should be noted that this plane has a problem similar to `Foreground`'s
 issue. If a target with a `Background` shadow overlaps a sibling with a lower
@@ -117,18 +104,11 @@ being clipped by anything else. Specifically:
 
 If either of those is `true` when the shadow is created, its draw is disabled,
 since it would be mostly or completely invisible. There is a rather explicit
-debug warning log, though, if one of these shadows is used in such a setup.
+debug error log, though, if one of these shadows is used in such a setup.
 
 If you still need either or both of those specific clip effects –
 `clipToOutline` or `clipChildren` – you'll have to handle it manually; e.g., by
 extending the target `View` class and/or its parent `ViewGroup`.
-
-Due to variations in the underlying graphics stuff between Android versions,
-`Inline` shadows in non-library parents on API levels 24 through 28 (Nougat,
-Oreo, and Pie) are always clipped to the parent's bounds. This is because even
-plain black shadows on those versions require a compositing layer in order to
-properly draw here. The ramifications of this are covered in the [Performance
-and overhead][PerformanceOverhead] section for color compat.
 
 ### Library parents
 
@@ -143,11 +123,11 @@ place.
 
 By default, the Regular `ShadowsViewGroup`s will automatically take over any
 child `Inline` shadow draw; the Recycling groups do not. The
-`ignoreInlineChildShadows` property and corresponding XML attribute are
+`takeOverDrawForInlineChildShadows` property and corresponding XML attribute are
 available to change those defaults, but only before the group first attaches to
 the hierarchy, as explained in the ViewGroups [Behavior][ViewGroupsBehavior]
-section. If a `ShadowsViewGroup` has `ignoreInlineChildShadows` set to `true`,
-it acts like a non-library parent and requires the `clipChildren` and
+section. If a `ShadowsViewGroup` has `takeOverDrawForInlineChildShadows` set to
+`false`, it acts like a non-library parent and requires the `clipChildren` and
 `clipToOutline` settings explained above.
 
 <br />
@@ -160,24 +140,24 @@ an interactive setup.
 - [`PlaneTopic.kt`][PlaneTopic] , [`fragment_plane.xml`][fragment_plane]
 
 
-  [package]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/index.html
+[package]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/index.html
 
-  [ShadowPlane]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-shadow-plane/index.html
+[ShadowPlane]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-shadow-plane/index.html
 
-  [shadowPlaneProperty]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/shadow-plane.html
+[shadowPlaneProperty]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/shadow-plane.html
 
-  [Foreground]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-shadow-plane/-foreground/index.html
+[Foreground]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-shadow-plane/-foreground/index.html
 
-  [Background]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-shadow-plane/-background/index.html
+[Background]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-shadow-plane/-background/index.html
 
-  [Inline]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-shadow-plane/-inline/index.html
+[Inline]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-shadow-plane/-inline/index.html
 
-  [PerformanceOverhead]: Color-compat#performance-and-overhead
+[PerformanceOverhead]: Color-compat#performance-and-overhead
 
-  [ShadowsViewGroup]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view.viewgroup/-shadows-view-group/index.html
+[ShadowsViewGroup]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view.viewgroup/-shadows-view-group/index.html
 
-  [ViewGroupsBehavior]: ViewGroups#behavior
+[ViewGroupsBehavior]: ViewGroups#behavior
 
-  [PlaneTopic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/PlaneTopic.kt
+[PlaneTopic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/PlaneTopic.kt
 
-  [fragment_plane]: ../blob/main/demo/src/main/res/layout/fragment_plane.xml
+[fragment_plane]: ../blob/main/demo/src/main/res/layout/fragment_plane.xml

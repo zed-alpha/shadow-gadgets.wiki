@@ -1,0 +1,176 @@
+**Package:** [`com.zedalpha.shadowgadgets.view`][package]
+
+<br />
+
+These features are interwoven rather tightly into the core functionalities, so
+they're considered experimental for now, until we can be relatively certain that
+they won't blow up everyone's projects.
+
+<br />
+
+## ExperimentalShadowGadgets
+
+```kotlin
+@RequiresOptIn("Nonfinal API. May be altered, moved or removed without notice.")
+public annotation class ExperimentalShadowGadgets
+```
+
+A new annotation for the following and future features.
+
+<br />
+
+## ShadowGadgets
+
+```kotlin
+@ExperimentalShadowGadgets
+public object ShadowGadgets
+```
+
+A convenience object to hold one-off properties and such. It currently has just
+the two flags:
+
+### suppressLogs
+
+```kotlin
+@ExperimentalShadowGadgets
+public var suppressLogs: Boolean = false
+```
+
+This turns off debug logs for known error states. There are no release logs.
+
+### throwOnUnhandledErrors
+
+```kotlin
+@ExperimentalShadowGadgets
+public var throwOnUnhandledErrors: Boolean = false
+```
+
+The library is now pro-`Exception` in lieu of failing silently, but that's a
+hefty change to drop suddenly, so it will sit behind this flag for the time
+being. This should be set as early as possible, like in an `Application`
+subclass, as is shown in the demo app's [`DemoApplication`
+class][DemoApplication].
+
+When this is `true`, known error states will throw
+[`ShadowException`](#shadowexception)s if the target `View` has no
+[`doOnShadowModeChange`](#viewdoonshadowmodechange) handler set. If it does,
+it's assumed that you will handle `ShadowMode.Error`s there.
+
+<br />
+
+## ShadowException
+
+```kotlin
+@ExperimentalShadowGadgets
+public class ShadowException(message: String) : RuntimeException(message)
+```
+
+A general `Exception` class for known error states.
+
+<br />
+
+## ShadowMode
+
+```kotlin
+@ExperimentalShadowGadgets
+public enum class ShadowMode { Native, Library, Error }
+```
+
+An enum describing the possible shadow modes.
+
+- `Native`: The native, broken shadow is still in place.
+- `Library`: A library shadow is attached and working normally.
+- `Error`: The library encountered an issue and has disabled the shadow.
+
+### View.shadowMode
+
+```kotlin
+@ExperimentalShadowGadgets
+public val View.shadowMode: ShadowMode
+```
+
+An extension that returns the receiver's current `ShadowMode`.
+
+### View.doOnShadowModeChange
+
+```kotlin
+@ExperimentalShadowGadgets
+public fun View.doOnShadowModeChange(action: (View.(mode: ShadowMode) -> Unit)?)
+```
+
+A callback that's meant mainly for error handling.
+
+All known error states are generally fixable with simple design-time property
+adjustments except for potential failures on non-`ViewGroup` roots, e.g.,
+`ImageView`s added directly to `WindowManager`. There's no way to know all the
+specific environments in which they may fail, so this runtime callback is
+offered as an opportunity to apply your own fallback.
+
+It is recommended to handle this as you would `View` updates in a recycling
+`Adapter`: always account for all possible states, since multi-property updates
+could potentially involve invalid intermediate states. For example, _don't_ do
+this:
+
+```kotlin
+target.doOnShadowModeChange { mode ->
+    if (mode == ShadowMode.Disabled) {
+        foreground = FallbackShadowDrawable()
+    }
+}
+```
+
+Instead, do this:
+
+```kotlin
+target.doOnShadowModeChange { mode ->
+    foreground =
+        if (mode == ShadowMode.Disabled) {
+            FallbackShadowDrawable()
+        } else {
+            null
+        }
+}
+```
+
+An example of usage can be found in the demo app's [`RootTopic`][RootTopicMode].
+
+<br />
+
+## Shadow update
+
+These functions efficiently update multiple shadow properties at once, deferring
+potentially redundant internal operations until they complete.
+
+### View.updateShadow
+
+```kotlin
+@ExperimentalShadowGadgets
+public fun View.updateShadow(block: View.() -> Unit)
+```
+
+This is the base function which takes a `block` in which to modify library
+shadow properties. Certain internal library mechanisms are suspended until
+`block` completes in order to avoid useless or repetitive work.
+
+A usage example can be found in the demo app's
+[`CompatStressTestTopic`][CompatStressTestTopic].
+
+### View.resetShadow
+
+```kotlin
+@ExperimentalShadowGadgets
+public fun View.resetShadow()
+```
+
+A convenience that resets all of the properties of a target's library shadow,
+effectively disabling it and restoring the native (broken) one. Mainly meant for
+testing and debugging.
+
+
+[package]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/index.html
+
+[DemoApplication]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/DemoApplication.kt
+
+[RootTopicMode]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/RootTopic.kt#L102
+
+[CompatStressTestTopic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/compat/CompatStressTestTopic.kt#L74

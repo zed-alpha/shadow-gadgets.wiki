@@ -6,6 +6,7 @@
   - [Usage on root UI elements](#usage-on-root-ui-elements)
   - [Native color issue on Pie](#native-color-issue-on-pie)
   - [GitHub Issues](#github-issues)
+  - [Ugly gaps between shadows and targets](#ugly-gaps-between-shadows-and-targets)
 - **Views**
   - [Invalidation caveat](#invalidation-caveat)
   - [ViewOutlineProvider caveat](#viewoutlineprovider-caveat)
@@ -52,8 +53,7 @@ design, you probably don't want the overhead here.
   quite similar to the library's implementation for Composables, lacking only
   color compat.
 
-  As a `Modifier` and extension, it is a drop-in replacement for `shadow()`,
-  and button presses and animations and such are intrinsic here.
+  As a `Modifier` and extension, it is a drop-in replacement for `shadow()`.
 
 ### Usage on root UI elements
 
@@ -61,9 +61,9 @@ Much of the library's internal workings rely on or otherwise involve a target's
 parent or root ancestor. Since those don't really exist if the target is the
 root of its hierarchy, there are restrictions for use on such elements.
 
-- Both of the library's fixes can be used on `View`s at the root of their
-  respective hierarchies, but only with one specific configuration: using the
-  `Inline` plane with the root's `clipToOutline` set to `false`.
+- For Views, both of the library's fixes can be used on ones at the root of
+  their respective hierarchies, but only with a specific configuration: using
+  the `Inline` plane with the root's `clipToOutline` set to `false`.
 
   If you plan to use this with an `Activity` or `Dialog`, be aware that their
   `Window`s' styles usually set the decor (root) `View`'s
@@ -72,12 +72,16 @@ root of its hierarchy, there are restrictions for use on such elements.
   in code through the decor's `clipToOutline` or the `Window`'s
   `setClipToOutline()`.
 
-  Using color compat here requires that the root set `clipOutlineShadow = true`
-  as well, since color by itself requires the `Background` plane, but that
-  doesn't exist at the top of a hierarchy.
+  There is one particular setup that is problematic: non-`ViewGroup` roots,
+  e.g., `ImageView`s added directly to `WindowManager`. On API levels 21..27,
+  library shadows are not possible here if the fallback draw method is in use,
+  and on API level 28, they don't work here at all. A new state `enum` and
+  helper extension have been added to allow for user fallbacks: `ShadowMode` and
+  `View.doOnShadowModeChange`. Details can be found [on the Experimental wiki
+  page][ExperimentalWiki].
 
-- In Android, any root `Composable` onscreen is the one and only child of its
-  `ComposeView`, which it fills completely.
+- For Compose, any root `Composable` on Android is (effectively) the only child
+  of its `ComposeView`, which it fills completely.
 
   The clip fix by itself will work on a root `Composable` as long as the
   `ComposeView` is not being clipped to its outline or bounds. Specifically, the
@@ -106,7 +110,8 @@ by this.
 The demo app's Intro page has a setup that lets you fiddle with the shadow
 color, so that could be used as a quick test, if you're curious. It is set up to
 fall back to the new color compat mechanism for API levels <28, but 28 itself
-uses the native ambient and spot colors.
+uses the native ambient and spot colors, so the colors will fail on Pie if you
+observe the same behavior I do.
 
 ### GitHub Issues
 
@@ -116,6 +121,30 @@ and any other problems there, for any version of the library.
 Download numbers indicate that many projects are still using old versions. If
 that's due to unaddressed bugs or other issues in the newer releases, please let
 me know about them. I'd really appreciate the opportunity to improve things.
+
+### Ugly gaps between shadows and targets
+
+If you notice odd gaps or spaces between shadows and their targets, especially
+those with irregular shapes, particularly along their lower edges while at the
+bottom of the screen, it's likely _not_ due to this library, though this may
+have made the issue more noticeable.
+
+<p align="center">
+<img
+src="https://github.com/zed-alpha/shadow-gadgets/blob/main/images/shadow_gap.png"
+alt="Close-up of the bottom edge of a target showing the unwanted gap."
+width="35%" />
+</p>
+
+I'm not sure of the exact cause so I won't go into any details here, but I would
+point you to [this question on Stack Overflow][SOGapQuestion] that illustrates
+the issue, and has an answer of mine that gives a few workaround options. We're
+talking about Views there but the same outline adjustment can be applied in
+Compose as well using `GenericShape`.
+
+This is a problem with the native shadows so the library does nothing to address
+it. I thought I'd mention it in case someone ends up here while trying to debug
+the issue.
 
 <br />
 
@@ -176,7 +205,8 @@ reference][RecyclerViewRef] in the `ShadowSwitch` file.
 ### State of color compat
 
 The `ExperimentalColorCompat` annotation has been deprecated and removed from
-the Modifiers. Any relevant `@OptIn` annotations can be removed from user code.
+the Modifiers, and will eventually be removed from the library altogether. Any
+relevant `@OptIn` annotations can be removed from user code.
 
 This annotation was meant to be used only until I could implement the same layer
 handling and consolidation as in the View version, but it turns out that I'm not
@@ -186,16 +216,20 @@ point, but it's not likely since this feature is quickly becoming obsolete, and
 there doesn't seem to be any major issues with the implementation as is.
 
 
-  [ComposeComposite]: https://developer.android.com/reference/kotlin/androidx/compose/ui/graphics/Color#(androidx.compose.ui.graphics.Color).compositeOver(androidx.compose.ui.graphics.Color)
+[ComposeComposite]: https://developer.android.com/reference/kotlin/androidx/compose/ui/graphics/Color#(androidx.compose.ui.graphics.Color).compositeOver(androidx.compose.ui.graphics.Color)
 
-  [ViewsComposite]: https://github.com/androidx/androidx/blob/fcb9a89959e0bbbdd1ec63ac82e279feb8336daa/graphics/graphics-core/src/androidTest/java/androidx/graphics/surface/SurfaceControlCompatTest.kt#L1783
+[ViewsComposite]: https://github.com/androidx/androidx/blob/fcb9a89959e0bbbdd1ec63ac82e279feb8336daa/graphics/graphics-core/src/androidTest/java/androidx/graphics/surface/SurfaceControlCompatTest.kt#L1783
 
-  [SOViewAnswer]: https://stackoverflow.com/a/70076301
+[SOViewAnswer]: https://stackoverflow.com/a/70076301
 
-  [SOComposeAnswer]: https://stackoverflow.com/a/71868521
+[SOComposeAnswer]: https://stackoverflow.com/a/71868521
 
-  [Issues]: https://github.com/zed-alpha/shadow-gadgets/issues
+[SOGapQuestion]: https://stackoverflow.com/q/79836892
 
-  [NewIssue]: https://github.com/zed-alpha/shadow-gadgets/issues/new
+[ExperimentalWiki]: https://github.com/zed-alpha/shadow-gadgets/wiki/Experimental#ShadowMode
 
-  [RecyclerViewRef]: ../blob/main/view/src/main/kotlin/com/zedalpha/shadowgadgets/view/shadow/ShadowSwitch.kt#L123
+[Issues]: https://github.com/zed-alpha/shadow-gadgets/issues
+
+[NewIssue]: https://github.com/zed-alpha/shadow-gadgets/issues/new
+
+[RecyclerViewRef]: ../blob/main/view/src/main/kotlin/com/zedalpha/shadowgadgets/view/proxy/ShadowSwitch.kt#L77

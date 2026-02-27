@@ -18,11 +18,11 @@ interface:
 
 ```kotlin
 sealed interface ShadowsViewGroup {
-    var clipAllChildShadows: Boolean
     var childShadowsPlane: ShadowPlane
+    var clipAllChildShadows: Boolean
     var childOutlineShadowsColorCompat: Int
     var forceChildOutlineShadowsColorCompat: Boolean
-    var ignoreInlineChildShadows: Boolean
+    var takeOverDrawForInlineChildShadows: Boolean
 }
 ```
 
@@ -30,12 +30,9 @@ Each property has a corresponding XML attribute with the exact same name and
 possible values. The first four are conveniences for setting a single value on
 all of the group's children.
 
-The last property is a flag to disable the group's takeover of `Inline` shadow
-draws, as it causes the native child draw routine to be altered a bit, and is
-best avoided in certain situations. (If you have to deal with
-`ignoreInlineChildShadows`, I apologize. Between the counterintuitive design and
-"backwards" values, it's extremely confusing. It might be replaced at some
-point.)
+The last property is a flag to enable the group's takeover of `Inline` shadow
+draws, allowing you to avoid the normally-required clip settings described in
+[the relevant wiki section][InlineClips].
 
 <br />
 
@@ -83,15 +80,15 @@ on the group in XML, or with the corresponding property in code. If the children
 need library properties set individually, that can be done in the `Adapter`.
 
 Recycling groups do _not_ take over `Inline` shadow draws for their children by
-default; i.e., `ignoreInlineChildShadows = true`. A group taking over draws
-involves modifying the normal child routine a bit, and it's best avoided in
-groups that need to redraw rapidly while scrolling. These groups' most common
+default; i.e., `takeOverDrawForInlineChildShadows = false`. A group taking over
+draws involves modifying the normal child routine a bit, and it's best avoided
+in groups that need to redraw rapidly while scrolling. These groups' most common
 uses usually don't involve setups that would require using that plane anyway.
 
 If a Recycling group does need to handle those `Inline` draws – e.g., in a
 `ShadowsStackView` full of overlapping `CardView`s – it can be enabled by
-setting `app:ignoreInlineChildShadows="false"` on the group in XML, or with the
-corresponding property in code.
+setting `app:takeOverDrawForInlineChildShadows="true"` on the group in XML, or
+with the corresponding property in code.
 
 <br />
 
@@ -99,9 +96,8 @@ corresponding property in code.
 
 The Regular groups have all of the same library properties as the Recycling
 ones. However, they _do_ take over `Inline` child shadow draws by default –
-i.e., `ignoreInlineChildShadows = false` – so that the `clipChildren` and
-`clipToOutline` settings discussed on [the `ShadowPlane` page][InlineClips] are
-not required out of the box.
+i.e., `takeOverDrawForInlineChildShadows = true` – so that these groups work as
+expected out of the box.
 
 The main advantage of the Regulars is their handling of certain library
 attributes on children in XML, allowing the custom shadow properties to be
@@ -121,7 +117,7 @@ For example:
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     …
-    app:ignoreInlineChildShadows="true">
+    app:takeOverDrawForInlineChildShadows="false">
 
     <Button
         android:id="@+id/translucent_button"
@@ -136,7 +132,7 @@ For example:
 
 For the purposes of consistent behavior across all of the different `ViewGroup`
 types, these individual attributes will work properly only on children that have
-`android:id`s which are unique within the group. They are ignored on children
+`android:id`s that are unique among their siblings. They are ignored on children
 without IDs.
 
 The following classes comprise the full list of Regular `ShadowsViewGroup`s:
@@ -233,22 +229,22 @@ The demo app's Apply page has an example of both Recycling and Regular groups.
 - [`ApplyTopic.kt`][ApplyTopic] , [`fragment_apply.xml`][fragment_apply]
 
 
-  [package]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view.viewgroup/index.html
+[package]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view.viewgroup/index.html
 
-  [Inline]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-shadow-plane/-inline/index.html
+[Inline]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-shadow-plane/-inline/index.html
 
-  [ShadowsViewGroup]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view.viewgroup/-shadows-view-group/index.html
+[ShadowsViewGroup]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view.viewgroup/-shadows-view-group/index.html
 
-  [InlineClips]: ShadowPlane#non-library-parents
+[InlineClips]: ShadowPlane#non-library-parents
 
-  [RecyclerDetector]: https://cs.android.com/androidx/platform/frameworks/support/+/androidx-main:recyclerview/recyclerview-lint/src/main/java/androidx/recyclerview/lint/InvalidSetHasFixedSizeDetector.kt
+[RecyclerDetector]: https://cs.android.com/androidx/platform/frameworks/support/+/androidx-main:recyclerview/recyclerview-lint/src/main/java/androidx/recyclerview/lint/InvalidSetHasFixedSizeDetector.kt
 
-  [AnimatorDetector]: https://cs.android.com/android-studio/platform/tools/base/+/mirror-goog-studio-main:lint/libs/lint-checks/src/main/java/com/android/tools/lint/checks/ObjectAnimatorDetector.kt
+[AnimatorDetector]: https://cs.android.com/android-studio/platform/tools/base/+/mirror-goog-studio-main:lint/libs/lint-checks/src/main/java/com/android/tools/lint/checks/ObjectAnimatorDetector.kt
 
-  [WrongIdDetector]: https://cs.android.com/android-studio/platform/tools/base/+/mirror-goog-studio-main:lint/libs/lint-checks/src/main/java/com/android/tools/lint/checks/WrongIdDetector.java
+[WrongIdDetector]: https://cs.android.com/android-studio/platform/tools/base/+/mirror-goog-studio-main:lint/libs/lint-checks/src/main/java/com/android/tools/lint/checks/WrongIdDetector.java
 
-  [LintXml]: https://googlesamples.github.io/android-custom-lint-rules/usage/lintxml.md.html
+[LintXml]: https://googlesamples.github.io/android-custom-lint-rules/usage/lintxml.md.html
 
-  [ApplyTopic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/ApplyTopic.kt
+[ApplyTopic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/ApplyTopic.kt
 
-  [fragment_apply]: ../blob/main/demo/src/main/res/layout/fragment_apply.xml
+[fragment_apply]: ../blob/main/demo/src/main/res/layout/fragment_apply.xml

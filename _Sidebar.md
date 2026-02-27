@@ -18,7 +18,6 @@
   - [**Examples**](ShadowPlane#examples)
 - [**ViewPathProvider**](ViewPathProvider)
   - [**Examples**](ViewPathProvider#examples)
-- [**View.forceShadowLayer**](View.forceShadowLayer)
 - [**ViewGroups**](ViewGroups)
   - [**Behavior**](ViewGroups#behavior)
   - [**Recycling ViewGroups**](ViewGroups#recycling-viewgroups)
@@ -26,10 +25,22 @@
   - [**Lint integration**](ViewGroups#lint-integration)
   - [**Examples**](ViewGroups#examples)
 - [**Drawable**](Drawable)
-  - [**Invalidation**](Drawable#invalidation)
   - [**Bounds**](Drawable#bounds)
+  - [**Invalidation**](Drawable#invalidation)
   - [**Disposal**](Drawable#disposal)
   - [**Examples**](Drawable#examples)
+- [**Experimental**](Experimental)
+  - [**ExperimentalShadowGadgets**](Experimental#experimentalshadowgadgets)
+  - [**ShadowGadgets**](Experimental#shadowgadgets)
+    - [**suppressLogs**](Experimental#suppresslogs)
+    - [**throwOnUnhandledErrors**](Experimental#throwonunhandlederrors)
+  - [**ShadowException**](Experimental#shadowexception)
+  - [**ShadowMode**](Experimental#shadowmode)
+    - [**View.shadowMode**](Experimental#viewshadowmode)
+    - [**View.doOnShadowModeChange**](Experimental#viewdoonshadowmodechange)
+  - [**Shadow update**](Experimental#shadow-update)
+    - [**View.updateShadow**](Experimental#viewupdateshadow)
+    - [**View.resetShadow**](Experimental#viewresetshadow)
 
 ### Compose
 
@@ -40,4 +51,5 @@
 
 <br />
 
-  [Docs]: https://zed-alpha.github.io/shadow-gadgets
+
+[Docs]: https://zed-alpha.github.io/shadow-gadgets

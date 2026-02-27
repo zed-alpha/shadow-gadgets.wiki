@@ -15,7 +15,6 @@ pages as follows:
 | ------------------------------ | ---------------------------------------------- |
 | Overlapping sibling Views      | [ShadowPlane](ShadowPlane)                     |
 | Irregular shapes on Android R+ | [ViewPathProvider](ViewPathProvider)           |
-| Parent matrix on Android N-P   | [View.forceShadowLayer](View.forceShadowLayer) |
 
 <br />
 
@@ -28,32 +27,7 @@ dealing with anything discussed there.
 
 The code docs are available separately [through github.io ↗][Docs].
 
-<br />
 
----
+[Limitations]: ../blob/main/README.md#limitations-and-recourses
 
-<br />
-
-### Layout inflation helpers (deprecated)
-
-This functionality is an original feature of the library that I don't really
-advertise anymore, since I don't imagine that others would have much use for it.
-It's kinda overkill for what it does, and it's likely only useful if you can't
-modify the code, for some odd reason.
-
-These helpers plug into the layout inflation pipeline in order to process and
-apply library attributes on XML tags without having to use one of the library's
-`ShadowsViewGroup`s as the target's parent. Their descriptions and examples can
-be found on [this separate wiki page](Layout-inflation-helpers).
-
-I've been updating them occasionally to keep them working in some fashion or
-another, but they will likely be removed in the next release. If you're still
-using them and would prefer that they remain in the library, [file an
-issue][NewIssue] to that effect and I'll keep 'em around.
-
-
-  [Limitations]: ../blob/main/README.md#limitations-and-recourses
-
-  [Docs]: https://zed-alpha.github.io/shadow-gadgets
-
-  [NewIssue]: https://github.com/zed-alpha/shadow-gadgets/issues/new
+[Docs]: https://zed-alpha.github.io/shadow-gadgets

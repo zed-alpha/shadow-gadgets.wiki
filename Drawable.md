@@ -14,6 +14,17 @@ clip operation.
 
 <br />
 
+## Bounds
+
+`ShadowDrawable`'s bounds function as they normally do, but the shadow is not
+clipped to them by default. The `clipToBounds: Boolean` property is available
+to change that behavior as needed.  Any time `colorCompat` is enabled, however,
+the drawable employs a compositing layer sized to the bounds, and the shadow is
+necessarily clipped to that layer since composition happens in an offscreen
+buffer.
+
+<br />
+
 ## Invalidation
 
 The user is responsible for invalidating the drawable anytime a relevant
@@ -28,24 +39,6 @@ Depending on the current internal configuration, the drawable could simply not
 redraw at all until it's next invalidated, or it could possibly end up with a
 worse artifact than the clip is meant to fix, if the draw goes out of sync while
 that's in use.
-
-<br />
-
-## Bounds
-
-The drawable's bounds do not affect the size or shape of the shadow draw. Those
-are set initially from the `Outline`, and then modified with the relevant
-functions and properties; i.e., `setPosition()`, `translationX`, `scaleY`, etc.
-The bounds do determine the extent of the compositing layer, however, and so
-should be set to fully enclose the shadow if a layer is in use.
-
-A compositing layer is applied any time `colorCompat` is enabled with a color
-that's not black or transparent. Also, due to platform variations, a layer is
-necessary for all clipped shadows on API levels 24 through 28. These layers are
-created and applied internally, so you only need to be aware of their side
-effects.
-
-When a layer is active, the shadow will be clipped to the drawable's bounds.
 
 <br />
 
@@ -103,18 +96,18 @@ the color and rotation and such.
   [`fragment_compat_drawable.xml`][fragment_compat_drawable]
 
 
-  [package]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view.drawable/index.html
+[package]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view.drawable/index.html
 
-  [ShadowDrawable]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view.drawable/-shadow-drawable/index.html
+[ShadowDrawable]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view.drawable/-shadow-drawable/index.html
 
-  [setClipPathProvider]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view.drawable/-shadow-drawable/set-clip-path-provider.html
+[setClipPathProvider]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view.drawable/-shadow-drawable/set-clip-path-provider.html
 
-  [ViewPathProvider]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-view-path-provider/index.html
+[ViewPathProvider]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-view-path-provider/index.html
 
-  [DrawableTopic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/DrawableTopic.kt
+[DrawableTopic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/DrawableTopic.kt
 
-  [fragment_drawable]: ../blob/main/demo/src/main/res/layout/fragment_drawable.xml
+[fragment_drawable]: ../blob/main/demo/src/main/res/layout/fragment_drawable.xml
 
-  [CompatDrawableTopic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/compat/CompatDrawableTopic.kt
+[CompatDrawableTopic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/compat/CompatDrawableTopic.kt
 
-  [fragment_compat_drawable]: ../blob/main/demo/src/main/res/layout/fragment_compat_drawable.xml
+[fragment_compat_drawable]: ../blob/main/demo/src/main/res/layout/fragment_compat_drawable.xml

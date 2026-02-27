@@ -85,7 +85,7 @@ the original artifact. Consequently, unclipped color compat shadows are
 restricted to the `Background` plane, to ensure that they draw behind their
 targets. If such a shadow is added to either other plane, it will still disable
 the intrinsic one, but it will not draw itself, and there will be an explicit
-debug log.
+error log debug builds.
 
 `View`s that are the root of a hierarchy cannot use color compat without the
 clip feature enabled as well, since there is no `Background` plane available
@@ -152,34 +152,34 @@ compat shadows are compared to ones that are only clipped.
   [`fragment_compat_stress_test.xml`][fragment_compat_stress_test]
 
 
-  [package]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/index.html
+[package]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/index.html
 
-  [outlineShadowColorCompat]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/outline-shadow-color-compat.html
+[outlineShadowColorCompat]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/outline-shadow-color-compat.html
 
-  [forceOutlineShadowColorCompat]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/force-outline-shadow-color-compat.html
+[forceOutlineShadowColorCompat]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/force-outline-shadow-color-compat.html
 
-  [ShadowColorsBlender]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-shadow-colors-blender/index.html
+[ShadowColorsBlender]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-shadow-colors-blender/index.html
 
-  [CompatIntroTopic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/compat/CompatIntroTopic.kt
+[CompatIntroTopic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/compat/CompatIntroTopic.kt
 
-  [fragment_compat_intro]: ../blob/main/demo/src/main/res/layout/fragment_compat_intro.xml
-  
-  [ViewIntroPanel]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/compat/ViewIntroPanel.kt
+[fragment_compat_intro]: ../blob/main/demo/src/main/res/layout/fragment_compat_intro.xml
 
-  [view_panel]: ../blob/main/demo/src/main/res/layout/view_panel.xml
+[ViewIntroPanel]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/compat/ViewIntroPanel.kt
 
-  [ComposeIntroPanel]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/compat/ComposeIntroPanel.kt
+[view_panel]: ../blob/main/demo/src/main/res/layout/view_panel.xml
 
-  [compose_view]: ../blob/main/demo/src/main/res/layout/compose_view.xml
+[ComposeIntroPanel]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/compat/ComposeIntroPanel.kt
 
-  [Drawable]: Drawable
-  
-  [CompatDrawableTopic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/compat/CompatDrawableTopic.kt
+[compose_view]: ../blob/main/demo/src/main/res/layout/compose_view.xml
 
-  [fragment_compat_drawable]: ../blob/main/demo/src/main/res/layout/fragment_compat_drawable.xml
+[Drawable]: Drawable
 
-  [Profile]: https://developer.android.com/topic/performance/rendering/inspect-gpu-rendering#enable_rendering_profiler
+[CompatDrawableTopic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/compat/CompatDrawableTopic.kt
 
-  [CompatStressTestTopic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/compat/CompatStressTestTopic.kt
+[fragment_compat_drawable]: ../blob/main/demo/src/main/res/layout/fragment_compat_drawable.xml
 
-  [fragment_compat_stress_test]: ../blob/main/demo/src/main/res/layout/fragment_compat_stress_test.xml
+[Profile]: https://developer.android.com/topic/performance/rendering/inspect-gpu-rendering#enable_rendering_profiler
+
+[CompatStressTestTopic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/compat/CompatStressTestTopic.kt
+
+[fragment_compat_stress_test]: ../blob/main/demo/src/main/res/layout/fragment_compat_stress_test.xml
