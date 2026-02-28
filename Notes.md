@@ -133,7 +133,7 @@ have made the issue more noticeable.
 <img
 src="https://github.com/zed-alpha/shadow-gadgets/blob/main/images/shadow_gap.png"
 alt="Close-up of the bottom edge of a target showing the unwanted gap."
-width="35%" />
+width="40%" />
 </p>
 
 I'm not sure of the exact cause so I won't go into any details here, but I would
@@ -153,7 +153,7 @@ the issue.
 ### Invalidation caveat
 
 The library's particular technique causes a target's parent `ViewGroup` to be
-invalidated more that it normally would. For static shadows, it's just an extra
+invalidated more than it normally would. For static shadows, it's just an extra
 time or two when switched on or updated. For animated shadows, though, the
 parent is invalidated on each step of the animation, no matter the type,
 effectively defeating some of the optimizations that hardware acceleration

@@ -177,7 +177,7 @@ duplicate any of the source code.
 I've not yet tested these against any different major lint versions, but all of
 the library's checks are designed to fail silently. If they do somehow cause any
 issues of their own, the following is a `lint` block that can be included in
-your module's `build.gradle.kts` to disable the whole shebang:
+a module's `build.gradle.kts` to disable the whole shebang:
 
 ```kotlin
 android {

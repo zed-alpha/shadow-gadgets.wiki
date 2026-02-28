@@ -23,9 +23,9 @@ purposes of consistency, comparison, testing, etc.
 var View.forceOutlineShadowColorCompat: Boolean
 ```
 
-If `forceOutlineShadowColorCompat` is set to `true` on a `View`, you should not
-modify its `outlineAmbientShadowColor` and `outlineSpotShadowColor` values
-afterward. For the tint to apply correctly, the native shadow needs to be pure
+While `forceOutlineShadowColorCompat` is set to `true` on a `View`, its
+`outlineAmbientShadowColor` and `outlineSpotShadowColor` should not be modified.
+In order for the tint to apply correctly, the native shadow needs to be pure
 black. There is no guaranteed behavior if those values are changed while color
 compat is in use.
 
@@ -71,7 +71,7 @@ The class has two functions:
   additional multiplying alphas.
 
 - `fun onConfigurationChanged()` – To be called from the corresponding method in
-  your UI component; i.e., the `Activity`, `Fragment`, etc. This is only
+  the UI component; i.e., the `Activity`, `Fragment`, etc. This is only
   necessary if you've set different alpha values for different themes, and
   you're handling configuration changes manually.
 
@@ -102,7 +102,7 @@ at all.
 It should be noted that any kind of layer compositing is always more expensive
 than a straight draw, and the mechanism used here is no different. A plain black
 clipped shadow brings no more overhead than adding, say, one more regular
-`CardView` to your layout. Tinting these shadows, however, requires additional
+`CardView` to the layout. Tinting these shadows, however, requires additional
 compositing layers, and therefore approximately doubles the cost per shadow.
 
 In an effort to bring that down somewhat, color layers are consolidated and
@@ -125,14 +125,13 @@ clipped shadows.
 
 ## Examples
 
-The demo app has three pages at the end for the color compat functionality,
-the first of which has setups showing native shadow colors alongside a color
-compat example, for both Views and Compose.
+The demo app has three pages at the end for the color compat functionality, the
+first of which has setups showing native shadow colors alongside a color compat
+example, for both Views and Compose.
 
 - [`CompatIntroTopic.kt`][CompatIntroTopic] ,
   [`fragment_compat_intro.xml`][fragment_compat_intro]
-  - [`ViewIntroPanel.kt`][ViewIntroPanel] ,
-    [`view_panel.xml`][view_panel]
+  - [`ViewIntroPanel.kt`][ViewIntroPanel] , [`view_panel.xml`][view_panel]
   - [`ComposeIntroPanel.kt`][ComposeIntroPanel] ,
     [`compose_view.xml`][compose_view]
 
@@ -143,7 +142,7 @@ functionality, which is exposed through a simple `@ColorInt` property.
   [`fragment_compat_drawable.xml`][fragment_compat_drawable]
 
 The last page is a stress test for color compat that has a couple of setups that
-are, I would imagine, about as worst-case as it should get in your average app.
+are, I would imagine, about as worst-case as it should get in the average app.
 The various relevant tools in Developer options – e.g., [Profile GPU/HWUI
 rendering][Profile] – can give you an idea of how much more expensive color
 compat shadows are compared to ones that are only clipped.

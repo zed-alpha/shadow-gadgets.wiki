@@ -48,13 +48,12 @@ public var throwOnUnhandledErrors: Boolean = false
 The library is now pro-`Exception` in lieu of failing silently, but that's a
 hefty change to drop suddenly, so it will sit behind this flag for the time
 being. This should be set as early as possible, like in an `Application`
-subclass, as is shown in the demo app's [`DemoApplication`
-class][DemoApplication].
+subclass, as is shown in the demo app's [`DemoApplication`][DemoApplication].
 
 When this is `true`, known error states will throw
 [`ShadowException`](#shadowexception)s if the target `View` has no
 [`doOnShadowModeChange`](#viewdoonshadowmodechange) handler set. If it does,
-it's assumed that you will handle `ShadowMode.Error`s there.
+it's assumed that `ShadowMode.Error`s will be handled there.
 
 <br />
 
@@ -101,15 +100,15 @@ public fun View.doOnShadowModeChange(action: (View.(mode: ShadowMode) -> Unit)?)
 A callback that's meant mainly for error handling.
 
 All known error states are generally fixable with simple design-time property
-adjustments except for potential failures on non-`ViewGroup` roots, e.g.,
+adjustments except for one: potential failures on non-`ViewGroup` roots, e.g.,
 `ImageView`s added directly to `WindowManager`. There's no way to know all the
 specific environments in which they may fail, so this runtime callback is
-offered as an opportunity to apply your own fallback.
+offered as an opportunity for the user to apply their own fallback.
 
-It is recommended to handle this as you would `View` updates in a recycling
-`Adapter`: always account for all possible states, since multi-property updates
-could potentially involve invalid intermediate states. For example, _don't_ do
-this:
+It is recommended to handle this in the same manner as `View` updates in
+recycling `Adapter`s: always account for all possible states, since
+multi-property updates could potentially involve invalid intermediate states.
+For example, do _not_ do this:
 
 ```kotlin
 target.doOnShadowModeChange { mode ->
@@ -132,7 +131,8 @@ target.doOnShadowModeChange { mode ->
 }
 ```
 
-An example of usage can be found in the demo app's [`RootTopic`][RootTopicMode].
+…which is precisely how the demo app handles this in its
+[`RootTopic`][RootTopicMode].
 
 <br />
 
@@ -152,8 +152,8 @@ This is the base function which takes a `block` in which to modify library
 shadow properties. Certain internal library mechanisms are suspended until
 `block` completes in order to avoid useless or repetitive work.
 
-A usage example can be found in the demo app's
-[`CompatStressTestTopic`][CompatStressTestTopic].
+A good example of usage can be found in that same [`RootTopic`][RootTopicUpdate]
+page.
 
 ### View.resetShadow
 
@@ -171,6 +171,6 @@ testing and debugging.
 
 [DemoApplication]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/DemoApplication.kt
 
-[RootTopicMode]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/RootTopic.kt#L102
+[RootTopicMode]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/RootTopic.kt#L92
 
-[CompatStressTestTopic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/compat/CompatStressTestTopic.kt#L74
+[RootTopicUpdate]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/RootTopic.kt#L83
