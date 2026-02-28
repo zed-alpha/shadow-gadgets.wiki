@@ -8,7 +8,7 @@ they won't blow up everyone's projects.
 
 <br />
 
-## ExperimentalShadowGadgets
+## `ExperimentalShadowGadgets`
 
 ```kotlin
 @RequiresOptIn("Nonfinal API. May be altered, moved or removed without notice.")
@@ -19,7 +19,7 @@ A new annotation for the following and future features.
 
 <br />
 
-## ShadowGadgets
+## `ShadowGadgets`
 
 ```kotlin
 @ExperimentalShadowGadgets
@@ -29,7 +29,7 @@ public object ShadowGadgets
 A convenience object to hold one-off properties and such. It currently has just
 the two flags:
 
-### suppressLogs
+### `suppressLogs`
 
 ```kotlin
 @ExperimentalShadowGadgets
@@ -38,7 +38,7 @@ public var suppressLogs: Boolean = false
 
 This turns off debug logs for known error states. There are no release logs.
 
-### throwOnUnhandledErrors
+### `throwOnUnhandledErrors`
 
 ```kotlin
 @ExperimentalShadowGadgets
@@ -57,7 +57,7 @@ it's assumed that `ShadowMode.Error`s will be handled there.
 
 <br />
 
-## ShadowException
+## `ShadowException`
 
 ```kotlin
 @ExperimentalShadowGadgets
@@ -68,7 +68,7 @@ A general `Exception` class for known error states.
 
 <br />
 
-## ShadowMode
+## `ShadowMode`
 
 ```kotlin
 @ExperimentalShadowGadgets
@@ -81,7 +81,7 @@ An enum describing the possible shadow modes.
 - `Library`: A library shadow is attached and working normally.
 - `Error`: The library encountered an issue and has disabled the shadow.
 
-### View.shadowMode
+### `View.shadowMode`
 
 ```kotlin
 @ExperimentalShadowGadgets
@@ -90,7 +90,7 @@ public val View.shadowMode: ShadowMode
 
 An extension that returns the receiver's current `ShadowMode`.
 
-### View.doOnShadowModeChange
+### `View.doOnShadowModeChange`
 
 ```kotlin
 @ExperimentalShadowGadgets
@@ -108,7 +108,7 @@ offered as an opportunity for the user to apply their own fallback.
 It is recommended to handle this in the same manner as `View` updates in
 recycling `Adapter`s: always account for all possible states, since
 multi-property updates could potentially involve invalid intermediate states.
-For example, do _not_ do this:
+For example, _don't_ do this:
 
 ```kotlin
 target.doOnShadowModeChange { mode ->
@@ -131,8 +131,8 @@ target.doOnShadowModeChange { mode ->
 }
 ```
 
-…which is precisely how the demo app handles this in its
-[`RootTopic`][RootTopicMode].
+…which is precisely how the demo app handles this [in its
+`RootTopic` class][RootTopicMode].
 
 <br />
 
@@ -141,7 +141,7 @@ target.doOnShadowModeChange { mode ->
 These functions efficiently update multiple shadow properties at once, deferring
 potentially redundant internal operations until they complete.
 
-### View.updateShadow
+### `View.updateShadow`
 
 ```kotlin
 @ExperimentalShadowGadgets
@@ -152,10 +152,10 @@ This is the base function which takes a `block` in which to modify library
 shadow properties. Certain internal library mechanisms are suspended until
 `block` completes in order to avoid useless or repetitive work.
 
-A good example of usage can be found in that same [`RootTopic`][RootTopicUpdate]
-page.
+A good example of usage can be found [in that same `RootTopic`
+class][RootTopicUpdate].
 
-### View.resetShadow
+### `View.resetShadow`
 
 ```kotlin
 @ExperimentalShadowGadgets
@@ -173,4 +173,4 @@ testing and debugging.
 
 [RootTopicMode]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/RootTopic.kt#L92
 
-[RootTopicUpdate]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/RootTopic.kt#L83
+[RootTopicUpdate]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/RootTopic.kt#L84

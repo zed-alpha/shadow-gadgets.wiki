@@ -1,12 +1,12 @@
 ## Contents
 
 - **General**
-  - [Avoid using clip fix unnecessarily](#avoid-using-clip-fix-unnecessarily)
-  - [Alternative solutions for clip fix](#alternative-solutions-for-clip-fix)
-  - [Usage on root UI elements](#usage-on-root-ui-elements)
-  - [Native color issue on Pie](#native-color-issue-on-pie)
-  - [GitHub Issues](#github-issues)
-  - [Ugly gaps between shadows and targets](#ugly-gaps-between-shadows-and-targets)
+  - [Ugly gaps between shadows and their Views](#ugly-gaps-between-shadows-and-their-views)
+  - [Avoid using the clip fix unnecessarily](#avoid-using-the-clip-fix-unnecessarily)
+  - [Alternative solutions for the clip fix](#alternative-solutions-for-the-clip-fix)
+  - [Use of features on root UI elements](#use-of-features-on-root-ui-elements)
+  - [Native color issue on Android Pie](#native-color-issue-on-android-pie)
+  - [Report bugs using GitHub Issues](#report-bugs-using-github-issues)
 - **Views**
   - [Invalidation caveat](#invalidation-caveat)
   - [ViewOutlineProvider caveat](#viewoutlineprovider-caveat)
@@ -18,7 +18,33 @@
 
 ## General
 
-### Avoid using clip fix unnecessarily
+### Ugly gaps between shadows and their Views
+
+If you notice odd gaps or spaces between shadows and their targets, especially
+those with irregular shapes, particularly along their lower edges while at the
+bottom of their `Window`, it's likely not due to this library, though this may
+have made the issue more noticeable.
+
+<p align="center">
+<img
+src="https://github.com/zed-alpha/shadow-gadgets/blob/main/images/shadow_gap.png"
+alt="Close-up of the bottom edge of a target showing the unwanted gap."
+width="40%" />
+</p>
+
+I'm not sure of the exact cause so I won't go into any details here, but I would
+point you to [this question on Stack Overflow][SOGapQuestion] that illustrates
+the issue, and has an answer of mine that gives a few workaround options. We're
+talking about Views there but the same outline adjustment can be applied in
+Compose as well using `GenericShape`.
+
+This is a problem with the native shadows so the library does nothing to address
+it. I mention it for those who might notice the issue while using the library
+and suspect that something here could be the cause. Also, certain examples in
+the demo app – e.g., the popups on the pages for the root topics – seem prone to
+suffering this defect, especially on larger screens.
+
+### Avoid using the clip fix unnecessarily
 
 The library's clip fix is not necessary if the target's background and the
 region behind it are each a single simple color. In that case, it is preferable
@@ -33,7 +59,7 @@ over the other, then set that as the target's background instead.
   extension][ViewsComposite] from the androidx test source shows how to do the
   math for `android.graphics.Color`.
 
-### Alternative solutions for clip fix
+### Alternative solutions for the clip fix
 
 If you only need the clip fix for relatively simple setups, you might prefer to
 put something together from the independent solutions demonstrated in the
@@ -55,7 +81,7 @@ design, you probably don't want the overhead here.
 
   As a `Modifier` and extension, it is a drop-in replacement for `shadow()`.
 
-### Usage on root UI elements
+### Use of features on root UI elements
 
 Much of the library's internal workings rely on or otherwise involve a target's
 parent or root ancestor. Since those don't really exist if the target is the
@@ -96,7 +122,7 @@ root of its hierarchy, there are restrictions for use on such elements.
   The `:view` module's color compat can be applied to the `ComposeView` instead,
   if needed.
 
-### Native color issue on Pie
+### Native color issue on Android Pie
 
 The native ambient and spot shadow colors are supported on Pie and above,
 technically. They absolutely do work for Q+, but I cannot get the native shadow
@@ -113,7 +139,7 @@ fall back to the new color compat mechanism for API levels <28, but 28 itself
 uses the native ambient and spot colors, so the colors will fail on Pie if you
 observe the same behavior I do.
 
-### GitHub Issues
+### Report bugs using GitHub Issues
 
 The [Issues feature][Issues] for this repository is active. Please report bugs
 and any other problems there, for any version of the library.
@@ -121,30 +147,6 @@ and any other problems there, for any version of the library.
 Download numbers indicate that many projects are still using old versions. If
 that's due to unaddressed bugs or other issues in the newer releases, please let
 me know about them. I'd really appreciate the opportunity to improve things.
-
-### Ugly gaps between shadows and targets
-
-If you notice odd gaps or spaces between shadows and their targets, especially
-those with irregular shapes, particularly along their lower edges while at the
-bottom of the screen, it's likely _not_ due to this library, though this may
-have made the issue more noticeable.
-
-<p align="center">
-<img
-src="https://github.com/zed-alpha/shadow-gadgets/blob/main/images/shadow_gap.png"
-alt="Close-up of the bottom edge of a target showing the unwanted gap."
-width="40%" />
-</p>
-
-I'm not sure of the exact cause so I won't go into any details here, but I would
-point you to [this question on Stack Overflow][SOGapQuestion] that illustrates
-the issue, and has an answer of mine that gives a few workaround options. We're
-talking about Views there but the same outline adjustment can be applied in
-Compose as well using `GenericShape`.
-
-This is a problem with the native shadows so the library does nothing to address
-it. I thought I'd mention it in case someone ends up here while trying to debug
-the issue.
 
 <br />
 
@@ -204,16 +206,7 @@ reference][RecyclerViewRef] in the `ShadowSwitch` file.
 
 ### State of color compat
 
-The `ExperimentalColorCompat` annotation has been deprecated and removed from
-the Modifiers, and will eventually be removed from the library altogether. Any
-relevant `@OptIn` annotations can be removed from user code.
-
-This annotation was meant to be used only until I could implement the same layer
-handling and consolidation as in the View version, but it turns out that I'm not
-seeing any performance benefits from that approach, so I'm stopping work on that
-to focus on routine internal upgrades. I may attempt other improvements at some
-point, but it's not likely since this feature is quickly becoming obsolete, and
-there doesn't seem to be any major issues with the implementation as is.
+The `ExperimentalColorCompat` annotation has been removed from the library.
 
 
 [ComposeComposite]: https://developer.android.com/reference/kotlin/androidx/compose/ui/graphics/Color#(androidx.compose.ui.graphics.Color).compositeOver(androidx.compose.ui.graphics.Color)
