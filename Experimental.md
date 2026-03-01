@@ -10,6 +10,8 @@ they won't blow up everyone's projects.
 
 ## `ExperimentalShadowGadgets`
 
+<sup>([docs][ExperimentalShadowGadgets])</sup>
+
 ```kotlin
 @RequiresOptIn("Nonfinal API. May be altered, moved or removed without notice.")
 public annotation class ExperimentalShadowGadgets
@@ -21,6 +23,8 @@ A new annotation for the following and future features.
 
 ## `ShadowGadgets`
 
+<sup>([docs][ShadowGadgets])</sup>
+
 ```kotlin
 @ExperimentalShadowGadgets
 public object ShadowGadgets
@@ -31,6 +35,8 @@ the two flags:
 
 ### `suppressLogs`
 
+<sup>([docs][suppressLogs])</sup>
+
 ```kotlin
 @ExperimentalShadowGadgets
 public var suppressLogs: Boolean = false
@@ -39,6 +45,8 @@ public var suppressLogs: Boolean = false
 This turns off debug logs for known error states. There are no release logs.
 
 ### `throwOnUnhandledErrors`
+
+<sup>([docs][throwOnUnhandledErrors])</sup>
 
 ```kotlin
 @ExperimentalShadowGadgets
@@ -59,6 +67,8 @@ it's assumed that `ShadowMode.Error`s will be handled there.
 
 ## `ShadowException`
 
+<sup>([docs][ShadowException])</sup>
+
 ```kotlin
 @ExperimentalShadowGadgets
 public class ShadowException(message: String) : RuntimeException(message)
@@ -69,6 +79,8 @@ A general `Exception` class for known error states.
 <br />
 
 ## `ShadowMode`
+
+<sup>([docs][ShadowMode])</sup>
 
 ```kotlin
 @ExperimentalShadowGadgets
@@ -83,6 +95,8 @@ An enum describing the possible shadow modes.
 
 ### `View.shadowMode`
 
+<sup>([docs][View.shadowMode])</sup>
+
 ```kotlin
 @ExperimentalShadowGadgets
 public val View.shadowMode: ShadowMode
@@ -91,6 +105,8 @@ public val View.shadowMode: ShadowMode
 An extension that returns the receiver's current `ShadowMode`.
 
 ### `View.doOnShadowModeChange`
+
+<sup>([docs][View.doOnShadowModeChange])</sup>
 
 ```kotlin
 @ExperimentalShadowGadgets
@@ -143,6 +159,8 @@ potentially redundant internal operations until they complete.
 
 ### `View.updateShadow`
 
+<sup>([docs][View.updateShadow])</sup>
+
 ```kotlin
 @ExperimentalShadowGadgets
 public fun View.updateShadow(block: View.() -> Unit)
@@ -157,6 +175,8 @@ class][RootTopicUpdate].
 
 ### `View.resetShadow`
 
+<sup>([docs][View.resetShadow])</sup>
+
 ```kotlin
 @ExperimentalShadowGadgets
 public fun View.resetShadow()
@@ -168,6 +188,26 @@ testing and debugging.
 
 
 [package]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/index.html
+
+[ExperimentalShadowGadgets]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-experimental-shadow-gadgets/index.html
+
+[ShadowGadgets]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-shadow-gadgets/index.html
+
+[suppressLogs]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-shadow-gadgets/suppress-logs.html
+
+[throwOnUnhandledErrors]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-shadow-gadgets/throw-on-unhandled-errors.html
+
+[ShadowException]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-shadow-exception/index.html
+
+[ShadowMode]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-shadow-mode/index.html
+
+[View.shadowMode]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/shadow-mode.html
+
+[View.doOnShadowModeChange]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/do-on-shadow-mode-change.html
+
+[View.updateShadow]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/update-shadow.html
+
+[View.resetShadow]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/reset-shadow.html
 
 [DemoApplication]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/DemoApplication.kt
 
