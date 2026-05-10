@@ -30,9 +30,10 @@ Each property has a corresponding XML attribute with the exact same name and
 possible values. The first four are conveniences for setting a single value on
 all of the group's children.
 
-The last property is a flag to enable the group's takeover of `Inline` shadow
-draws, allowing you to avoid the normally-required clip settings described in
-[the relevant wiki section][InlineClips].
+The last property, `takeOverDrawForInlineChildShadows`, is a flag that enables
+the group's takeover of `Inline` shadow draws, allowing you to avoid the
+normally-required clip settings described in
+[the relevant wiki section](ShadowPlane#non-library-parents).
 
 <br />
 
@@ -176,8 +177,8 @@ duplicate any of the source code.
 
 I've not yet tested these against any different major lint versions, but all of
 the library's checks are designed to fail silently. If they do somehow cause any
-issues of their own, the following is a `lint` block that can be included in
-a module's `build.gradle.kts` to disable the whole shebang:
+issues of their own, the following is a `lint` block that can be included in a
+module's `build.gradle.kts` to disable the whole shebang:
 
 ```kotlin
 android {
@@ -226,7 +227,8 @@ need the suffix, which I hope is not terribly confusing.
 
 The demo app's Apply page has an example of both Recycling and Regular groups.
 
-- [`ApplyTopic.kt`][ApplyTopic] , [`fragment_apply.xml`][fragment_apply]
+- [`ViewGroupsTopic.kt`][ViewGroupsTopic] ,
+  [`fragment_view_groups.xml`][fragment_view_groups]
 
 
 [package]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view.viewgroup/index.html
@@ -234,8 +236,6 @@ The demo app's Apply page has an example of both Recycling and Regular groups.
 [Inline]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-shadow-plane/-inline/index.html
 
 [ShadowsViewGroup]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view.viewgroup/-shadows-view-group/index.html
-
-[InlineClips]: ShadowPlane#non-library-parents
 
 [RecyclerDetector]: https://cs.android.com/androidx/platform/frameworks/support/+/androidx-main:recyclerview/recyclerview-lint/src/main/java/androidx/recyclerview/lint/InvalidSetHasFixedSizeDetector.kt
 
@@ -245,6 +245,6 @@ The demo app's Apply page has an example of both Recycling and Regular groups.
 
 [LintXml]: https://googlesamples.github.io/android-custom-lint-rules/usage/lintxml.md.html
 
-[ApplyTopic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/ApplyTopic.kt
+[ViewGroupsTopic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/ViewGroupsTopic.kt
 
-[fragment_apply]: ../blob/main/demo/src/main/res/layout/fragment_apply.xml
+[fragment_view_groups]: ../blob/main/demo/src/main/res/layout/fragment_view_groups.xml

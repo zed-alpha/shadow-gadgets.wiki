@@ -129,17 +129,17 @@ The demo app has three pages at the end for the color compat functionality, the
 first of which has setups showing native shadow colors alongside a color compat
 example, for both Views and Compose.
 
-- [`CompatIntroTopic.kt`][CompatIntroTopic] ,
-  [`fragment_compat_intro.xml`][fragment_compat_intro]
-  - [`ViewIntroPanel.kt`][ViewIntroPanel] , [`view_panel.xml`][view_panel]
-  - [`ComposeIntroPanel.kt`][ComposeIntroPanel] ,
+- [`ColorCompatIntroTopic.kt`][ColorCompatIntroTopic] ,
+  [`fragment_color_compat_intro.xml`][fragment_color_compat_intro]
+  - [`ViewColorCompatIntroPanel.kt`][ViewColorCompatIntroPanel] , [`view_panel.xml`][view_panel]
+  - [`ComposeColorCompatIntroPanel.kt`][ComposeColorCompatIntroPanel] ,
     [`compose_view.xml`][compose_view]
 
 The second page demonstrates [`ShadowDrawable`][Drawable]'s color compat
 functionality, which is exposed through a simple `@ColorInt` property.
 
-- [`CompatDrawableTopic.kt`][CompatDrawableTopic] ,
-  [`fragment_compat_drawable.xml`][fragment_compat_drawable]
+- [`ColorCompatDrawableTopic.kt`][ColorCompatDrawableTopic] ,
+  [`fragment_color_compat_drawable.xml`][fragment_color_compat_drawable]
 
 The last page is a stress test for color compat that has a couple of setups that
 are, I would imagine, about as worst-case as it should get in the average app.
@@ -147,8 +147,8 @@ The various relevant tools in Developer options – e.g., [Profile GPU/HWUI
 rendering][Profile] – can give you an idea of how much more expensive color
 compat shadows are compared to ones that are only clipped.
 
-- [`CompatStressTestTopic.kt`][CompatStressTestTopic] ,
-  [`fragment_compat_stress_test.xml`][fragment_compat_stress_test]
+- [`ColorCompatStressTopic.kt`][ColorCompatStressTopic] ,
+  [`fragment_color_compat_stress.xml`][fragment_color_compat_stress]
 
 
 [package]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/index.html
@@ -159,26 +159,26 @@ compat shadows are compared to ones that are only clipped.
 
 [ShadowColorsBlender]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-shadow-colors-blender/index.html
 
-[CompatIntroTopic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/compat/CompatIntroTopic.kt
+[ColorCompatIntroTopic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/ColorCompatIntroTopic.kt
 
-[fragment_compat_intro]: ../blob/main/demo/src/main/res/layout/fragment_compat_intro.xml
+[fragment_color_compat_intro]: ../blob/main/demo/src/main/res/layout/fragment_color_compat_intro.xml
 
-[ViewIntroPanel]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/compat/ViewIntroPanel.kt
+[ViewColorCompatIntroPanel]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/ColorCompatIntroPanels.kt#L46
 
 [view_panel]: ../blob/main/demo/src/main/res/layout/view_panel.xml
 
-[ComposeIntroPanel]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/compat/ComposeIntroPanel.kt
+[ComposeColorCompatIntroPanel]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/ColorCompatIntroPanels.kt#L103
 
 [compose_view]: ../blob/main/demo/src/main/res/layout/compose_view.xml
 
 [Drawable]: Drawable
 
-[CompatDrawableTopic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/compat/CompatDrawableTopic.kt
+[ColorCompatDrawableTopic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/ColorCompatDrawableTopic.kt
 
-[fragment_compat_drawable]: ../blob/main/demo/src/main/res/layout/fragment_compat_drawable.xml
+[fragment_color_compat_drawable]: ../blob/main/demo/src/main/res/layout/fragment_color_compat_drawable.xml
 
 [Profile]: https://developer.android.com/topic/performance/rendering/inspect-gpu-rendering#enable_rendering_profiler
 
-[CompatStressTestTopic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/compat/CompatStressTestTopic.kt
+[ColorCompatStressTopic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/ColorCompatStressTopic.kt
 
-[fragment_compat_stress_test]: ../blob/main/demo/src/main/res/layout/fragment_compat_stress_test.xml
+[fragment_color_compat_stress]: ../blob/main/demo/src/main/res/layout/fragment_color_compat_stress.xml

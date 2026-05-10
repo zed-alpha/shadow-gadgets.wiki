@@ -85,15 +85,15 @@ is no guaranteed behavior.
 The demo app has a Drawable page that demonstrates the defect possible if the
 drawable is not invalidated properly after being modified.
 
-- [`DrawableTopic.kt`][DrawableTopic] ,
-  [`fragment_drawable.xml`][fragment_drawable]
+- [`ViewDrawableTopic.kt`][ViewDrawableTopic] ,
+  [`fragment_view_drawable.xml`][fragment_view_drawable]
 
 The second color compat page shows that mechanism in a custom `ShadowDrawable`
 that automatically centers its content, along with some controls to fiddle with
 the color and rotation and such.
 
-- [`CompatDrawableTopic.kt`][CompatDrawableTopic] ,
-  [`fragment_compat_drawable.xml`][fragment_compat_drawable]
+- [`ColorCompatDrawableTopic.kt`][ColorCompatDrawableTopic] ,
+  [`fragment_color_compat_drawable.xml`][fragment_color_compat_drawable]
 
 
 [package]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view.drawable/index.html
@@ -104,10 +104,10 @@ the color and rotation and such.
 
 [ViewPathProvider]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-view-path-provider/index.html
 
-[DrawableTopic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/DrawableTopic.kt
+[ViewDrawableTopic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/ViewDrawableTopic.kt
 
-[fragment_drawable]: ../blob/main/demo/src/main/res/layout/fragment_drawable.xml
+[fragment_view_drawable]: ../blob/main/demo/src/main/res/layout/fragment_drawable.xml
 
-[CompatDrawableTopic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/compat/CompatDrawableTopic.kt
+[ColorCompatDrawableTopic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/ColorCompatDrawableTopic.kt
 
-[fragment_compat_drawable]: ../blob/main/demo/src/main/res/layout/fragment_compat_drawable.xml
+[fragment_color_compat_drawable]: ../blob/main/demo/src/main/res/layout/fragment_color_compat_drawable.xml

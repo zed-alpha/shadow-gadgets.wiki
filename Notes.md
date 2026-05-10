@@ -1,7 +1,7 @@
 ## Contents
 
 - **General**
-  - [Ugly gaps between shadows and their Views](#ugly-gaps-between-shadows-and-their-views)
+  - [Gaps between native shadows and their elements](#gaps-between-native-shadows-and-their-elements)
   - [Avoid using the clip fix unnecessarily](#avoid-using-the-clip-fix-unnecessarily)
   - [Alternative solutions for the clip fix](#alternative-solutions-for-the-clip-fix)
   - [Use of features on root UI elements](#use-of-features-on-root-ui-elements)
@@ -18,12 +18,12 @@
 
 ## General
 
-### Ugly gaps between shadows and their Views
+### Gaps between native shadows and their elements
 
-If you notice odd gaps or spaces between shadows and their targets, especially
-those with irregular shapes, particularly along their lower edges while at the
-bottom of their `Window`, it's likely not due to this library, though this may
-have made the issue more noticeable.
+If you notice odd gaps or spaces between shadows and their own UI elements,
+especially those with irregular shapes, particularly along their lower edges
+while at the bottom of their `Window`, it's likely not due to this library,
+though this may have made the issue more noticeable.
 
 <p align="center">
 <img
@@ -41,8 +41,8 @@ Compose as well using `GenericShape`.
 This is a problem with the native shadows so the library does nothing to address
 it. I mention it for those who might notice the issue while using the library
 and suspect that something here could be the cause. Also, certain examples in
-the demo app – e.g., the popups on the pages for the root topics – seem prone to
-suffering this defect, especially on larger screens.
+the demo app – e.g., the popups on the Root topic pages – seem prone to this
+defect, especially on larger screens.
 
 ### Avoid using the clip fix unnecessarily
 
@@ -109,18 +109,20 @@ root of its hierarchy, there are restrictions for use on such elements.
 - For Compose, any root `Composable` on Android is (effectively) the only child
   of its `ComposeView`, which it fills completely.
 
-  The clip fix by itself will work on a root `Composable` as long as the
-  `ComposeView` is not being clipped to its outline or bounds. Specifically, the
-  `ComposeView` itself must have `clipToOutline` set to `false` (the default),
-  and its parent `ViewGroup`, if there is one, must have `clipChildren` set to
-  `false` as well.
+  Basically, library shadows will not work here if a compositing layer is
+  required (an internal detail). This means that color compat doesn't work at
+  all on roots, and the clip feature doesn't work here either on API levels
+  24..28, due to a bug in the underlying system graphics that's fixed by using
+  a layer.
 
-  Using color compat here isn't currently possible, since the compositing layers
-  are sized to a target's root `Composable`. This could conceivably be updated
-  to fix that, but I don't think it's worth the effort for this feature that is
-  quickly becoming obsolete as projects update their `minSdk`s to 28 and beyond.
-  The `:view` module's color compat can be applied to the `ComposeView` instead,
-  if needed.
+  Unfortunately, attempting such use will possibly result in visual artifacts
+  that are as bad if not worse than the original shadow glitch. As there's no
+  practical way for a `Composable` to know if it's in such a configuration,
+  the user will have to be responsible for ensuring appropriate SDK checks and
+  fallbacks.
+
+  It might be preferable to just consider root shadows in Compose unavailable
+  until API level 29.
 
 ### Native color issue on Android Pie
 
@@ -225,4 +227,4 @@ The `ExperimentalColorCompat` annotation has been removed from the library.
 
 [NewIssue]: https://github.com/zed-alpha/shadow-gadgets/issues/new
 
-[RecyclerViewRef]: ../blob/main/view/src/main/kotlin/com/zedalpha/shadowgadgets/view/proxy/ShadowSwitch.kt#L77
+[RecyclerViewRef]: ../blob/main/view/src/main/kotlin/com/zedalpha/shadowgadgets/view/internal/ViewUtils.kt#L19

@@ -1,6 +1,6 @@
 <br />
 
-# [Home](Home) • [Notes](Notes) • [Docs ↗][Docs]
+# [Home](Home) • [Notes](Notes) • [Docs<sup>`↗`</sup>][Docs]
 
 ### Views
 
@@ -29,25 +29,37 @@
   - [**Invalidation**](Drawable#invalidation)
   - [**Disposal**](Drawable#disposal)
   - [**Examples**](Drawable#examples)
-- [**Experimental**](Experimental)
-  - [**ExperimentalShadowGadgets**](Experimental#experimentalshadowgadgets)
-  - [**ShadowGadgets**](Experimental#shadowgadgets)
-    - [**suppressLogs**](Experimental#suppresslogs)
-    - [**throwOnUnhandledErrors**](Experimental#throwonunhandlederrors)
-  - [**ShadowException**](Experimental#shadowexception)
-  - [**ShadowMode**](Experimental#shadowmode)
-    - [**View.shadowMode**](Experimental#viewshadowmode)
-    - [**View.doOnShadowModeChange**](Experimental#viewdoonshadowmodechange)
-  - [**Shadow update**](Experimental#shadow-update)
-    - [**View.updateShadow**](Experimental#viewupdateshadow)
-    - [**View.resetShadow**](Experimental#viewresetshadow)
+- [**ShadowGadgets**](ShadowGadgets)
+  - [**isPrimaryDrawMethodAvailable**](ShadowGadgets#isprimarydrawmethodavailable)
+  - [**isPrimaryDrawMethodEnabled**](ShadowGadgets#isprimarydrawmethodenabled)
+  - [**forceFallbackDrawMethod**](ShadowGadgets#forcefallbackdrawmethod)
+  - [**throwOnUnhandledErrors**](ShadowGadgets#throwonunhandlederrors)
+  - [**suppressLogs**](ShadowGadgets#suppresslogs)
+  - [**Examples**](ShadowGadgets#examples)
+- [**ShadowException**](ShadowException)
+  - [**Error states**](ShadowException#error-states)
+- [**ShadowMode**](ShadowMode)
+  - [**View.shadowMode**](ShadowMode#viewshadowmode)
+  - [**View.doOnShadowModeChange**](ShadowMode#viewdoonshadowmodechange)
+  - [**Examples**](ShadowMode#examples)
+- [**Shadow update**](Shadow-update)
+  - [**View.updateShadow**](Shadow-update#viewupdateshadow)
+  - [**View.resetShadow**](Shadow-update#viewresetshadow)
+  - [**Examples**](Shadow-update#examples)
 
 ### Compose
 
-- [**Intro**](Compose)
-- [**Modifier.clippedShadow**](Compose#modifierclippedshadow)
-- [**Modifier.shadowCompat**](Compose#modifiershadowcompat)
-- [**Examples**](Compose#examples)
+- [**Native shadows**](Native-shadows)
+  - [**Modifier.clippedShadow**](Native-shadows#modifierclippedshadow)
+    - [**Color compat**](Native-shadows#color-compat)
+    - [**Lambda**](Native-shadows#lambda)
+  - [**Modifier.shadowCompat**](Native-shadows#modifiershadowcompat)
+    - [**Lambda**](Native-shadows#lambda-1)
+  - [**Examples**](Native-shadows#examples)
+- [**Drop shadows**](Drop-shadows)
+  - [**Modifier.clippedDropShadow**](Drop-shadows#modifierclippeddropshadow)
+  - [**Lambda**](Drop-shadows#lambda)
+  - [**Examples**](Drop-shadows#examples)
 
 <br />
 

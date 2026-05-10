@@ -6,8 +6,8 @@ The library accomplishes its effects by disabling the target's inherent shadow
 and drawing a modified copy in the parent `ViewGroup`'s overlay by default. This
 particular method was chosen because it allows these effects to be applied
 externally to any `View` without having to modify it or its existing setup.
-Since the shadow is essentially pulled out of the normal draw routine, it's
-possible to end up with another kind of artifact.
+Since the shadow is essentially pulled out of the normal draw routine, though,
+it is possible to end up with another kind of artifact.
 
 <p align="center">
 <img
@@ -96,7 +96,7 @@ being clipped by anything else. Specifically:
 
 - The target `View` itself must have `clipToOutline` set to `false`, which is
   the default value for the `View` class, but certain subclasses enable it
-  internally; e.g., `CardView` and its variants.
+  internally, e.g., `CardView` and its variants.
 
 - The parent `ViewGroup` must have `clipChildren` set to `false`. The default
   value is `true`, so this has to be set manually on pretty much any
@@ -107,7 +107,7 @@ since it would be mostly or completely invisible. There is a rather explicit
 debug error log, though, if one of these shadows is used in such a setup.
 
 If you still need either or both of those specific clip effects –
-`clipToOutline` or `clipChildren` – you'll have to handle it manually; e.g., by
+`clipToOutline` or `clipChildren` – you'll have to handle it manually, e.g., by
 extending the target `View` class and/or its parent `ViewGroup`.
 
 ### Library parents
@@ -125,7 +125,7 @@ By default, the Regular `ShadowsViewGroup`s will automatically take over any
 child `Inline` shadow draw; the Recycling groups do not. The
 `takeOverDrawForInlineChildShadows` property and corresponding XML attribute are
 available to change those defaults, but only before the group first attaches to
-the hierarchy, as explained in the ViewGroups [Behavior][ViewGroupsBehavior]
+the hierarchy, as explained in the ViewGroups [Behavior](ViewGroups#behavior)
 section. If a `ShadowsViewGroup` has `takeOverDrawForInlineChildShadows` set to
 `false`, it acts like a non-library parent and requires the `clipChildren` and
 `clipToOutline` settings explained above.
@@ -137,7 +137,7 @@ section. If a `ShadowsViewGroup` has `takeOverDrawForInlineChildShadows` set to
 The demo app has a page that shows all three planes in use in both a static and
 an interactive setup.
 
-- [`PlaneTopic.kt`][PlaneTopic] , [`fragment_plane.xml`][fragment_plane]
+- [`ViewPlaneTopic.kt`][ViewPlaneTopic] , [`fragment_view_plane.xml`][fragment_view_plane]
 
 
 [package]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/index.html
@@ -152,12 +152,8 @@ an interactive setup.
 
 [Inline]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-shadow-plane/-inline/index.html
 
-[PerformanceOverhead]: Color-compat#performance-and-overhead
-
 [ShadowsViewGroup]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view.viewgroup/-shadows-view-group/index.html
 
-[ViewGroupsBehavior]: ViewGroups#behavior
+[ViewPlaneTopic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/ViewPlaneTopic.kt
 
-[PlaneTopic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/PlaneTopic.kt
-
-[fragment_plane]: ../blob/main/demo/src/main/res/layout/fragment_plane.xml
+[fragment_view_plane]: ../blob/main/demo/src/main/res/layout/fragment_view_plane.xml

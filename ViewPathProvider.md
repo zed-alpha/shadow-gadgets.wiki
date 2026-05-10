@@ -108,8 +108,8 @@ The class's `Companion` has two helper members:
 The demo app's Irregular page has a demonstration of its use, as well as a more
 straightforward example of using `ViewPathProvider`.
 
-- [`IrregularTopic.kt`][IrregularTopic] ,
-  [`fragment_irregular.xml`][fragment_irregular]
+- [`ViewIrregularTopic.kt`][ViewIrregularTopic] ,
+  [`fragment_view_irregular.xml`][fragment_view_irregular]
 
 
 [package]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/index.html
@@ -124,8 +124,8 @@ straightforward example of using `ViewPathProvider`.
 
 [MaterialShapeDrawable]: https://developer.android.com/reference/com/google/android/material/shape/MaterialShapeDrawable
 
-[PuzzlePiece]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/DrawableTopic.kt#L99
+[PuzzlePiece]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/internal/DemoShadowDrawable.kt#L47
 
-[IrregularTopic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/IrregularTopic.kt
+[ViewIrregularTopic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/ViewIrregularTopic.kt
 
-[fragment_irregular]: ../blob/main/demo/src/main/res/layout/fragment_irregular.xml
+[fragment_view_irregular]: ../blob/main/demo/src/main/res/layout/fragment_view_irregular.xml
