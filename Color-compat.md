@@ -36,15 +36,14 @@ require a sized compositing layer.
 
 ## Blending colors
 
-At the SDK level, it's only possible to tint the composited ambient and spot
-shadows as a whole rather than individually, hence the single color to replace
-the two native ones in later versions. As a convenience, the library includes a
-helper class – [`ShadowColorsBlender`][ShadowColorsBlender] that can be used to
-blend the ambient and spot colors for later versions into a single color for the
-compat functionality.
+At the SDK level, it isn't possible to separate the ambient and spot components,
+hence the one compat color to replace the two native ones. As a convenience, the
+library includes the helper class [`ShadowColorsBlender`][ShadowColorsBlender]
+that can be used to blend the ambient and spot colors into a single color for
+the compat functionality.
 
-Do note that this is completely optional; you can use whatever valid color you
-like with `outlineShadowColorCompat`.
+Note that this is completely optional; you can use whatever valid color you like
+with `outlineShadowColorCompat`.
 
 ```kotlin
 class ShadowColorsBlender(context: Context)
@@ -57,23 +56,15 @@ for the current `Window`, but that's only a concern if you've changed the value
 of `android:ambientShadowAlpha` or `android:spotShadowAlpha` for a given
 `Activity` or `Dialog`.
 
-The class has two functions:
+The class's main function is
+`blend(@ColorInt ambientColor: Int, @ColorInt spotColor: Int): Int`. It returns
+a `@ColorInt` calculated by blending the passed colors in proportion to their
+respective theme alphas. Unfortunately this has to be called and set on the
+target `View` manually, since the native colors and relevant properties and
+behaviors didn't exist at all on older versions.
 
-- `fun blend(@ColorInt ambientColor: Int, @ColorInt spotColor: Int): Int` –
-  Returns a `@ColorInt` calculated by blending the passed colors in proportion
-  to their respective theme alphas. Unfortunately, this has to be called and set
-  on the target `View` manually, since the native color properties and
-  attributes didn't exist at all on older versions.
-
-  Please note that the blending calculation gives decent results only if the
-  `ambientColor` and `spotColor` themselves are opaque. I haven't yet wrapped my
-  head around how to satisfactorily blend two "non-opaque" light sources with
-  additional multiplying alphas.
-
-- `fun onConfigurationChanged()` – To be called from the corresponding method in
-  the UI component; i.e., the `Activity`, `Fragment`, etc. This is only
-  necessary if you've set different alpha values for different themes, and
-  you're handling configuration changes manually.
+Note that the blending calculation gives proper results only if the
+`ambientColor` and `spotColor` are both opaque.
 
 <br />
 
@@ -91,9 +82,9 @@ error log debug builds.
 clip feature enabled as well, since there is no `Background` plane available
 there.
 
-Also, to clarify, `ViewPathProvider` is only relevant to the `clipOutlineShadow`
-functionality. If you need only color compat, you don't have to worry about that
-at all.
+Also, to clarify, `ViewPathProvider` is relevant to only the `clipOutlineShadow`
+functionality. If you don't need the clip, you don't have to worry about
+`ViewPathProvider` at all.
 
 <br />
 
@@ -115,7 +106,7 @@ each and every inlined color compat shadow requires its own separate layer.
 
 Admittedly, this feature was developed mainly just to see if it could be done,
 but it turned out to be as stable and robust as the core clip routine, so I
-think it's not unreasonable to offer it here and let the user decide if the
+think it's not unreasonable to offer it here and let the developer decide if the
 overhead is acceptable. Great pains were taken to ensure that this optional
 feature does not interfere with or degrade the core fix in any way, and there
 should be no discernible decline in the behavior or performance of the plain
@@ -123,7 +114,7 @@ clipped shadows.
 
 <br />
 
-## Examples
+## Demo links
 
 The demo app has three pages at the end for the color compat functionality, the
 first of which has setups showing native shadow colors alongside a color compat
@@ -131,7 +122,8 @@ example, for both Views and Compose.
 
 - [`ColorCompatIntroTopic.kt`][ColorCompatIntroTopic] ,
   [`fragment_color_compat_intro.xml`][fragment_color_compat_intro]
-  - [`ViewColorCompatIntroPanel.kt`][ViewColorCompatIntroPanel] , [`view_panel.xml`][view_panel]
+  - [`ViewColorCompatIntroPanel.kt`][ViewColorCompatIntroPanel] ,
+    [`view_panel.xml`][view_panel]
   - [`ComposeColorCompatIntroPanel.kt`][ComposeColorCompatIntroPanel] ,
     [`compose_view.xml`][compose_view]
 
@@ -150,35 +142,32 @@ compat shadows are compared to ones that are only clipped.
 - [`ColorCompatStressTopic.kt`][ColorCompatStressTopic] ,
   [`fragment_color_compat_stress.xml`][fragment_color_compat_stress]
 
-
-[package]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/index.html
-
-[outlineShadowColorCompat]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/outline-shadow-color-compat.html
-
-[forceOutlineShadowColorCompat]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/force-outline-shadow-color-compat.html
-
-[ShadowColorsBlender]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-shadow-colors-blender/index.html
-
-[ColorCompatIntroTopic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/ColorCompatIntroTopic.kt
-
-[fragment_color_compat_intro]: ../blob/main/demo/src/main/res/layout/fragment_color_compat_intro.xml
-
-[ViewColorCompatIntroPanel]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/ColorCompatIntroPanels.kt#L46
-
+[package]:
+  https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/index.html
+[outlineShadowColorCompat]:
+  https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/outline-shadow-color-compat.html
+[forceOutlineShadowColorCompat]:
+  https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/force-outline-shadow-color-compat.html
+[ShadowColorsBlender]:
+  https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-shadow-colors-blender/index.html
+[ColorCompatIntroTopic]:
+  ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/ColorCompatIntroTopic.kt
+[fragment_color_compat_intro]:
+  ../blob/main/demo/src/main/res/layout/fragment_color_compat_intro.xml
+[ViewColorCompatIntroPanel]:
+  ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/ColorCompatIntroPanels.kt#L46
 [view_panel]: ../blob/main/demo/src/main/res/layout/view_panel.xml
-
-[ComposeColorCompatIntroPanel]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/ColorCompatIntroPanels.kt#L103
-
+[ComposeColorCompatIntroPanel]:
+  ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/ColorCompatIntroPanels.kt#L103
 [compose_view]: ../blob/main/demo/src/main/res/layout/compose_view.xml
-
 [Drawable]: Drawable
-
-[ColorCompatDrawableTopic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/ColorCompatDrawableTopic.kt
-
-[fragment_color_compat_drawable]: ../blob/main/demo/src/main/res/layout/fragment_color_compat_drawable.xml
-
-[Profile]: https://developer.android.com/topic/performance/rendering/inspect-gpu-rendering#enable_rendering_profiler
-
-[ColorCompatStressTopic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/ColorCompatStressTopic.kt
-
-[fragment_color_compat_stress]: ../blob/main/demo/src/main/res/layout/fragment_color_compat_stress.xml
+[ColorCompatDrawableTopic]:
+  ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/ColorCompatDrawableTopic.kt
+[fragment_color_compat_drawable]:
+  ../blob/main/demo/src/main/res/layout/fragment_color_compat_drawable.xml
+[Profile]:
+  https://developer.android.com/topic/performance/rendering/inspect-gpu-rendering#enable_rendering_profiler
+[ColorCompatStressTopic]:
+  ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/ColorCompatStressTopic.kt
+[fragment_color_compat_stress]:
+  ../blob/main/demo/src/main/res/layout/fragment_color_compat_stress.xml

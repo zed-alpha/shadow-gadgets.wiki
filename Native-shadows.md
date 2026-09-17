@@ -22,9 +22,9 @@ fun Modifier.clippedShadow(
 )
 ```
 
-Please note that the `clip` parameter has nothing to do with the clipped shadow
-itself. That parameter means the same thing as it does for `shadow`: "When
-active, the content drawing clips to the shape."
+Note that the `clip` parameter has nothing to do with the clipped shadow itself.
+That parameter means the same thing as it does for `shadow`: "When active, the
+content drawing clips to the shape."
 
 If this is being used to replace the shadow on an existing `Composable`, it's
 important to ensure that the intrinsic shadow is disabled, if it has one, by
@@ -134,7 +134,7 @@ recomposition.
 
 <br />
 
-## Examples
+## Demo links
 
 The Compose page of the demo app has examples of `clippedShadow`'s basic usage,
 as well as demonstrations of how to replace the shadows on existing `material`
@@ -162,25 +162,24 @@ Examples of both lambda versions can be found on their topic page:
 - [`clippedShadow`][ComposeLambdaTopicClipped]
 - [`shadowCompat`][ComposeLambdaTopicColor]
 
-
-[package]: https://zed-alpha.github.io/shadow-gadgets/compose/com.zedalpha.shadowgadgets.compose/index.html
-
-[shadow]: https://developer.android.com/reference/kotlin/androidx/compose/ui/Modifier#(androidx.compose.ui.Modifier).shadow(androidx.compose.ui.unit.Dp,androidx.compose.ui.graphics.Shape,kotlin.Boolean,androidx.compose.ui.graphics.Color,androidx.compose.ui.graphics.Color)
-
-[clippedShadow]: https://zed-alpha.github.io/shadow-gadgets/compose/com.zedalpha.shadowgadgets.compose/clipped-shadow.html
-
-[shadowCompat]: https://zed-alpha.github.io/shadow-gadgets/compose/com.zedalpha.shadowgadgets.compose/shadow-compat.html
-
-[ComposeIntroTopic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/ComposeIntroTopic.kt
-
+[package]:
+  https://zed-alpha.github.io/shadow-gadgets/compose/com.zedalpha.shadowgadgets.compose/index.html
+[shadow]:
+  https://developer.android.com/reference/kotlin/androidx/compose/ui/Modifier#(androidx.compose.ui.Modifier).shadow(androidx.compose.ui.unit.Dp,androidx.compose.ui.graphics.Shape,kotlin.Boolean,androidx.compose.ui.graphics.Color,androidx.compose.ui.graphics.Color)
+[clippedShadow]:
+  https://zed-alpha.github.io/shadow-gadgets/compose/com.zedalpha.shadowgadgets.compose/clipped-shadow.html
+[shadowCompat]:
+  https://zed-alpha.github.io/shadow-gadgets/compose/com.zedalpha.shadowgadgets.compose/shadow-compat.html
+[ComposeIntroTopic]:
+  ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/ComposeIntroTopic.kt
 [compose_view]: ../blob/main/demo/src/main/res/layout/compose_view.xml
-
-[ComposeColorIntroPanel]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/ColorIntroPanel.kt#L103
-
-[ColorCompatStressTopic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/ColorCompatStressTopic.kt
-
-[fragment_color_compat_stress]: ../blob/main/demo/src/main/res/layout/fragment_color_compat_stress.xml
-
-[ComposeLambdaTopicClipped]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/ComposeLambdaTopic.kt#L128
-
-[ComposeLambdaTopicColor]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/ComposeLambdaTopic.kt#L174
+[ComposeColorIntroPanel]:
+  ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/ColorIntroPanel.kt#L103
+[ColorCompatStressTopic]:
+  ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/ColorCompatStressTopic.kt
+[fragment_color_compat_stress]:
+  ../blob/main/demo/src/main/res/layout/fragment_color_compat_stress.xml
+[ComposeLambdaTopicClipped]:
+  ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/ComposeLambdaTopic.kt#L128
+[ComposeLambdaTopicColor]:
+  ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/ComposeLambdaTopic.kt#L174

@@ -9,7 +9,7 @@ describes those shapes, and the increasing restrictions on non-SDK interfaces
 have finally made that field inaccessible. To accommodate such cases, the
 library contains a [`ViewPathProvider`][ViewPathProvider] interface that works
 very similarly to the framework's [`ViewOutlineProvider`][ViewOutlineProvider]
-class, allowing the user to set the necessary `Path`.
+class, allowing the developer to set the necessary `Path`.
 
 ```kotlin
 fun interface ViewPathProvider {
@@ -20,9 +20,9 @@ fun interface ViewPathProvider {
 This is set on a target with another extension property,
 [`View.pathProvider`][pathProvider]. It's a good idea to set this _before_
 setting the `outlineProvider`, since the latter will cause the `Outline` to be
-invalidated, and it will end up trying to call the `pathProvider` immediately.
-However, if you're doing all of this setup before the target attaches to its
-`Window`, the order doesn't really matter.
+invalidated, and it may end up trying to call the `pathProvider` immediately.
+However, if you're doing the setup before the target attaches to its `Window`,
+the order doesn't really matter.
 
 As an example, this custom `View` shapes its `Outline` like a puzzle piece based
 on its size, and then uses that shape `Path` in the library's interface to set
@@ -92,18 +92,14 @@ modern library components get their overall shape and appearance.
 shapedButton.pathProvider = MaterialShapeDrawableViewPathProvider()
 ```
 
-The class's `Companion` has two helper members:
-
-- `val canGetPath: Boolean`, which simply indicates whether
-  `MaterialShapeDrawableViewPathProvider`'s reflection routine works at runtime.
-
-- `fun findMaterialShapeDrawable(root: Drawable): MaterialShapeDrawable?`, which
-  is a convenience to help the user ensure at design time that the find routine
-  will work with a particular `Drawable`.
+The class's `Companion` contains the
+`findMaterialShapeDrawable(root: Drawable): MaterialShapeDrawable?` function, a
+convenience to help the developer ensure that the find routine will work with a
+particular `Drawable`.
 
 <br />
 
-## Examples
+## Demo links
 
 The demo app's Irregular page has a demonstration of its use, as well as a more
 straightforward example of using `ViewPathProvider`.
@@ -111,21 +107,21 @@ straightforward example of using `ViewPathProvider`.
 - [`ViewIrregularTopic.kt`][ViewIrregularTopic] ,
   [`fragment_view_irregular.xml`][fragment_view_irregular]
 
-
-[package]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/index.html
-
-[ViewPathProvider]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-view-path-provider/index.html
-
-[ViewOutlineProvider]: https://developer.android.com/reference/android/view/ViewOutlineProvider
-
-[pathProvider]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/path-provider.html
-
-[MaterialShapeDrawableViewPathProvider]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-material-shape-drawable-view-path-provider/index.html
-
-[MaterialShapeDrawable]: https://developer.android.com/reference/com/google/android/material/shape/MaterialShapeDrawable
-
-[PuzzlePiece]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/internal/DemoShadowDrawable.kt#L47
-
-[ViewIrregularTopic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/ViewIrregularTopic.kt
-
-[fragment_view_irregular]: ../blob/main/demo/src/main/res/layout/fragment_view_irregular.xml
+[package]:
+  https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/index.html
+[ViewPathProvider]:
+  https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-view-path-provider/index.html
+[ViewOutlineProvider]:
+  https://developer.android.com/reference/android/view/ViewOutlineProvider
+[pathProvider]:
+  https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/path-provider.html
+[MaterialShapeDrawableViewPathProvider]:
+  https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-material-shape-drawable-view-path-provider/index.html
+[MaterialShapeDrawable]:
+  https://developer.android.com/reference/com/google/android/material/shape/MaterialShapeDrawable
+[PuzzlePiece]:
+  ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/internal/DemoShadowDrawable.kt#L47
+[ViewIrregularTopic]:
+  ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/ViewIrregularTopic.kt
+[fragment_view_irregular]:
+  ../blob/main/demo/src/main/res/layout/fragment_view_irregular.xml

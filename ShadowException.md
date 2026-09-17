@@ -10,25 +10,31 @@
 public class ShadowException(message: String) : RuntimeException(message)
 ```
 
-A general `Exception` class for known error states.
+The `Exception` class for shadow errors.
 
 <br />
 
-## Error states
+## Shadow errors
+
+Those errors for which the library intentionally throws. Currently they comprise
+solely configuration errors, and all but the last one can be remedied at design
+time, though it's only a concern on API levels 28 and below.
 
 Each is headed by its message.
+
+<br />
 
 The first two apply to shadows on targets that are children of `ViewGroup`s.
 
 - `Color compat shadows without the clip feature enabled must use the Background plane`
 
   If you're using color compat by itself in order to avoid the clip overhead,
-  then you have to use the `Background` plane, since the original defect will
-  still be present.
+  you must use the `Background` plane since the original defect will still be
+  present.
 
 - `Inline shadows cannot have [target.clipToOutline=true] [or] [parent.clipChildren=true]`
 
-  `Inline` shadows are actually drawn in the target's routine rather than in the
+  `Inline` shadows are actually drawn in the target's routine rather than the
   parent's, so they're subject to any clips that affect the target's draw. Both
   the target's `clipToOutline` and its parent's `clipChildren` must be `false`.
 
@@ -37,8 +43,10 @@ The first two apply to shadows on targets that are children of `ViewGroup`s.
   `takeOverDrawForInlineChildShadows`, an explanation for which can be found
   [on the `ShadowPlane` page](ShadowPlane#library-parents).
 
-The last four are applicable only to root `View`s, e.g., those you add directly
-to `WindowManager` yourself.
+<br />
+
+The last four apply only to root `View`s, e.g., those you add directly to
+`WindowManager` yourself.
 
 - `Shadows on root Views must use the Inline plane`
 
@@ -57,16 +65,18 @@ to `WindowManager` yourself.
 
 - `Library shadows are not available on non-ViewGroup roots [on API levels 21, 22, and 28] | [with the fallback draw method currently in use]`
 
-  The `|` here means one or the other, corresponding to whichever check hits
-  first.
+  The `|` here means one or the other, whichever check hits first.
 
-  This is the only error state that cannot be avoided with design-time
-  alterations; i.e., you can't know if it'll happen until it happens. This is
-  also the main reason for the [ShadowMode](ShadowMode) enum and its helper
-  extension, [View.doOnShadowModeChange](ShadowMode#viewdoonshadowmodechange),
-  which is basically an error callback.
+  This particular error is possible only on API levels 28 and below.
 
+  The failure with the fallback method is the only error state that cannot be
+  avoided with design-time alterations; i.e., on an arbitrary device, you can't
+  know if it'll happen until it happens. This is also the main reason for the
+  [`ShadowMode`](ShadowMode) enum and its helper extension,
+  [`View.doOnShadowModeChange`](ShadowMode#viewdoonshadowmodechange), which is
+  basically an error callback.
 
-[package]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/index.html
-
-[ShadowException]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-shadow-exception/index.html
+[package]:
+  https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/index.html
+[ShadowException]:
+  https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-shadow-exception/index.html

@@ -28,7 +28,7 @@ sealed interface ShadowsViewGroup {
 
 Each property has a corresponding XML attribute with the exact same name and
 possible values. The first four are conveniences for setting a single value on
-all of the group's children.
+all the group's children.
 
 The last property, `takeOverDrawForInlineChildShadows`, is a flag that enables
 the group's takeover of `Inline` shadow draws, allowing you to avoid the
@@ -39,15 +39,15 @@ normally-required clip settings described in
 
 ## Behavior
 
-To help prevent confusion about the runtime behavior, all of the group
-properties mentioned above are only really applicable during initialization;
-e.g., during XML layout inflation, or in code from `onCreate()`. The same is
-true for the child XML attributes that Regular groups handle, discussed below.
-Children added to a `ShadowsViewGroup` after the group has first attached to a
-`Window` will not have any shadow properties set automatically, and the values
-of the group's properties can no longer be changed. (This isn't strictly
-accurate for Recycling groups, since they need to generate and add their
-children after they themselves have attached, but I think you get my point.)
+To help prevent confusion about the runtime behavior, the group properties are
+only really applicable during initialization; e.g., during XML layout inflation,
+or in code from `onCreate()`. The same is true for the child XML attributes that
+Regular groups handle, discussed below. Children added to a `ShadowsViewGroup`
+after the group has first attached to a `Window` will not have any shadow
+properties set automatically, and the values of the group's properties can no
+longer be changed. (This isn't strictly accurate for Recycling groups, since
+they need to generate and add their children after they themselves have
+attached, but I think you get my point.)
 
 <br />
 
@@ -73,12 +73,12 @@ For example:
     … />
 ```
 
-By default, the Recycling groups all set `clipOutlineShadow = true` on each of
-their children, because that was their original and only feature. If a Recycling
-group is being used for only the color compat feature, without the clip, the
-default behavior should be disabled by setting `app:clipAllChildShadows="false"`
-on the group in XML, or with the corresponding property in code. If the children
-need library properties set individually, that can be done in the `Adapter`.
+By default, the Recycling groups set `clipOutlineShadow = true` on each of their
+children, because that was their original and only feature. If a Recycling group
+is being used for only the color compat feature, without the clip, the default
+behavior should be disabled by setting `app:clipAllChildShadows="false"` on the
+group in XML, or with the corresponding property in code. If the children need
+library properties set individually, that can be done in the `Adapter`.
 
 Recycling groups do _not_ take over `Inline` shadow draws for their children by
 default; i.e., `takeOverDrawForInlineChildShadows = false`. A group taking over
@@ -95,9 +95,9 @@ with the corresponding property in code.
 
 ## Regular ViewGroups
 
-The Regular groups have all of the same library properties as the Recycling
-ones. However, they _do_ take over `Inline` child shadow draws by default –
-i.e., `takeOverDrawForInlineChildShadows = true` – so that these groups work as
+The Regular groups have the same library properties as the Recycling ones.
+However, they _do_ take over `Inline` child shadow draws by default – i.e.,
+`takeOverDrawForInlineChildShadows = true` – so that these groups work as
 expected out of the box.
 
 The main advantage of the Regulars is their handling of certain library
@@ -131,7 +131,7 @@ For example:
 </com.zedalpha.shadowgadgets.view.viewgroup.ShadowsFrameLayout>
 ```
 
-For the purposes of consistent behavior across all of the different `ViewGroup`
+For the purposes of consistent behavior across all the different `ViewGroup`
 types, these individual attributes will work properly only on children that have
 `android:id`s that are unique among their siblings. They are ignored on children
 without IDs.
@@ -165,18 +165,18 @@ identifiers instead, and that also set slightly different issue IDs with a
 common suffix, in order to avoid interfering with the native registry. The
 `lint` block shown below has the complete list of the appended IDs.
 
-I'm fairly certain that I've covered all of the standard checks except for
+I'm fairly certain that I've covered all the standard checks except for
 `RecyclerView`'s `InvalidSetHasFixedSize`, which is separate from the built-in
 ones in the IDE, and is packaged with `RecyclerView` itself. It's available from
 [the library's source][RecyclerDetector], and certainly the easiest solution
 would be to copy it into the project and alter the few relevant lines. However,
-that would require me to fiddle with license requirements, and I'd rather not,
-for now, anyway. Indeed, all of the copies of the built-in checks are included
-here only because I was able to wrap them programmatically, without having to
-duplicate any of the source code.
+that would require me to mess with license requirements, and I'd rather not, for
+now, anyway. Indeed, the copies of the built-in checks are included here only
+because I was able to wrap them programmatically, without having to duplicate or
+fork any of the source code.
 
-I've not yet tested these against any different major lint versions, but all of
-the library's checks are designed to fail silently. If they do somehow cause any
+I've not yet tested these against any different major lint versions, but the
+library's checks are designed to fail silently. If they do somehow cause any
 issues of their own, the following is a `lint` block that can be included in a
 module's `build.gradle.kts` to disable the whole shebang:
 
@@ -223,28 +223,28 @@ need the suffix, which I hope is not terribly confusing.
 
 <br />
 
-## Examples
+## Demo links
 
 The demo app's Apply page has an example of both Recycling and Regular groups.
 
 - [`ViewGroupsTopic.kt`][ViewGroupsTopic] ,
   [`fragment_view_groups.xml`][fragment_view_groups]
 
-
-[package]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view.viewgroup/index.html
-
-[Inline]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-shadow-plane/-inline/index.html
-
-[ShadowsViewGroup]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view.viewgroup/-shadows-view-group/index.html
-
-[RecyclerDetector]: https://cs.android.com/androidx/platform/frameworks/support/+/androidx-main:recyclerview/recyclerview-lint/src/main/java/androidx/recyclerview/lint/InvalidSetHasFixedSizeDetector.kt
-
-[AnimatorDetector]: https://cs.android.com/android-studio/platform/tools/base/+/mirror-goog-studio-main:lint/libs/lint-checks/src/main/java/com/android/tools/lint/checks/ObjectAnimatorDetector.kt
-
-[WrongIdDetector]: https://cs.android.com/android-studio/platform/tools/base/+/mirror-goog-studio-main:lint/libs/lint-checks/src/main/java/com/android/tools/lint/checks/WrongIdDetector.java
-
-[LintXml]: https://googlesamples.github.io/android-custom-lint-rules/usage/lintxml.md.html
-
-[ViewGroupsTopic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/ViewGroupsTopic.kt
-
-[fragment_view_groups]: ../blob/main/demo/src/main/res/layout/fragment_view_groups.xml
+[package]:
+  https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view.viewgroup/index.html
+[Inline]:
+  https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-shadow-plane/-inline/index.html
+[ShadowsViewGroup]:
+  https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view.viewgroup/-shadows-view-group/index.html
+[RecyclerDetector]:
+  https://cs.android.com/androidx/platform/frameworks/support/+/androidx-main:recyclerview/recyclerview-lint/src/main/java/androidx/recyclerview/lint/InvalidSetHasFixedSizeDetector.kt
+[AnimatorDetector]:
+  https://cs.android.com/android-studio/platform/tools/base/+/mirror-goog-studio-main:lint/libs/lint-checks/src/main/java/com/android/tools/lint/checks/ObjectAnimatorDetector.kt
+[WrongIdDetector]:
+  https://cs.android.com/android-studio/platform/tools/base/+/mirror-goog-studio-main:lint/libs/lint-checks/src/main/java/com/android/tools/lint/checks/WrongIdDetector.java
+[LintXml]:
+  https://googlesamples.github.io/android-custom-lint-rules/usage/lintxml.md.html
+[ViewGroupsTopic]:
+  ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/ViewGroupsTopic.kt
+[fragment_view_groups]:
+  ../blob/main/demo/src/main/res/layout/fragment_view_groups.xml

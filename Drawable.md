@@ -3,9 +3,11 @@
 <br />
 
 [`ShadowDrawable`][ShadowDrawable] is a thin wrapper around the core classes and
-functions that allows the user to draw the library's shadows manually without
-having to mess with the `core` module directly. Like all of the library's tools,
-a hardware-accelerated `Canvas` is required for this to be able to draw.
+functions that allows the library's shadows to be drawn manually without having
+to mess with the `core` module directly. It can also be used with the usual
+`Drawable` APIs – `View` backgrounds, etc. – if the target `Canvas` supports
+shadows. Like all the library's other tools, this can only draw to a
+hardware-accelerated `Canvas`.
 
 The class's constructor includes a parameter to choose between clipped or
 unclipped versions, for the same reason that an unclipped `View` option is
@@ -17,17 +19,21 @@ clip operation.
 ## Bounds
 
 `ShadowDrawable`'s bounds function as they normally do, but the shadow is not
-clipped to them by default. The `clipToBounds: Boolean` property is available
-to change that behavior as needed.  Any time `colorCompat` is enabled, however,
-the drawable employs a compositing layer sized to the bounds, and the shadow is
-necessarily clipped to that layer since composition happens in an offscreen
-buffer.
+clipped to them by default. The `clipToBounds: Boolean` property is available to
+change that behavior as needed.
+
+While color compat is active, however, the drawable employs a compositing layer
+sized to the bounds, and the shadow is necessarily clipped to that layer since
+it employs an offscreen buffer.
+
+Also, due to a bug in the underlying system graphics, all shadows are clipped to
+the bounds on API level 24, Nougat.
 
 <br />
 
 ## Invalidation
 
-The user is responsible for invalidating the drawable anytime a relevant
+The developer is responsible for invalidating the drawable anytime a relevant
 property changes. That is, if its rotation is changed, for example, the current
 draw needs to be invalidated. If the drawable's callback is set appropriately -
 e.g., like it would be when acting as a `View`'s background – then a call to
@@ -61,7 +67,7 @@ compat mechanism takes over to tint the shadow manually, ignoring the
 `ambientColor` and `spotColor` values.
 
 For `colorCompat` to work here, it is necessary to use the constructor that
-takes a `View`, and it must be one that is attached to the on-screen hierarchy;
+takes a `View`, and it must be one that is attached to the on-screen hierarchy,
 usually, just the one in which the drawable is used. If one is not provided, no
 tint will be applied, and the shadow will draw in the default black.
 
@@ -71,16 +77,17 @@ tint will be applied, and the shadow will draw in the default black.
 
 ## Disposal
 
-It is rather important to `dispose()` of these drawables when appropriate –
-e.g., in a `Fragment`'s `onDestroyView()`. This is technically not necessary if
-the drawable was created with the `@RequiresApi(29)` constructor that doesn't
-take a `View`, but it is still safe to call `dispose()` on those instances. Use
-after disposal is not an automatic `Exception` but it's not advised, and there
-is no guaranteed behavior.
+It is rather important to `dispose()` of instances created with a `View` when
+they're no longer needed, e.g., in a `Fragment`'s `onDestroyView()`. This is
+technically not necessary for those created with the `@RequiresApi(29)`
+constructor, but it is still safe to call `dispose()` on those instances.
+
+Use after disposal is not an automatic `Exception`, but there is no guaranteed
+behavior.
 
 <br />
 
-## Examples
+## Demo links
 
 The demo app has a Drawable page that demonstrates the defect possible if the
 drawable is not invalidated properly after being modified.
@@ -95,19 +102,19 @@ the color and rotation and such.
 - [`ColorCompatDrawableTopic.kt`][ColorCompatDrawableTopic] ,
   [`fragment_color_compat_drawable.xml`][fragment_color_compat_drawable]
 
-
-[package]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view.drawable/index.html
-
-[ShadowDrawable]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view.drawable/-shadow-drawable/index.html
-
-[setClipPathProvider]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view.drawable/-shadow-drawable/set-clip-path-provider.html
-
-[ViewPathProvider]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-view-path-provider/index.html
-
-[ViewDrawableTopic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/ViewDrawableTopic.kt
-
-[fragment_view_drawable]: ../blob/main/demo/src/main/res/layout/fragment_drawable.xml
-
-[ColorCompatDrawableTopic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/ColorCompatDrawableTopic.kt
-
-[fragment_color_compat_drawable]: ../blob/main/demo/src/main/res/layout/fragment_color_compat_drawable.xml
+[package]:
+  https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view.drawable/index.html
+[ShadowDrawable]:
+  https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view.drawable/-shadow-drawable/index.html
+[setClipPathProvider]:
+  https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view.drawable/-shadow-drawable/set-clip-path-provider.html
+[ViewPathProvider]:
+  https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-view-path-provider/index.html
+[ViewDrawableTopic]:
+  ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/ViewDrawableTopic.kt
+[fragment_view_drawable]:
+  ../blob/main/demo/src/main/res/layout/fragment_drawable.xml
+[ColorCompatDrawableTopic]:
+  ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/ColorCompatDrawableTopic.kt
+[fragment_color_compat_drawable]:
+  ../blob/main/demo/src/main/res/layout/fragment_color_compat_drawable.xml

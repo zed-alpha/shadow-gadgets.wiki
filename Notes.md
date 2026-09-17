@@ -1,24 +1,22 @@
 ## Contents
 
 - **General**
-  - [Gaps between native shadows and their elements](#gaps-between-native-shadows-and-their-elements)
+  - [Gaps between native shadows and their targets](#gaps-between-native-shadows-and-their-targets)
   - [Avoid using the clip fix unnecessarily](#avoid-using-the-clip-fix-unnecessarily)
   - [Alternative solutions for the clip fix](#alternative-solutions-for-the-clip-fix)
   - [Use of features on root UI elements](#use-of-features-on-root-ui-elements)
   - [Native color issue on Android Pie](#native-color-issue-on-android-pie)
   - [Report bugs using GitHub Issues](#report-bugs-using-github-issues)
 - **Views**
-  - [Invalidation caveat](#invalidation-caveat)
   - [ViewOutlineProvider caveat](#viewoutlineprovider-caveat)
-  - [ProGuard/R8 issue with RecyclerView](#proguardr8-issue-with-recyclerview)
-- **Compose**
-  - [State of color compat](#state-of-color-compat)
+  - [ProGuard/R8 and RecyclerView](#proguardr8-and-recyclerview)
+  - [Invalidation caveat](#invalidation-caveat)
 
 <br />
 
 ## General
 
-### Gaps between native shadows and their elements
+### Gaps between native shadows and their targets
 
 If you notice odd gaps or spaces between shadows and their own UI elements,
 especially those with irregular shapes, particularly along their lower edges
@@ -102,9 +100,14 @@ root of its hierarchy, there are restrictions for use on such elements.
   e.g., `ImageView`s added directly to `WindowManager`. On API levels 21..27,
   library shadows are not possible here if the fallback draw method is in use,
   and on API level 28, they don't work here at all. A new state `enum` and
-  helper extension have been added to allow for user fallbacks: `ShadowMode` and
+  helper extension have been added to allow for fallbacks: `ShadowMode` and
   `View.doOnShadowModeChange`. Details can be found [on the Experimental wiki
   page][ExperimentalWiki].
+
+  If you avoid non-`ViewGroup` roots, you shouldn't have to worry about the
+  `ShadowMode`, since all other shadow errors can be fixed with design-time
+  modifications. Simply wrapping the `ImageView` in a `FrameLayout`, for
+  example, is sufficient to allow the library to work there on all API levels.
 
 - For Compose, any root `Composable` on Android is (effectively) the only child
   of its `ComposeView`, which it fills completely.
@@ -112,13 +115,13 @@ root of its hierarchy, there are restrictions for use on such elements.
   Basically, library shadows will not work here if a compositing layer is
   required (an internal detail). This means that color compat doesn't work at
   all on roots, and the clip feature doesn't work here either on API levels
-  24..28, due to a bug in the underlying system graphics that's fixed by using
-  a layer.
+  24..28, due to a bug in the underlying system graphics that's fixed by using a
+  layer.
 
   Unfortunately, attempting such use will possibly result in visual artifacts
   that are as bad if not worse than the original shadow glitch. As there's no
-  practical way for a `Composable` to know if it's in such a configuration,
-  the user will have to be responsible for ensuring appropriate SDK checks and
+  practical way for a `Composable` to know if it's in such a configuration, the
+  developer will have to be responsible for ensuring appropriate SDK checks and
   fallbacks.
 
   It might be preferable to just consider root shadows in Compose unavailable
@@ -154,6 +157,39 @@ me know about them. I'd really appreciate the opportunity to improve things.
 
 ## Views
 
+### ViewOutlineProvider caveat
+
+In order to disable a target's inherent shadow, its `ViewOutlineProvider` is
+wrapped in a custom implementation. This has the possibility of breaking
+something if some function or component is expecting the `View` to have one of
+the static platform implementations; i.e., `BACKGROUND`, `BOUNDS`, or
+`PADDED_BOUNDS`. This shouldn't cause a fatal error or anything – it's no
+different than anything else that uses a custom provider – but you might need to
+rework some background drawables or the like.
+
+Any custom implementations of `ViewOutlineProvider` should be set before
+enabling library shadows, or at least before the target attaches to its
+`Window`.
+
+### ProGuard/R8 and RecyclerView
+
+The Recycling `ShadowsViewGroup`s used to have specialized behavior that
+optimizes shadow creation and disposal for rapid scrolling. At some point, I
+figured out how to apply that behavior to all `RecyclerView`s and
+`AdapterView`s, whether they're `ShadowsViewGroup`s or not. At the time,
+however, I overlooked the fact that this was creating an irremovable dependency
+on `RecyclerView`. That is, `RecyclerView` is always referenced in the base
+`view` functionalities, so it cannot be stripped by ProGuard/R8, even if you're
+not using it anywhere. Whoops.
+
+This can be corrected without a regression, but the possible solutions are
+unwieldy and inelegant. Given that and the fact that `RecyclerView` usage is
+rather ubiquitous these days, I've decided not to do anything about it
+preemptively. If you do really, _really_ need that fixed, you can [file an
+issue][NewIssue] for it, and I'll try to figure something out. Otherwise, it
+might be easier to clone the repo and remove [the single relevant
+reference][RecyclerViewRef].
+
 ### Invalidation caveat
 
 The library's particular technique causes a target's parent `ViewGroup` to be
@@ -169,62 +205,16 @@ considering that many animations will cause the same invalidations anyway. The
 app in the `demo` module has several different arrangements that translate and
 rotate and such, so you can investigate the effects, if curious.
 
-### ViewOutlineProvider caveat
-
-In order to disable a target's inherent shadow, its `ViewOutlineProvider` is
-wrapped in a custom implementation. This has the possibility of breaking
-something if some function or component is expecting the `View` to have one of
-the static platform implementations; i.e., `BACKGROUND`, `BOUNDS`, or
-`PADDED_BOUNDS`. This shouldn't cause a fatal error or anything – it's no
-different than anything else that uses a custom provider – but you might need to
-rework some background drawables or the like.
-
-Additionally, any user implementations of `ViewOutlineProvider` should be set
-before enabling library shadows, or at least before the target attaches to its
-`Window`.
-
-### ProGuard/R8 issue with RecyclerView
-
-The Recycling `ShadowsViewGroup`s used to have specialized behavior that
-optimizes shadow creation and disposal for rapid scrolling. At some point, I
-figured out a way to apply that behavior to all `RecyclerView`s and
-`AdapterView`s, whether they're `ShadowsViewGroup`s or not. At the time,
-however, I overlooked the fact that this was creating an irremovable dependency
-on `RecyclerView`. That is, `RecyclerView` is always referenced in the base
-`view` functionalities, so it cannot be stripped by ProGuard/R8, even if you're
-not using it anywhere. Whoops.
-
-This can be corrected without a regression, but the possible solutions are
-unwieldy and inelegant. Given that and the fact that `RecyclerView` usage is
-rather ubiquitous these days, I've decided not to do anything about it
-preemptively. If you do really, _really_ need that fixed, you can [file an
-issue][NewIssue] for it, and I'll try to figure something out. Otherwise, it
-might be easier to clone the repo and remove [the single relevant
-reference][RecyclerViewRef] in the `ShadowSwitch` file.
-
-<br />
-
-## Compose
-
-### State of color compat
-
-The `ExperimentalColorCompat` annotation has been removed from the library.
-
-
-[ComposeComposite]: https://developer.android.com/reference/kotlin/androidx/compose/ui/graphics/Color#(androidx.compose.ui.graphics.Color).compositeOver(androidx.compose.ui.graphics.Color)
-
-[ViewsComposite]: https://github.com/androidx/androidx/blob/fcb9a89959e0bbbdd1ec63ac82e279feb8336daa/graphics/graphics-core/src/androidTest/java/androidx/graphics/surface/SurfaceControlCompatTest.kt#L1783
-
+[ComposeComposite]:
+  https://developer.android.com/reference/kotlin/androidx/compose/ui/graphics/Color#(androidx.compose.ui.graphics.Color).compositeOver(androidx.compose.ui.graphics.Color)
+[ViewsComposite]:
+  https://github.com/androidx/androidx/blob/fcb9a89959e0bbbdd1ec63ac82e279feb8336daa/graphics/graphics-core/src/androidTest/java/androidx/graphics/surface/SurfaceControlCompatTest.kt#L1783
 [SOViewAnswer]: https://stackoverflow.com/a/70076301
-
 [SOComposeAnswer]: https://stackoverflow.com/a/71868521
-
 [SOGapQuestion]: https://stackoverflow.com/q/79836892
-
-[ExperimentalWiki]: https://github.com/zed-alpha/shadow-gadgets/wiki/Experimental#ShadowMode
-
+[ExperimentalWiki]:
+  https://github.com/zed-alpha/shadow-gadgets/wiki/Experimental#ShadowMode
 [Issues]: https://github.com/zed-alpha/shadow-gadgets/issues
-
 [NewIssue]: https://github.com/zed-alpha/shadow-gadgets/issues/new
-
-[RecyclerViewRef]: ../blob/main/view/src/main/kotlin/com/zedalpha/shadowgadgets/view/internal/ViewUtils.kt#L19
+[RecyclerViewRef]:
+  ../blob/main/view/src/main/kotlin/com/zedalpha/shadowgadgets/view/internal/ViewUtils.kt#L19

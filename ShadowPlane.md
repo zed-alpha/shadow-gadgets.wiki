@@ -37,7 +37,7 @@ time.
 ## Foreground plane
 
 [`Foreground`][Foreground] draws in the overlay of the target's parent
-`ViewGroup`, after all of its children. It is the default, partly because it was
+`ViewGroup`, after all its children. It is the default, partly because it was
 the original solution, but mainly because it's straightforward to understand and
 employ, and it has the fewest requirements and restrictions out of the box.
 
@@ -103,12 +103,7 @@ being clipped by anything else. Specifically:
   `ViewGroup`.
 
 If either of those is `true` when the shadow is created, its draw is disabled,
-since it would be mostly or completely invisible. There is a rather explicit
-debug error log, though, if one of these shadows is used in such a setup.
-
-If you still need either or both of those specific clip effects –
-`clipToOutline` or `clipChildren` – you'll have to handle it manually, e.g., by
-extending the target `View` class and/or its parent `ViewGroup`.
+since it would be mostly or completely invisible.
 
 ### Library parents
 
@@ -132,28 +127,29 @@ section. If a `ShadowsViewGroup` has `takeOverDrawForInlineChildShadows` set to
 
 <br />
 
-## Examples
+## Demo links
 
 The demo app has a page that shows all three planes in use in both a static and
 an interactive setup.
 
-- [`ViewPlaneTopic.kt`][ViewPlaneTopic] , [`fragment_view_plane.xml`][fragment_view_plane]
+- [`ViewPlaneTopic.kt`][ViewPlaneTopic] ,
+  [`fragment_view_plane.xml`][fragment_view_plane]
 
-
-[package]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/index.html
-
-[ShadowPlane]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-shadow-plane/index.html
-
-[shadowPlaneProperty]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/shadow-plane.html
-
-[Foreground]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-shadow-plane/-foreground/index.html
-
-[Background]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-shadow-plane/-background/index.html
-
-[Inline]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-shadow-plane/-inline/index.html
-
-[ShadowsViewGroup]: https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view.viewgroup/-shadows-view-group/index.html
-
-[ViewPlaneTopic]: ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/ViewPlaneTopic.kt
-
-[fragment_view_plane]: ../blob/main/demo/src/main/res/layout/fragment_view_plane.xml
+[package]:
+  https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/index.html
+[ShadowPlane]:
+  https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-shadow-plane/index.html
+[shadowPlaneProperty]:
+  https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/shadow-plane.html
+[Foreground]:
+  https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-shadow-plane/-foreground/index.html
+[Background]:
+  https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-shadow-plane/-background/index.html
+[Inline]:
+  https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/-shadow-plane/-inline/index.html
+[ShadowsViewGroup]:
+  https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view.viewgroup/-shadows-view-group/index.html
+[ViewPlaneTopic]:
+  ../blob/main/demo/src/main/kotlin/com/zedalpha/shadowgadgets/demo/topic/ViewPlaneTopic.kt
+[fragment_view_plane]:
+  ../blob/main/demo/src/main/res/layout/fragment_view_plane.xml
