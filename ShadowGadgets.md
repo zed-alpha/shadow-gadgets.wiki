@@ -84,8 +84,8 @@ does, no `Exception` is thrown, as it's assumed that `ShadowMode.Error`s will be
 handled there.
 
 While this property is `true`, the
-[`View.updateShadow`](Multi--property-update#viewupdateshadow) function should
-be used for all multi-property updates, in order to avoid potentially invalid
+[`View.updateShadow`](Multi–property-update#viewupdateshadow) function should be
+used for all multi-property updates, in order to avoid potentially invalid
 intermediate states.
 
 <br />
