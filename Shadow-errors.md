@@ -2,25 +2,16 @@
 
 <br />
 
-## `ShadowException`
+Those errors for which the library may log or throw
+[`ShadowException`](#shadowexception)s, depending on the values of
+[`suppressLogs`](ShadowGadgets#suppresslogs) and
+[`throwOnUnhandledErrors`](ShadowGadgets#throwonunhandlederrors).
 
-<sup>([docs][ShadowException])</sup>
+Currently these comprise solely configuration errors, and all can be remedied at
+design time except the very last one, though it's a concern only on API levels
+28 and below.
 
-```kotlin
-public class ShadowException(message: String) : RuntimeException(message)
-```
-
-The `Exception` class for shadow errors.
-
-<br />
-
-## Shadow errors
-
-Those errors for which the library intentionally throws. Currently they comprise
-solely configuration errors, and all but the last one can be remedied at design
-time, though it's only a concern on API levels 28 and below.
-
-Each is headed by its message.
+Each error description is headed by its message.
 
 <br />
 
@@ -75,6 +66,18 @@ The last four apply only to root `View`s, e.g., those you add directly to
   [`ShadowMode`](ShadowMode) enum and its helper extension,
   [`View.doOnShadowModeChange`](ShadowMode#viewdoonshadowmodechange), which is
   basically an error callback.
+
+<br />
+
+## `ShadowException`
+
+<sup>([docs][ShadowException])</sup>
+
+```kotlin
+public class ShadowException(message: String) : RuntimeException(message)
+```
+
+The `Exception` class for shadow errors.
 
 [package]:
   https://zed-alpha.github.io/shadow-gadgets/view/com.zedalpha.shadowgadgets.view/index.html

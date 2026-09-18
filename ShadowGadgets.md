@@ -78,10 +78,10 @@ being. This should be set as early as possible, like in an `Application`
 subclass, as is shown in the example linked below.
 
 While this property is `true`, shadow errors will result in
-[`ShadowException`](Shadowexception)s _only_ if the target `View` has no
-[`doOnShadowModeChange`](ShadowMode#viewdoonshadowmodechange) handler set. If it
-does, no `Exception` is thrown, as it's assumed that `ShadowMode.Error`s will be
-handled there.
+[`ShadowException`](Shadow-errors#shadowexception)s _only_ if the target `View`
+has no [`doOnShadowModeChange`](ShadowMode#viewdoonshadowmodechange) handler
+set. If it does, no `Exception` is thrown, as it's assumed that
+`ShadowMode.Error`s will be handled there.
 
 While this property is `true`, the
 [`View.updateShadow`](Multi–property-update#viewupdateshadow) function should be

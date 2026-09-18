@@ -44,8 +44,8 @@
   - [**View.shadowMode**](ShadowMode#viewshadowmode)
   - [**View.doOnShadowModeChange**](ShadowMode#viewdoonshadowmodechange)
   - [**Demo links**](ShadowMode#demo-links)
-- [**ShadowException**](ShadowException)
-  - [**Shadow errors**](ShadowException#shadow-errors)
+- [**Shadow errors**](Shadow-errors)
+  - [**ShadowException**](Shadow-errors#shadowexception)
 
 ### Compose
 

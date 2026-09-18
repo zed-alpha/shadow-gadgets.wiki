@@ -22,9 +22,8 @@ shadow properties.
 
 This function should always be used where applicable whenever setting
 [`ShadowGadgets.throwOnUnhandledErrors`](ShadowGadgets#throwonunhandlederrors)
-to `true`, in order to avoid
-[`ShadowException`](ShadowException#shadowexception)s from invalid intermediate
-states.
+to `true`, in order to avoid [`ShadowException`](Shadow-errors#shadowexception)s
+from invalid intermediate states.
 
 <br />
 
