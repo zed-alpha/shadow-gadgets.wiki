@@ -40,12 +40,12 @@ public fun View.doOnShadowModeChange(action: (View.(mode: ShadowMode) -> Unit)?)
 
 A callback that's meant mainly for error handling.
 
-All [shadow errors](Shadow-errors) are generally fixable with simple design-time
-property adjustments, except for one: potential failures on non-`ViewGroup`
-roots, e.g., `ImageView`s added directly to `WindowManager`. There's no way to
-know all the specific environments in which they may fail, so this runtime
-callback is offered as an opportunity for the developer to apply their own
-fallback.
+All [shadow errors](Shadow-errors#errors) are generally fixable with simple
+design-time property adjustments, except for one: potential failures on
+non-`ViewGroup` roots, e.g., `ImageView`s added directly to `WindowManager`.
+There's no way to know all the specific environments in which they may fail, so
+this runtime callback is offered as an opportunity for the developer to apply
+their own fallback.
 
 It is recommended to handle this in the same manner as `View` updates in
 recycling `Adapter`s – always account for all possible states – since

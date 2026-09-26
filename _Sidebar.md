@@ -46,6 +46,9 @@
   - [**Demo links**](ShadowMode#demo-links)
 - [**Shadow errors**](Shadow-errors)
   - [**ShadowException**](Shadow-errors#shadowexception)
+  - [**Errors**](Shadow-errors#errors)
+    - [**Child shadows**](Shadow-errors#child-shadows)
+    - [**Root shadows**](Shadow-errors#root-shadows)
 
 ### Compose
 

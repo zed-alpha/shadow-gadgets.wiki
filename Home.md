@@ -1,5 +1,3 @@
-## Shadow Gadgets wiki
-
 The majority of the wiki comprises pages with detailed descriptions and links to
 usage examples in the demo app's code. The custom sidebar to the right is in the
 same order as the README sections, though there is no dedicated page for
