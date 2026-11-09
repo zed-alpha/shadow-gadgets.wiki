@@ -2,7 +2,7 @@
 
 <br />
 
-The `compose` package contains two `Modifier` extensions (with overloads) to to
+The `compose` package contains two `Modifier` extensions (with overloads) to
 replace the inbuilt [`shadow`][shadow].
 
 <br />

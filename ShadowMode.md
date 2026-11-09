@@ -56,7 +56,7 @@ For example, _don't_ do this:
 ```kotlin
 target.doOnShadowModeChange { mode ->
     if (mode == ShadowMode.Error) {
-        foreground = FallbackShadowDrawable()
+        foreground = FallbackDrawable()
     }
 }
 ```
@@ -67,7 +67,7 @@ Instead, do this:
 target.doOnShadowModeChange { mode ->
     foreground =
         if (mode == ShadowMode.Error) {
-            FallbackShadowDrawable()
+            FallbackDrawable()
         } else {
             null
         }

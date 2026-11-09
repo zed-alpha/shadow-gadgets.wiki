@@ -13,6 +13,9 @@ public object ShadowGadgets
 A helper object containing the following properties that affect the library as a
 whole.
 
+Properties without default values in their declarations are dependent upon
+environmental factors determined at runtime.
+
 <br />
 
 ### `isPrimaryDrawMethodAvailable`
@@ -26,6 +29,12 @@ public val isPrimaryDrawMethodAvailable: Boolean
 Indicates whether the library is able to use the primary draw method in the
 current environment.
 
+The primary method utilizes `RenderNode`s, which weren't made public in the SDK
+until Pie (API level 29), but are still present on older Android versions. If
+the library is unable to access the necessary classes on those older levels, it
+will fall back to drawing empty `View`s, which have been using `RenderNode`s
+underneath since Lollipop (21).
+
 <br />
 
 ### `isPrimaryDrawMethodEnabled`
@@ -38,12 +47,12 @@ public val isPrimaryDrawMethodEnabled: Boolean
 
 Indicates whether the library is using the primary draw method.
 
-Shadows are assigned a method during their initializations, so this value does
-not necessarily mean that all current shadows are using the same method. If this
-is toggled at runtime, the shadows must be as well.
+Shadows are assigned a method at initialization, so this value does not
+necessarily mean that all current shadows are using the same one. If this is
+toggled at runtime, the shadows must be as well.
 
-This _is_ affected by `forceFallbackDrawMethod`; i.e., if that is `true`, this
-is `false`, regardless of `isPrimaryDrawMethodAvailable`'s value.
+This value _is_ affected by `forceFallbackDrawMethod`; i.e., if that is `true`,
+this is `false`, regardless of `isPrimaryDrawMethodAvailable`'s value.
 
 <br />
 
@@ -98,7 +107,8 @@ intermediate states.
 public var suppressLogs: Boolean = false
 ```
 
-This turns off debug logs for shadow errors. There are no release logs.
+Turns off debug logs for [shadow errors](Shadow-errors#errors). There are no
+release logs.
 
 <br />
 

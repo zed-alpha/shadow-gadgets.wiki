@@ -3,8 +3,8 @@
 <br />
 
 Errors for which the library may log or throw, depending on the values of
-[`suppressLogs`](ShadowGadgets#suppresslogs) and
-[`throwOnUnhandledErrors`](ShadowGadgets#throwonunhandlederrors).
+[`ShadowGadgets.suppressLogs`](ShadowGadgets#suppresslogs) and
+[`ShadowGadgets.throwOnUnhandledErrors`](ShadowGadgets#throwonunhandlederrors).
 
 <br />
 
@@ -16,14 +16,15 @@ Errors for which the library may log or throw, depending on the values of
 public class ShadowException(message: String) : RuntimeException(message)
 ```
 
-The `Exception` class for shadow errors.
+The `Exception` class for library shadow errors.
 
 <br />
 
 ## Errors
 
 Currently these comprise solely configuration errors, and all can be remedied at
-design time except the very last one.
+design time except the very last one, potential failures with non-`ViewGroup`
+roots.
 
 Each error description is headed by its message.
 
@@ -34,7 +35,7 @@ The first two apply to shadows on targets that are children of `ViewGroup`s.
 - `Color compat shadows without the clip feature enabled must use the Background plane`
 
   If you're using color compat by itself in order to avoid the clip overhead,
-  you must use the `Background` plane since the original defect will still be
+  you must use the `Background` plane, since the original defect will still be
   present.
 
 - `Inline shadows cannot have [target.clipToOutline=true] [or] [parent.clipChildren=true]`
@@ -70,7 +71,7 @@ The last four apply only to root `View`s, e.g., those you add directly to
 
 - `Library shadows are not available on non-ViewGroup roots [on API levels 21, 22, and 28] | [with the fallback draw method currently in use]`
 
-  The `|` here means one or the other, whichever check hits first.
+  The `|` here means one or the other, whichever check fails first.
 
   This particular error is possible only on API levels 28 and below.
 

@@ -75,8 +75,8 @@ replaced with an unclipped instance that's more performant, but still displays
 the original artifact. Consequently, unclipped color compat shadows are
 restricted to the `Background` plane, to ensure that they draw behind their
 targets. If such a shadow is added to either other plane, it will still disable
-the intrinsic one, but it will not draw itself, and there will be an explicit
-error log debug builds.
+the intrinsic one, but it will also disable its own draw, and the library may
+print a log or [throw a `ShadowException`](Shadow-errors).
 
 `View`s that are the root of a hierarchy cannot use color compat without the
 clip feature enabled as well, since there is no `Background` plane available

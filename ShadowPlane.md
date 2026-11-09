@@ -7,7 +7,8 @@ and drawing a modified copy in the parent `ViewGroup`'s overlay by default. This
 particular method was chosen because it allows these effects to be applied
 externally to any `View` without having to modify it or its existing setup.
 Since the shadow is essentially pulled out of the normal draw routine, though,
-it is possible to end up with another kind of artifact.
+it is possible to end up with another kind of artifact in setups with
+overlapping sibling `View`s.
 
 <p align="center">
 <img
@@ -19,7 +20,7 @@ width="25%" />
 It is important to note that this is an issue only for siblings of the target.
 `View`s in separate parent `ViewGroup`s have separate draws and won't interfere
 with each other. Indeed, in some cases the most straightforward solution is to
-simply wrap a target or sibling in another `ViewGroup`, like a plain old
+simply wrap a target or sibling in another `ViewGroup`, like a plain ol'
 `FrameLayout`. There are certainly cases where siblings must overlap, however,
 hence this auxiliary property and its corresponding enum class.
 
@@ -56,9 +57,9 @@ specifically `null` any time it has `Background` shadows active. Any other
 non-null value is perfectly fine, but otherwise, the shadows in this plane may
 end up disappearing completely.
 
-It should be noted that this plane has a problem similar to `Foreground`'s
-issue. If a target with a `Background` shadow overlaps a sibling with a lower
-elevation, that sibling will end up drawing over the library shadow.
+It should be noted that this plane has a potential issue similar to
+`Foreground`'s. If a target with a `Background` shadow overlaps a sibling with a
+lower elevation, that sibling will end up drawing over the library shadow.
 
 <p align="center">
 <img
@@ -103,7 +104,8 @@ being clipped by anything else. Specifically:
   `ViewGroup`.
 
 If either of those is `true` when the shadow is created, its draw is disabled,
-since it would be mostly or completely invisible.
+since it would be mostly or completely invisible, and the library may log or
+[throw a `ShadowException`](Shadow-errors).
 
 ### Library parents
 

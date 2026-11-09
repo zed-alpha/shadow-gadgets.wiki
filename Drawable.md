@@ -20,11 +20,9 @@ clip operation.
 
 `ShadowDrawable`'s bounds function as they normally do, but the shadow is not
 clipped to them by default. The `clipToBounds: Boolean` property is available to
-change that behavior as needed.
-
-While color compat is active, however, the drawable employs a compositing layer
-sized to the bounds, and the shadow is necessarily clipped to that layer since
-it employs an offscreen buffer.
+change that behavior as needed. While color compat is active, however, the
+drawable employs a compositing layer sized to the bounds, and the shadow is
+necessarily clipped to that layer since it employs an offscreen buffer.
 
 Also, due to a bug in the underlying system graphics, all shadows are clipped to
 the bounds on API level 24, Nougat.
