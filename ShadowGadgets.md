@@ -86,13 +86,13 @@ hefty change to drop suddenly, so it will sit behind this flag for the time
 being. This should be set as early as possible, like in an `Application`
 subclass, as is shown in the example linked below.
 
-While this property is `true`, shadow errors will result in
-[`ShadowException`](Shadow-errors#shadowexception)s _only_ if the target `View`
-has no [`doOnShadowModeChange`](ShadowMode#viewdoonshadowmodechange) handler
-set. If it does, no `Exception` is thrown, as it's assumed that
-`ShadowMode.Error`s will be handled there.
+While this property is `true`, [shadow errors](Shadow-errors) will result in
+`ShadowException` _only_ if the target `View` has no
+[`doOnShadowModeChange`](ShadowMode#viewdoonshadowmodechange) handler set. If it
+does, no `Exception` is thrown, as it's assumed that `ShadowMode.Error`s will be
+handled there.
 
-While this property is `true`, the
+Also while this property is `true`, the
 [`View.updateShadow`](Multi–property-update#viewupdateshadow) function should be
 used for all multi-property updates, in order to avoid potentially invalid
 intermediate states.
@@ -107,8 +107,8 @@ intermediate states.
 public var suppressLogs: Boolean = false
 ```
 
-Turns off debug logs for [shadow errors](Shadow-errors#errors). There are no
-release logs.
+Turns off debug logs for [shadow errors](Shadow-errors). There are no release
+logs.
 
 <br />
 
