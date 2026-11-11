@@ -30,10 +30,11 @@ Indicates whether the library is able to use the primary draw method in the
 current environment.
 
 The primary method utilizes `RenderNode`s, which weren't made public in the SDK
-until Pie (API level 29), but are still present on older Android versions. If
-the library is unable to access the necessary classes on those older levels, it
-will fall back to drawing empty `View`s, which have been using `RenderNode`s
-underneath since Lollipop (21).
+until Android Q (API level 29), but have been present and used by the native
+framework behind the scenes since Lollipop (21). If the library is unable to
+access the necessary classes on Pie (28) and below, it will fall back to drawing
+empty `View`s. (Actually, due to the restrictions on non-SDK interfaces that
+were introduced with its particular version, Pie always uses the fallback.)
 
 <br />
 
